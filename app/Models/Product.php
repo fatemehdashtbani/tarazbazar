@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['store_id', 'title', 'price', 'stock'])]
+#[Fillable(['title', 'price', 'stock'])]
 class Product extends Model
 {
     /** @use HasFactory<ProductFactory> */

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\Seller\ProductController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -21,8 +22,12 @@ Route::middleware(['auth', 'role:admin'])
     ->name('admin.dashboard');
 
 Route::middleware(['auth', 'role:seller', 'store.active'])
-    ->get('/seller/dashboard', fn () => view('seller.dashboard'))
-    ->name('seller.dashboard');
+    ->prefix('seller')
+    ->name('seller.')
+    ->group(function () {
+        Route::get('/dashboard', fn () => view('seller.dashboard'))->name('dashboard');
+        Route::resource('products', ProductController::class);
+    });
 
 Route::middleware(['auth', 'role:customer'])
     ->get('/storefront', fn () => view('storefront'))
