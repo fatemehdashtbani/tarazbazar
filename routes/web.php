@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\Seller\InvoiceController;
 use App\Http\Controllers\Seller\ProductController;
 use Illuminate\Support\Facades\Route;
 
@@ -27,6 +28,7 @@ Route::middleware(['auth', 'role:seller', 'store.active'])
     ->group(function () {
         Route::get('/dashboard', fn () => view('seller.dashboard'))->name('dashboard');
         Route::resource('products', ProductController::class);
+        Route::resource('invoices', InvoiceController::class)->only(['index', 'create', 'store', 'show']);
     });
 
 Route::middleware(['auth', 'role:customer'])

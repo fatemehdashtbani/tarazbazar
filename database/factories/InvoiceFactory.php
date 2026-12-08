@@ -25,4 +25,14 @@ class InvoiceFactory extends Factory
             'total_amount' => fake()->randomFloat(2, 1, 100000),
         ];
     }
+
+    /**
+     * Indicate that the invoice is a purchase.
+     */
+    public function buy(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'type' => InvoiceType::Buy,
+        ]);
+    }
 }

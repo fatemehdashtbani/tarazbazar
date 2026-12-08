@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers\Seller;
 
+use App\Http\Controllers\Concerns\ResolvesCurrentStore;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Seller\StoreProductRequest;
 use App\Models\Product;
-use App\Models\Store;
 use App\Services\ProductService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -13,6 +13,8 @@ use Illuminate\View\View;
 
 class ProductController extends Controller
 {
+    use ResolvesCurrentStore;
+
     /**
      * Display the products of the authenticated seller's store.
      */
@@ -90,18 +92,6 @@ class ProductController extends Controller
         return redirect()
             ->route('seller.products.index')
             ->with('status', 'Product deleted.');
-    }
-
-    /**
-     * Resolve the store that belongs to the authenticated seller.
-     */
-    private function currentStore(Request $request): Store
-    {
-        $store = $request->user()->store;
-
-        abort_if($store === null, 403, 'No store is associated with this account.');
-
-        return $store;
     }
 
     /**
