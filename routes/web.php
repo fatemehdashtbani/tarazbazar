@@ -7,6 +7,7 @@ use App\Http\Controllers\Seller\InvoiceController;
 use App\Http\Controllers\Seller\ProductController;
 use App\Http\Controllers\Shop\CartController;
 use App\Http\Controllers\Shop\CheckoutController;
+use App\Http\Controllers\Shop\OrderHistoryController;
 use App\Http\Controllers\Shop\StorefrontController;
 use Illuminate\Support\Facades\Route;
 
@@ -55,6 +56,8 @@ Route::middleware('shop.public')
 
         Route::get('/checkout', [CheckoutController::class, 'create'])->name('checkout.create');
         Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
+
+        Route::get('/orders', [OrderHistoryController::class, 'index'])->name('orders.index');
     });
 
 Route::middleware(['auth', 'role:customer'])

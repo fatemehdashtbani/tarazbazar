@@ -119,7 +119,7 @@ class CheckoutTest extends TestCase
             ->assertOk()
             ->assertSee('Handmade rug')
             ->assertSee('2,400.00')
-            ->assertSee('Phone');
+            ->assertSee('شماره تماس');
     }
 
     public function test_suspended_store_cannot_be_checked_out(): void

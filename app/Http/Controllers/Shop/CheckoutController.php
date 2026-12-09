@@ -63,8 +63,10 @@ class CheckoutController extends Controller
 
         $cart->clear();
 
+        $request->session()->push('orders', $invoice->getKey());
+
         return redirect()
             ->route('shop.show', $store)
-            ->with('status', sprintf('Order #%d has been placed. Thank you!', $invoice->getKey()));
+            ->with('status', sprintf('سفارش شماره %d با موفقیت ثبت شد. از خرید شما سپاسگزاریم!', $invoice->getKey()));
     }
 }

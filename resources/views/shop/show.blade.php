@@ -5,32 +5,35 @@
 @section('content')
     <section class="mb-8">
         <h1 class="text-3xl font-semibold tracking-tight">{{ $store->name }}</h1>
-        <p class="mt-2 text-stone-500">Browse the products this store has published.</p>
+        <p class="mt-2 text-stone-500">محصولات منتشرشده این فروشگاه را ببینید.</p>
     </section>
 
     @if ($products->isEmpty())
         <div class="rounded-2xl border border-dashed border-stone-300 bg-white px-6 py-16 text-center">
-            <p class="text-lg font-medium">This store has no published products yet.</p>
-            <p class="mt-1 text-sm text-stone-500">Please check back later.</p>
+            <p class="text-lg font-medium">این فروشگاه هنوز محصولی منتشر نکرده است.</p>
+            <p class="mt-1 text-sm text-stone-500">لطفاً بعداً دوباره سر بزنید.</p>
         </div>
     @else
-        <section class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" aria-label="Products">
+        <section class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" aria-label="محصولات">
             @foreach ($products as $product)
                 <article class="flex flex-col rounded-2xl border border-stone-200 bg-white p-5 shadow-sm transition hover:shadow-md">
                     <div class="flex h-32 items-center justify-center rounded-xl bg-stone-100 text-stone-400">
-                        <span class="text-xs uppercase tracking-wider">Product image</span>
+                        <span class="text-xs uppercase tracking-wider">تصویر محصول</span>
                     </div>
 
                     <h2 class="mt-4 line-clamp-2 text-base font-semibold">{{ $product->title }}</h2>
 
-                    <p class="mt-2 text-xl font-semibold tabular-nums">{{ number_format((float) $product->price, 2) }}</p>
+                    <p class="mt-2 text-xl font-semibold tabular-nums">
+                        {{ number_format((float) $product->price, 2) }}
+                        <span class="text-sm font-normal text-stone-500">تومان</span>
+                    </p>
 
                     <p @class([
                         'mt-1 text-xs font-medium',
                         'text-emerald-600' => $product->stock > 0,
                         'text-red-600' => $product->stock === 0,
                     ])>
-                        {{ $product->stock > 0 ? 'In stock: '.$product->stock : 'Out of stock' }}
+                        {{ $product->stock > 0 ? 'موجودی: '.$product->stock.' عدد' : 'ناموجود' }}
                     </p>
 
                     <form method="POST" action="{{ route('shop.cart.store', $store) }}" class="mt-auto pt-4">
@@ -42,7 +45,7 @@
                             @disabled($product->stock === 0)
                             class="w-full rounded-lg bg-stone-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-stone-800 disabled:cursor-not-allowed disabled:bg-stone-300 disabled:text-stone-500"
                         >
-                            {{ $product->stock === 0 ? 'Unavailable' : 'Add to cart' }}
+                            {{ $product->stock === 0 ? 'ناموجود' : 'افزودن به سبد خرید' }}
                         </button>
                     </form>
                 </article>
