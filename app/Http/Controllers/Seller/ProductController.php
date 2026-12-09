@@ -48,7 +48,7 @@ class ProductController extends Controller
 
         return redirect()
             ->route('seller.products.index')
-            ->with('status', 'Product created.');
+            ->with('status', 'محصول ایجاد شد.');
     }
 
     /**
@@ -80,7 +80,7 @@ class ProductController extends Controller
 
         return redirect()
             ->route('seller.products.index')
-            ->with('status', 'Product updated.');
+            ->with('status', 'محصول به‌روزرسانی شد.');
     }
 
     /**
@@ -94,7 +94,7 @@ class ProductController extends Controller
 
         return redirect()
             ->route('seller.products.index')
-            ->with('status', 'Product visibility updated.');
+            ->with('status', 'وضعیت انتشار محصول به‌روزرسانی شد.');
     }
 
     /**
@@ -106,7 +106,7 @@ class ProductController extends Controller
 
         return redirect()
             ->route('seller.products.index')
-            ->with('status', 'Product deleted.');
+            ->with('status', 'محصول حذف شد.');
     }
 
     /**

@@ -38,7 +38,7 @@ class CartController extends Controller
 
         return redirect()
             ->route('shop.show', $store)
-            ->with('status', sprintf('"%s" was added to your cart.', $product->title));
+            ->with('status', sprintf('«%s» به سبد خرید اضافه شد.', $product->title));
     }
 
     /**
@@ -50,6 +50,6 @@ class CartController extends Controller
 
         return redirect()
             ->route('shop.cart.show', $store)
-            ->with('status', 'Item removed from your cart.');
+            ->with('status', 'کالا از سبد خرید حذف شد.');
     }
 }

@@ -2,21 +2,23 @@
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="utf-8">
-    <title>{{ $product->title }} — Taraz Bazaar</title>
+    <title>{{ $product->title }} — تاراز بازار</title>
 </head>
 <body>
     <main>
         <h1>{{ $product->title }}</h1>
 
         <dl>
-            <dt>Price</dt>
-            <dd>{{ $product->price }}</dd>
-            <dt>Stock</dt>
-            <dd>{{ $product->stock }}</dd>
+            <dt>قیمت</dt>
+            <dd>{{ $product->price }} تومان</dd>
+            <dt>موجودی</dt>
+            <dd>{{ $product->stock }} عدد</dd>
+            <dt>وضعیت انتشار</dt>
+            <dd>{{ $product->is_published ? 'منتشر شده' : 'پیش‌نویس' }}</dd>
         </dl>
 
-        <p><a href="{{ route('seller.products.edit', $product) }}">Edit</a></p>
-        <p><a href="{{ route('seller.products.index') }}">Back to products</a></p>
+        <p><a href="{{ route('seller.products.edit', $product) }}">ویرایش</a></p>
+        <p><a href="{{ route('seller.products.index') }}">بازگشت به محصولات</a></p>
     </main>
 </body>
 </html>

@@ -24,7 +24,7 @@ class LoginTest extends TestCase
 
         $this->get(route('admin.dashboard'))
             ->assertOk()
-            ->assertSee('Admin dashboard');
+            ->assertSee('داشبورد مدیریت');
     }
 
     public function test_seller_can_login_and_access_seller_dashboard(): void
@@ -41,7 +41,7 @@ class LoginTest extends TestCase
 
         $this->get(route('seller.dashboard'))
             ->assertOk()
-            ->assertSee('Seller dashboard');
+            ->assertSee('داشبورد فروشنده');
     }
 
     public function test_customer_can_login_and_access_storefront(): void
@@ -58,7 +58,7 @@ class LoginTest extends TestCase
 
         $this->get(route('storefront'))
             ->assertOk()
-            ->assertSee('Storefront');
+            ->assertSee('فروشگاه');
     }
 
     public function test_suspended_seller_cannot_login(): void

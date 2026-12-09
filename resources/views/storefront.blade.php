@@ -2,12 +2,12 @@
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="utf-8">
-    <title>Storefront — Taraz Bazaar</title>
+    <title>فروشگاه — تاراز بازار</title>
 </head>
 <body>
     <main>
-        <h1>Storefront</h1>
-        <p>Welcome, {{ auth()->user()->name }}.</p>
+        <h1>فروشگاه</h1>
+        <p>خوش آمدید، {{ auth()->user()->name }}.</p>
     </main>
 </body>
 </html>

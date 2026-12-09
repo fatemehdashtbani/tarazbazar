@@ -10,7 +10,7 @@
     @endisset
 
     <p>
-        <label for="title">Title</label>
+        <label for="title">عنوان</label>
         <input id="title" name="title" type="text" value="{{ old('title', $product->title ?? '') }}" required>
     </p>
 
@@ -19,7 +19,7 @@
     @enderror
 
     <p>
-        <label for="price">Price</label>
+        <label for="price">قیمت (تومان)</label>
         <input id="price" name="price" type="number" step="0.01" min="0" value="{{ old('price', $product->price ?? '') }}" required>
     </p>
 
@@ -28,7 +28,7 @@
     @enderror
 
     <p>
-        <label for="stock">Stock</label>
+        <label for="stock">موجودی</label>
         <input id="stock" name="stock" type="number" step="1" min="0" value="{{ old('stock', $product->stock ?? 0) }}" required>
     </p>
 

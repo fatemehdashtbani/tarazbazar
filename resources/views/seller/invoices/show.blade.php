@@ -2,26 +2,26 @@
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="utf-8">
-    <title>Invoice #{{ $invoice->id }} — Taraz Bazaar</title>
+    <title>فاکتور #{{ $invoice->id }} — تاراز بازار</title>
 </head>
 <body>
     <main>
-        <h1>Invoice #{{ $invoice->id }}</h1>
+        <h1>فاکتور #{{ $invoice->id }}</h1>
 
         <dl>
-            <dt>Type</dt>
-            <dd>{{ $invoice->type->value }}</dd>
-            <dt>Total</dt>
-            <dd>{{ $invoice->total_amount }}</dd>
+            <dt>نوع</dt>
+            <dd>{{ $invoice->type->label() }}</dd>
+            <dt>مبلغ کل</dt>
+            <dd>{{ $invoice->total_amount }} تومان</dd>
         </dl>
 
         <table>
             <thead>
                 <tr>
-                    <th>Product</th>
-                    <th>Quantity</th>
-                    <th>Unit price</th>
-                    <th>Line total</th>
+                    <th>محصول</th>
+                    <th>تعداد</th>
+                    <th>قیمت واحد</th>
+                    <th>جمع ردیف</th>
                 </tr>
             </thead>
             <tbody>
@@ -36,7 +36,7 @@
             </tbody>
         </table>
 
-        <p><a href="{{ route('seller.invoices.index') }}">Back to invoices</a></p>
+        <p><a href="{{ route('seller.invoices.index') }}">بازگشت به فاکتورها</a></p>
     </main>
 </body>
 </html>

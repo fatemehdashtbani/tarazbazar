@@ -45,6 +45,11 @@
 
             <button type="submit">ورود</button>
         </form>
+
+        <p>
+            حساب کاربری ندارید؟
+            <a href="{{ route('register') }}">ثبت‌نام کنید</a>
+        </p>
     </main>
 </body>
 </html>

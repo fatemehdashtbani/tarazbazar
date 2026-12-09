@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'Admin') - Taraz Bazaar</title>
+    <title>@yield('title', 'مدیریت') - تاراز بازار</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,8 +17,8 @@
     <div class="flex min-h-screen">
         <aside class="hidden w-64 shrink-0 flex-col bg-slate-900 px-4 py-6 text-slate-100 md:flex dark:bg-slate-900/80">
             <div class="px-2">
-                <p class="text-lg font-semibold tracking-tight">Taraz Bazaar</p>
-                <p class="mt-1 text-xs uppercase tracking-wider text-slate-400">Platform admin</p>
+                <p class="text-lg font-semibold tracking-tight">تاراز بازار</p>
+                <p class="mt-1 text-xs uppercase tracking-wider text-slate-400">مدیریت پلتفرم</p>
             </div>
 
             <nav class="mt-8 flex flex-col gap-1">
@@ -31,7 +31,7 @@
                     ])
                     @if (request()->routeIs('admin.dashboard')) aria-current="page" @endif
                 >
-                    Dashboard
+                    داشبورد
                 </a>
             </nav>
 
@@ -39,8 +39,8 @@
                 <p class="truncate px-2 text-sm text-slate-300">{{ auth()->user()->name }}</p>
                 <form method="POST" action="{{ route('logout') }}" class="mt-2">
                     @csrf
-                    <button type="submit" class="w-full rounded-md px-2 py-2 text-left text-sm text-slate-400 transition hover:bg-slate-800 hover:text-white">
-                        Log out
+                    <button type="submit" class="w-full rounded-md px-2 py-2 text-right text-sm text-slate-400 transition hover:bg-slate-800 hover:text-white">
+                        خروج
                     </button>
                 </form>
             </div>
@@ -49,8 +49,8 @@
         <div class="flex min-w-0 flex-1 flex-col">
             <header class="flex items-center justify-between gap-4 border-b border-slate-200 bg-white px-4 py-4 md:px-8 dark:border-slate-800 dark:bg-slate-900">
                 <div class="min-w-0">
-                    <p class="text-xs uppercase tracking-wider text-slate-500 md:hidden dark:text-slate-400">Taraz Bazaar</p>
-                    <h1 class="truncate text-lg font-semibold">@yield('heading', 'Admin')</h1>
+                    <p class="text-xs uppercase tracking-wider text-slate-500 md:hidden dark:text-slate-400">تاراز بازار</p>
+                    <h1 class="truncate text-lg font-semibold">@yield('heading', 'مدیریت')</h1>
                 </div>
 
                 <div class="flex items-center gap-3">
@@ -58,7 +58,7 @@
                     <form method="POST" action="{{ route('logout') }}" class="md:hidden">
                         @csrf
                         <button type="submit" class="rounded-md border border-slate-300 px-3 py-1.5 text-sm text-slate-700 dark:border-slate-700 dark:text-slate-200">
-                            Log out
+                            خروج
                         </button>
                     </form>
                 </div>

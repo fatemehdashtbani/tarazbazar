@@ -24,12 +24,12 @@ class AdminDashboardTest extends TestCase
         $response = $this->actingAs($admin)->get(route('admin.dashboard'));
 
         $response->assertOk()
-            ->assertSee('Admin dashboard')
+            ->assertSee('داشبورد مدیریت')
             ->assertSee('Alpha Market')
             ->assertSee('Beta Boutique')
-            ->assertSee('free')
-            ->assertSee('pro')
-            ->assertSee('suspended');
+            ->assertSee('رایگان')
+            ->assertSee('ویژه')
+            ->assertSee('تعلیق‌شده');
 
         $response->assertViewHas('stores', function ($stores) use ($activeStore): bool {
             $store = $stores->firstWhere('id', $activeStore->id);

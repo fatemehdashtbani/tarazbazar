@@ -25,7 +25,7 @@ class StoreController extends Controller
 
         return redirect()
             ->route('admin.dashboard')
-            ->with('status', 'Store status updated.');
+            ->with('status', 'وضعیت فروشگاه به‌روزرسانی شد.');
     }
 
     /**
@@ -40,7 +40,7 @@ class StoreController extends Controller
 
         return redirect()
             ->route('admin.dashboard')
-            ->with('status', 'Store plan updated.');
+            ->with('status', 'پلن فروشگاه به‌روزرسانی شد.');
     }
 
     /**
@@ -52,6 +52,6 @@ class StoreController extends Controller
 
         return redirect()
             ->route('admin.dashboard')
-            ->with('status', 'Store deleted.');
+            ->with('status', 'فروشگاه حذف شد.');
     }
 }

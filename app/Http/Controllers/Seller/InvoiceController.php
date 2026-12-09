@@ -56,7 +56,7 @@ class InvoiceController extends Controller
 
         return redirect()
             ->route('seller.invoices.index')
-            ->with('status', 'Invoice created.');
+            ->with('status', 'فاکتور ایجاد شد.');
     }
 
     /**

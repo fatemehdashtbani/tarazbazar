@@ -122,7 +122,7 @@ class StorefrontTest extends TestCase
             ->assertOk()
             ->assertSee('Live rug')
             ->assertSee('Draft rug')
-            ->assertSee('Published')
-            ->assertSee('Draft');
+            ->assertSee('منتشر شده')
+            ->assertSee('پیش‌نویس');
     }
 }
