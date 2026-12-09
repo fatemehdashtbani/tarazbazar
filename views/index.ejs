@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="scroll-smooth">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title><%= appName %> | پلتفرم فروشگاه‌ساز و حسابداری چندمستاجری</title>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Vazirmatn:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="/build/assets/styles.css" />
+        <script>
+            (function () {
+                try {
+                    if (localStorage.getItem('taraz_theme') === 'dark') {
+                        document.documentElement.classList.add('dark');
+                    }
+                } catch (_) {}
+            })();
+        </script>
+    </head>
+    <body class="min-h-screen bg-stone-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 antialiased selection:bg-teal-700 selection:text-white">
+        <!-- Top Bar Contract: 3 zones separated by gap-8 -->
+        <header class="sticky top-0 z-30 border-b border-stone-200 bg-white/95 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/95 print:hidden">
+            <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
+                <!-- Zone 1: Single Wordmark -->
+                <a href="/" class="text-lg font-bold tracking-tight text-zinc-950 dark:text-white whitespace-nowrap shrink-0">
+                    تراز بازار
+                </a>
+
+                <!-- Zone 2: 4 Single-line Nav Links -->
+                <nav aria-label="ناوبری اصلی" class="hidden md:flex items-center gap-6 text-sm font-medium">
+                    <button
+                        type="button"
+                        data-nav-view="storefront"
+                        class="nav-link py-1.5 text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white border-b-2 border-transparent transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    >
+                        فروشگاه
+                    </button>
+                    <button
+                        type="button"
+                        data-nav-view="seller"
+                        class="nav-link py-1.5 text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white border-b-2 border-transparent transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    >
+                        پنل فروشنده
+                    </button>
+                    <button
+                        type="button"
+                        data-nav-view="admin"
+                        class="nav-link py-1.5 text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white border-b-2 border-transparent transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    >
+                        مدیریت پلتفرم
+                    </button>
+                    <button
+                        type="button"
+                        data-nav-view="invoices"
+                        class="nav-link py-1.5 text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white border-b-2 border-transparent transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    >
+                        فاکتورها
+                    </button>
+                </nav>
+
+                <!-- Zone 3: 1 Primary Action -->
+                <div class="flex items-center shrink-0">
+                    <button
+                        type="button"
+                        id="open-cart-btn"
+                        class="inline-flex items-center gap-2 rounded-lg bg-teal-700 px-4 py-2 text-sm font-medium text-white hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    >
+                        <span>سبد خرید</span>
+                        <span id="cart-count" class="font-mono tabular-nums text-xs opacity-90">(0)</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Mobile Nav Strip + Theme Control Row (Below Header) -->
+        <div class="border-b border-stone-200 bg-stone-50 dark:border-zinc-800 dark:bg-zinc-900/50 print:hidden">
+            <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-2.5 sm:px-6 lg:px-8">
+                <div class="flex items-center gap-2 overflow-x-auto md:hidden">
+                    <button type="button" data-nav-view="storefront" class="nav-link-mobile px-3 py-1.5 text-xs font-medium rounded-md whitespace-nowrap shrink-0 cursor-pointer">فروشگاه</button>
+                    <button type="button" data-nav-view="seller" class="nav-link-mobile px-3 py-1.5 text-xs font-medium rounded-md whitespace-nowrap shrink-0 cursor-pointer">پنل فروشنده</button>
+                    <button type="button" data-nav-view="admin" class="nav-link-mobile px-3 py-1.5 text-xs font-medium rounded-md whitespace-nowrap shrink-0 cursor-pointer">مدیریت</button>
+                    <button type="button" data-nav-view="invoices" class="nav-link-mobile px-3 py-1.5 text-xs font-medium rounded-md whitespace-nowrap shrink-0 cursor-pointer">فاکتورها</button>
+                </div>
+
+                <div class="hidden md:flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
+                    <span id="workspace-breadcrumb">تراز بازار / ویترین فروشگاه</span>
+                </div>
+
+                <div class="flex items-center gap-3 mr-auto">
+                    <button
+                        type="button"
+                        id="theme-toggle-btn"
+                        class="inline-flex items-center gap-1.5 rounded-md border border-stone-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 hover:bg-stone-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    >
+                        <span id="theme-toggle-label">حالت شب</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Global Feedback Toast / Alert Region -->
+        <div id="global-toast" class="hidden mx-auto max-w-7xl px-4 pt-4 sm:px-6 lg:px-8 print:hidden" role="status" aria-live="polite">
+            <div id="global-toast-box" class="flex items-center justify-between gap-4 rounded-lg border px-4 py-3 text-sm">
+                <span id="global-toast-text"></span>
+                <button type="button" id="global-toast-close" class="text-xs font-medium underline underline-offset-4 cursor-pointer whitespace-nowrap shrink-0">بستن</button>
+            </div>
+        </div>
+
+        <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+            <!-- VIEW 1: CUSTOMER STOREFRONT -->
+            <section id="view-storefront" class="space-y-10">
+                <!-- Split Hero Showcase -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch rounded-xl border border-stone-200 bg-white overflow-hidden dark:border-zinc-800 dark:bg-zinc-900">
+                    <div class="lg:col-span-7 flex flex-col justify-between p-6 sm:p-10 space-y-6">
+                        <div class="space-y-4">
+                            <p class="text-xs font-medium text-teal-700 dark:text-teal-400">
+                                بازارچه چندفروشگاهی · حسابداری یکپارچه
+                            </p>
+                            <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-950 dark:text-white leading-tight [text-wrap:balance]">
+                                خرید مستقیم از فروشگاه‌های مستقل با صدور آنی فاکتور رسمی
+                            </h1>
+                            <p class="max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-300">
+                                هر فروشگاه در تراز بازار موجودی، مشتریان و دفتر کل مالی خود را به‌صورت ایزوله مدیریت می‌کند و هر سفارش به‌صورت خودکار با محاسبه مالیات بر ارزش افزوده در حسابداری ثبت می‌شود.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-4 pt-2">
+                            <a
+                                href="#catalog-grid-section"
+                                class="inline-flex items-center justify-center rounded-lg bg-teal-700 px-5 py-2.5 text-sm font-medium text-white hover:bg-teal-800 transition-colors whitespace-nowrap shrink-0"
+                            >
+                                مرور کالاهای فعال
+                            </a>
+                            <button
+                                type="button"
+                                data-nav-view="seller"
+                                class="inline-flex items-center justify-center rounded-lg border border-stone-300 bg-white px-5 py-2.5 text-sm font-medium text-zinc-800 hover:bg-stone-100 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                            >
+                                ورود به پنل فروشنده و حسابدار
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 relative min-h-[260px] bg-stone-100 dark:bg-zinc-800">
+                        <img
+                            src="/src/assets/images/hero_taraz_commerce_1796799961698.jpg"
+                            alt="میز کار فروشگاه‌داری و دفتر حسابداری تراز بازار"
+                            referrerPolicy="no-referrer"
+                            class="h-full w-full object-cover"
+                            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                        />
+                        <div class="hidden absolute inset-0 flex items-center justify-center bg-stone-200 dark:bg-zinc-800 p-6 text-center text-sm text-zinc-600 dark:text-zinc-300">
+                            تراز بازار — سامانه تجارت الکترونیک و حسابداری
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4-Column Platform Capabilities Strip -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x sm:divide-x-reverse divide-stone-200 dark:divide-zinc-800 rounded-xl border border-stone-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+                    <div class="p-5 space-y-1">
+                        <p class="text-xs text-zinc-500 dark:text-zinc-400">جداسازی مستاجرها</p>
+                        <p class="text-base font-semibold text-zinc-950 dark:text-white">ایزوله‌سازی با شناسه فروشگاه</p>
+                    </div>
+                    <div class="p-5 space-y-1">
+                        <p class="text-xs text-zinc-500 dark:text-zinc-400">سهمیه پلن رایگان</p>
+                        <p class="text-base font-semibold text-zinc-950 dark:text-white tabular-nums">حداکثر ۵۰ کالا در لایه سرویس</p>
+                    </div>
+                    <div class="p-5 space-y-1">
+                        <p class="text-xs text-zinc-500 dark:text-zinc-400">حسابداری سفارش</p>
+                        <p class="text-base font-semibold text-zinc-950 dark:text-white tabular-nums">محاسبه خودکار ۹٪ ارزش افزوده</p>
+                    </div>
+                    <div class="p-5 space-y-1">
+                        <p class="text-xs text-zinc-500 dark:text-zinc-400">کنترل دسترسی</p>
+                        <p class="text-base font-semibold text-zinc-950 dark:text-white tabular-nums">مسدودسازی ۴۰۳ هنگام تعلیق</p>
+                    </div>
+                </div>
+
+                <!-- Filter & Catalog Grid -->
+                <div id="catalog-grid-section" class="space-y-6">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-stone-200 pb-5 dark:border-zinc-800">
+                        <div>
+                            <h2 class="text-xl font-bold text-zinc-950 dark:text-white">ویترین کالاهای فروشگاه‌های فعال</h2>
+                            <p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">فروشگاه‌های تعلیق‌شده به‌صورت خودکار از ویترین خریداران پنهان می‌شوند.</p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-3">
+                            <input
+                                type="search"
+                                id="storefront-search"
+                                placeholder="جستجوی کالا، کد SKU یا فروشگاه..."
+                                class="w-full sm:w-64 rounded-lg border border-stone-300 bg-white px-3.5 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-teal-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+                            />
+                            <select
+                                id="storefront-store-filter"
+                                aria-label="فیلتر فروشگاه"
+                                class="rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-zinc-800 focus:border-teal-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+                            >
+                                <option value="all">همه فروشگاه‌های فعال</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Category Filter Segmented Buttons -->
+                    <div id="storefront-categories" class="flex flex-wrap items-center gap-2"></div>
+
+                    <!-- Product Grid -->
+                    <div id="storefront-products" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                </div>
+            </section>
+
+            <!-- VIEW 2: SELLER & ACCOUNTANT WORKSPACE -->
+            <section id="view-seller" class="hidden space-y-8">
+                <!-- Tenant Switcher Bar -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 rounded-xl border border-stone-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
+                    <div>
+                        <h1 class="text-xl font-bold text-zinc-950 dark:text-white">پنل فروشنده و حسابدار فروشگاه</h1>
+                        <p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+                            انتخاب مستاجر فعال برای بررسی ایزوله‌سازی داده‌ها، سقف ۵۰ کالا و خطای ۴۰۳ فروشگاه تعلیق‌شده
+                        </p>
+                    </div>
+                    <div id="seller-tenant-switcher" class="flex flex-wrap items-center gap-2 bg-stone-100 p-1 rounded-lg dark:bg-zinc-800">
+                        <button type="button" data-store-id="store_sofalino" class="tenant-switch-btn px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer">
+                            سفالینه (حرفه‌ای)
+                        </button>
+                        <button type="button" data-store-id="store_noandish" class="tenant-switch-btn px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer">
+                            نواندیش (رایگان · ۴۹/۵۰)
+                        </button>
+                        <button type="button" data-store-id="store_ava" class="tenant-switch-btn px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer">
+                            آوا (تعلیق‌شده)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 403 Suspended State -->
+                <div id="seller-suspended-state" class="hidden rounded-xl border border-red-300 bg-red-50 p-8 dark:border-red-900/60 dark:bg-red-950/30 space-y-4">
+                    <div class="space-y-2">
+                        <p class="text-xs font-mono font-semibold text-red-700 dark:text-red-400">HTTP 403 FORBIDDEN · STORE_SUSPENDED</p>
+                        <h2 class="text-xl font-bold text-red-950 dark:text-red-100">دسترسی به پنل این فروشگاه مسدود شده است</h2>
+                        <p id="seller-suspended-message" class="text-sm text-red-800 dark:text-red-200 leading-relaxed"></p>
+                    </div>
+                    <div>
+                        <button
+                            type="button"
+                            data-nav-view="admin"
+                            class="inline-flex items-center rounded-lg bg-red-700 px-4 py-2 text-sm font-medium text-white hover:bg-red-800 transition-colors cursor-pointer"
+                        >
+                            رفع تعلیق از کنسول مدیریت پلتفرم
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Active Seller Content -->
+                <div id="seller-active-content" class="space-y-8">
+                    <!-- Store KPI Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="rounded-xl border border-stone-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
+                            <p class="text-xs text-zinc-500 dark:text-zinc-400">درآمد کل ثبت‌شده</p>
+                            <p id="seller-kpi-revenue" class="mt-2 text-2xl font-bold text-zinc-950 dark:text-white tabular-nums">۰ تومان</p>
+                        </div>
+                        <div class="rounded-xl border border-stone-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
+                            <p class="text-xs text-zinc-500 dark:text-zinc-400">موجودی تسویه‌شده</p>
+                            <p id="seller-kpi-paid" class="mt-2 text-2xl font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">۰ تومان</p>
+                        </div>
+                        <div class="rounded-xl border border-stone-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
+                            <p class="text-xs text-zinc-500 dark:text-zinc-400">مالیات ارزش افزوده (۹٪)</p>
+                            <p id="seller-kpi-vat" class="mt-2 text-2xl font-bold text-zinc-950 dark:text-white tabular-nums">۰ تومان</p>
+                        </div>
+                        <div class="rounded-xl border border-stone-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
+                            <p class="text-xs text-zinc-500 dark:text-zinc-400">سهمیه کالاهای فروشگاه</p>
+                            <p id="seller-kpi-quota" class="mt-2 text-2xl font-bold text-zinc-950 dark:text-white tabular-nums">—</p>
+                        </div>
+                    </div>
+
+                    <!-- Seller Sub-Tabs & New Product Action -->
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <div class="flex items-center gap-1 bg-stone-100 p-1 rounded-lg dark:bg-zinc-800">
+                            <button type="button" data-seller-tab="products" class="seller-tab-btn px-4 py-1.5 text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer">
+                                فهرست کالاها
+                            </button>
+                            <button type="button" data-seller-tab="ledger" class="seller-tab-btn px-4 py-1.5 text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer">
+                                دفتر کل و فاکتورها
+                            </button>
+                            <button type="button" data-seller-tab="customers" class="seller-tab-btn px-4 py-1.5 text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer">
+                                مشتریان فروشگاه
+                            </button>
+                        </div>
+
+                        <button
+                            type="button"
+                            id="toggle-add-product-btn"
+                            class="inline-flex items-center rounded-lg bg-teal-700 px-4 py-2 text-sm font-medium text-white hover:bg-teal-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                        >
+                            ثبت کالای جدید
+                        </button>
+                    </div>
+
+                    <!-- Add Product Inline Form -->
+                    <form id="add-product-form" class="hidden rounded-xl border border-stone-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900 space-y-5">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-base font-semibold text-zinc-950 dark:text-white">ثبت کالای جدید در فروشگاه</h2>
+                            <button type="button" id="cancel-add-product-btn" class="text-xs text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white cursor-pointer">انصراف</button>
+                        </div>
+                        <div id="add-product-error" class="hidden rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-200"></div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <div class="space-y-1.5">
+                                <label for="prod-title" class="block text-xs font-medium text-zinc-700 dark:text-zinc-300">نام کالا</label>
+                                <input id="prod-title" name="title" type="text" required placeholder="مثلاً: کاسه سرامیکی دست‌ساز" class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-950" />
+                            </div>
+                            <div class="space-y-1.5">
+                                <label for="prod-category" class="block text-xs font-medium text-zinc-700 dark:text-zinc-300">دسته‌بندی</label>
+                                <input id="prod-category" name="category" type="text" value="سرامیک و دکور" class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-950" />
+                            </div>
+                            <div class="space-y-1.5">
+                                <label for="prod-price" class="block text-xs font-medium text-zinc-700 dark:text-zinc-300">قیمت (تومان)</label>
+                                <input id="prod-price" name="price" type="number" min="1000" required value="950000" class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm font-mono tabular-nums dark:border-zinc-700 dark:bg-zinc-950" />
+                            </div>
+                            <div class="space-y-1.5">
+                                <label for="prod-stock" class="block text-xs font-medium text-zinc-700 dark:text-zinc-300">موجودی اولیه</label>
+                                <input id="prod-stock" name="stock" type="number" min="0" required value="10" class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm font-mono tabular-nums dark:border-zinc-700 dark:bg-zinc-950" />
+                            </div>
+                        </div>
+                        <div class="flex justify-end">
+                            <button type="submit" class="rounded-lg bg-teal-700 px-5 py-2 text-sm font-medium text-white hover:bg-teal-800 transition-colors cursor-pointer">
+                                ذخیره در سیستم
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Tab Panel: Seller Products -->
+                    <div id="seller-panel-products" class="rounded-xl border border-stone-200 bg-white overflow-hidden dark:border-zinc-800 dark:bg-zinc-900">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-right text-sm">
+                                <thead class="border-b border-stone-200 bg-stone-50 text-xs text-zinc-500 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400">
+                                    <tr>
+                                        <th class="px-5 py-3.5 font-medium">کد SKU</th>
+                                        <th class="px-5 py-3.5 font-medium">نام کالا</th>
+                                        <th class="px-5 py-3.5 font-medium">دسته‌بندی</th>
+                                        <th class="px-5 py-3.5 font-medium">قیمت واحد</th>
+                                        <th class="px-5 py-3.5 font-medium">موجودی</th>
+                                        <th class="px-5 py-3.5 font-medium">عملیات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="seller-products-tbody" class="divide-y divide-stone-200 dark:divide-zinc-800"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Tab Panel: Seller Accounting Ledger -->
+                    <div id="seller-panel-ledger" class="hidden rounded-xl border border-stone-200 bg-white overflow-hidden dark:border-zinc-800 dark:bg-zinc-900">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-right text-sm">
+                                <thead class="border-b border-stone-200 bg-stone-50 text-xs text-zinc-500 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400">
+                                    <tr>
+                                        <th class="px-5 py-3.5 font-medium">شماره فاکتور</th>
+                                        <th class="px-5 py-3.5 font-medium">خریدار</th>
+                                        <th class="px-5 py-3.5 font-medium">تاریخ صدور</th>
+                                        <th class="px-5 py-3.5 font-medium">خالص فروش</th>
+                                        <th class="px-5 py-3.5 font-medium">مالیات ۹٪</th>
+                                        <th class="px-5 py-3.5 font-medium">جمع کل</th>
+                                        <th class="px-5 py-3.5 font-medium">وضعیت</th>
+                                        <th class="px-5 py-3.5 font-medium">عملیات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="seller-ledger-tbody" class="divide-y divide-stone-200 dark:divide-zinc-800"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Tab Panel: Seller Customers -->
+                    <div id="seller-panel-customers" class="hidden rounded-xl border border-stone-200 bg-white overflow-hidden dark:border-zinc-800 dark:bg-zinc-900">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-right text-sm">
+                                <thead class="border-b border-stone-200 bg-stone-50 text-xs text-zinc-500 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400">
+                                    <tr>
+                                        <th class="px-5 py-3.5 font-medium">نام خریدار</th>
+                                        <th class="px-5 py-3.5 font-medium">شماره تماس</th>
+                                        <th class="px-5 py-3.5 font-medium">تعداد فاکتور</th>
+                                        <th class="px-5 py-3.5 font-medium">مجموع خرید</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="seller-customers-tbody" class="divide-y divide-stone-200 dark:divide-zinc-800"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 3: ADMIN PLATFORM CONSOLE -->
+            <section id="view-admin" class="hidden space-y-8">
+                <div>
+                    <h1 class="text-xl font-bold text-zinc-950 dark:text-white">کنسول مدیریت پلتفرم تراز بازار</h1>
+                    <p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+                        نظارت بر مستاجرها، ارتقای پلن اشتراک (Free / Pro) و اعمال یا رفع تعلیق آنی فروشگاه‌ها
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="rounded-xl border border-stone-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
+                        <p class="text-xs text-zinc-500 dark:text-zinc-400">کل فروشگاه‌ها</p>
+                        <p id="admin-kpi-total" class="mt-2 text-2xl font-bold tabular-nums">۰</p>
+                    </div>
+                    <div class="rounded-xl border border-stone-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
+                        <p class="text-xs text-zinc-500 dark:text-zinc-400">فروشگاه‌های فعال</p>
+                        <p id="admin-kpi-active" class="mt-2 text-2xl font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">۰</p>
+                    </div>
+                    <div class="rounded-xl border border-stone-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
+                        <p class="text-xs text-zinc-500 dark:text-zinc-400">فروشگاه‌های تعلیق‌شده</p>
+                        <p id="admin-kpi-suspended" class="mt-2 text-2xl font-bold text-red-700 dark:text-red-400 tabular-nums">۰</p>
+                    </div>
+                    <div class="rounded-xl border border-stone-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
+                        <p class="text-xs text-zinc-500 dark:text-zinc-400">گردش مالی کل پلتفرم</p>
+                        <p id="admin-kpi-gmv" class="mt-2 text-2xl font-bold tabular-nums">۰ تومان</p>
+                    </div>
+                </div>
+
+                <div class="rounded-xl border border-stone-200 bg-white overflow-hidden dark:border-zinc-800 dark:bg-zinc-900">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-right text-sm">
+                            <thead class="border-b border-stone-200 bg-stone-50 text-xs text-zinc-500 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400">
+                                <tr>
+                                    <th class="px-5 py-3.5 font-medium">فروشگاه و مالک</th>
+                                    <th class="px-5 py-3.5 font-medium">پلن اشتراک</th>
+                                    <th class="px-5 py-3.5 font-medium">سهمیه کالا</th>
+                                    <th class="px-5 py-3.5 font-medium">درآمد ثبت‌شده</th>
+                                    <th class="px-5 py-3.5 font-medium">وضعیت</th>
+                                    <th class="px-5 py-3.5 font-medium">کنترل ادمین</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-stores-tbody" class="divide-y divide-stone-200 dark:divide-zinc-800"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 4: INVOICES & RECEIPTS -->
+            <section id="view-invoices" class="hidden space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <h1 class="text-xl font-bold text-zinc-950 dark:text-white">فاکتورهای رسمی و رسیدهای خرید</h1>
+                        <p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">گزارش کامل اقلام، مالیات بر ارزش افزوده و وضعیت تسویه</p>
+                    </div>
+                    <button
+                        type="button"
+                        id="print-invoices-btn"
+                        class="rounded-lg border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-zinc-800 hover:bg-stone-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer print:hidden"
+                    >
+                        چاپ فاکتورها
+                    </button>
+                </div>
+
+                <div id="invoices-list" class="space-y-6"></div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="mt-16 border-t border-stone-200 bg-white dark:border-zinc-800 dark:bg-zinc-950 print:hidden">
+            <div class="mx-auto flex max-w-7xl flex-col sm:flex-row items-center justify-between gap-4 px-4 py-6 text-xs text-zinc-500 dark:text-zinc-400 sm:px-6 lg:px-8">
+                <p>تراز بازار — سامانه چندمستاجری تجارت الکترونیک و حسابداری</p>
+                <div class="flex items-center gap-4">
+                    <button type="button" data-nav-view="storefront" class="hover:text-zinc-900 dark:hover:text-white cursor-pointer">ویترین فروشگاه</button>
+                    <button type="button" data-nav-view="seller" class="hover:text-zinc-900 dark:hover:text-white cursor-pointer">پنل فروشنده</button>
+                    <button type="button" data-nav-view="admin" class="hover:text-zinc-900 dark:hover:text-white cursor-pointer">مدیریت پلتفرم</button>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Slide-Over Cart & Checkout Drawer -->
+        <div id="cart-drawer-backdrop" class="hidden fixed inset-0 z-40 bg-zinc-950/50 backdrop-blur-[1px] print:hidden">
+            <aside
+                aria-label="سبد خرید و تسویه حساب"
+                class="fixed inset-y-0 left-0 z-50 flex w-full max-w-md flex-col border-r border-stone-200 bg-white shadow-xl dark:border-zinc-800 dark:bg-zinc-900"
+            >
+                <div class="flex items-center justify-between border-b border-stone-200 px-6 py-4 dark:border-zinc-800">
+                    <h2 class="text-base font-bold text-zinc-950 dark:text-white">سبد خرید و صدور فاکتور</h2>
+                    <button type="button" id="close-cart-btn" class="text-sm text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white cursor-pointer">بستن</button>
+                </div>
+
+                <div id="cart-items-container" class="flex-1 overflow-y-auto px-6 py-5 space-y-4"></div>
+
+                <form id="checkout-form" class="border-t border-stone-200 bg-stone-50 p-6 dark:border-zinc-800 dark:bg-zinc-950 space-y-4">
+                    <div class="space-y-1.5 text-sm">
+                        <div class="flex justify-between text-zinc-600 dark:text-zinc-400">
+                            <span>جمع اقلام</span>
+                            <span id="cart-subtotal" class="tabular-nums">۰ تومان</span>
+                        </div>
+                        <div class="flex justify-between text-zinc-600 dark:text-zinc-400">
+                            <span>مالیات بر ارزش افزوده (۹٪)</span>
+                            <span id="cart-vat" class="tabular-nums">۰ تومان</span>
+                        </div>
+                        <div class="flex justify-between border-t border-stone-200 pt-2 font-bold text-zinc-950 dark:border-zinc-800 dark:text-white">
+                            <span>مبلغ قابل پرداخت</span>
+                            <span id="cart-total" class="tabular-nums">۰ تومان</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        <input id="checkout-name" type="text" required placeholder="نام و نام خانوادگی خریدار" class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-900" />
+                        <input id="checkout-phone" type="tel" required placeholder="شماره تماس (مثلاً 09123456789)" class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm font-mono tabular-nums dark:border-zinc-700 dark:bg-zinc-900" />
+                        <input id="checkout-address" type="text" required placeholder="نشانی تحویل سفارش" class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-900" />
+                    </div>
+
+                    <button
+                        type="submit"
+                        id="checkout-submit-btn"
+                        class="w-full rounded-lg bg-teal-700 px-4 py-2.5 text-sm font-medium text-white hover:bg-teal-800 disabled:opacity-50 transition-colors cursor-pointer"
+                    >
+                        ثبت سفارش و صدور فاکتور رسمی
+                    </button>
+                </form>
+            </aside>
+        </div>
+
+        <script type="module" src="/build/assets/main.js"></script>
+    </body>
+</html>
