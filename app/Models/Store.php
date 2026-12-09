@@ -9,8 +9,9 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Str;
 
-#[Fillable(['name', 'plan', 'status'])]
+#[Fillable(['name', 'slug', 'plan', 'status'])]
 class Store extends Model
 {
     /** @use HasFactory<StoreFactory> */
@@ -27,6 +28,18 @@ class Store extends Model
             'plan' => StorePlan::class,
             'status' => StoreStatus::class,
         ];
+    }
+
+    /**
+     * Bootstrap the model and its events.
+     */
+    protected static function booted(): void
+    {
+        static::creating(function (Store $store): void {
+            if (blank($store->slug)) {
+                $store->slug = $store->generateUniqueSlug($store->name);
+            }
+        });
     }
 
     /**
@@ -51,5 +64,21 @@ class Store extends Model
     public function invoices(): HasMany
     {
         return $this->hasMany(Invoice::class);
+    }
+
+    /**
+     * Build a URL friendly slug that is not taken yet.
+     */
+    private function generateUniqueSlug(string $name): string
+    {
+        $base = Str::slug($name) ?: 'store';
+        $slug = $base;
+        $suffix = 2;
+
+        while (static::query()->where('slug', $slug)->exists()) {
+            $slug = $base.'-'.$suffix++;
+        }
+
+        return $slug;
     }
 }

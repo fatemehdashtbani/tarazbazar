@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['type', 'total_amount'])]
+#[Fillable(['type', 'total_amount', 'customer_name', 'customer_phone'])]
 class Invoice extends Model
 {
     /** @use HasFactory<InvoiceFactory> */

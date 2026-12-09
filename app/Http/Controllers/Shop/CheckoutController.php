@@ -1,0 +1,70 @@
+<?php
+
+namespace App\Http\Controllers\Shop;
+
+use App\Enums\InvoiceType;
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Storefront\CheckoutRequest;
+use App\Models\Store;
+use App\Services\InvoiceService;
+use App\Support\Cart;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Validation\ValidationException;
+use Illuminate\View\View;
+
+class CheckoutController extends Controller
+{
+    /**
+     * Show the checkout form with the cart summary.
+     */
+    public function create(Store $store, Cart $cart): View
+    {
+        return view('shop.checkout', [
+            'store' => $store,
+            'items' => $cart->items($store),
+            'total' => $cart->total($store),
+            'cartCount' => $cart->count($store),
+        ]);
+    }
+
+    /**
+     * Turn the cart into a sell invoice and decrement the stock.
+     */
+    public function store(
+        CheckoutRequest $request,
+        Store $store,
+        Cart $cart,
+        InvoiceService $invoices,
+    ): RedirectResponse {
+        $lines = $cart->items($store);
+
+        if ($lines === []) {
+            throw ValidationException::withMessages([
+                'cart' => 'Your cart is empty.',
+            ]);
+        }
+
+        $items = array_map(fn (array $line): array => [
+            'product_id' => $line['product']->getKey(),
+            'quantity' => $line['quantity'],
+            'unit_price' => $line['product']->price,
+        ], $lines);
+
+        try {
+            $invoice = $invoices->create($store, InvoiceType::Sell, $items, [
+                'customer_name' => $request->validated('name'),
+                'customer_phone' => $request->validated('phone'),
+            ]);
+        } catch (ValidationException $exception) {
+            throw ValidationException::withMessages([
+                'cart' => (string) collect($exception->errors())->flatten()->first(),
+            ]);
+        }
+
+        $cart->clear();
+
+        return redirect()
+            ->route('shop.show', $store)
+            ->with('status', sprintf('Order #%d has been placed. Thank you!', $invoice->getKey()));
+    }
+}

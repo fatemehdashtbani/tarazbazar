@@ -21,6 +21,7 @@
                 <thead>
                     <tr>
                         <th>Title</th>
+                        <th>Visibility</th>
                         <th>Price</th>
                         <th>Stock</th>
                         <th>Actions</th>
@@ -30,6 +31,16 @@
                     @foreach ($products as $product)
                         <tr>
                             <td><a href="{{ route('seller.products.show', $product) }}">{{ $product->title }}</a></td>
+                            <td>
+                                <span>{{ $product->is_published ? 'Published' : 'Draft' }}</span>
+
+                                <form method="POST" action="{{ route('seller.products.visibility.update', $product) }}">
+                                    @csrf
+                                    @method('PATCH')
+                                    <input type="hidden" name="is_published" value="{{ $product->is_published ? '0' : '1' }}">
+                                    <button type="submit">{{ $product->is_published ? 'Unpublish' : 'Publish' }}</button>
+                                </form>
+                            </td>
                             <td>{{ $product->price }}</td>
                             <td>{{ $product->stock }}</td>
                             <td>

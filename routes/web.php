@@ -5,6 +5,9 @@ use App\Http\Controllers\Admin\StoreController as AdminStoreController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Seller\InvoiceController;
 use App\Http\Controllers\Seller\ProductController;
+use App\Http\Controllers\Shop\CartController;
+use App\Http\Controllers\Shop\CheckoutController;
+use App\Http\Controllers\Shop\StorefrontController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -35,8 +38,23 @@ Route::middleware(['auth', 'role:seller', 'store.active'])
     ->name('seller.')
     ->group(function () {
         Route::get('/dashboard', fn () => view('seller.dashboard'))->name('dashboard');
+        Route::patch('/products/{product}/visibility', [ProductController::class, 'updateVisibility'])->name('products.visibility.update');
         Route::resource('products', ProductController::class);
         Route::resource('invoices', InvoiceController::class)->only(['index', 'create', 'store', 'show']);
+    });
+
+Route::middleware('shop.public')
+    ->prefix('shop/{store:slug}')
+    ->name('shop.')
+    ->group(function () {
+        Route::get('/', [StorefrontController::class, 'show'])->name('show');
+
+        Route::get('/cart', [CartController::class, 'show'])->name('cart.show');
+        Route::post('/cart', [CartController::class, 'store'])->name('cart.store');
+        Route::delete('/cart/{product}', [CartController::class, 'destroy'])->name('cart.destroy');
+
+        Route::get('/checkout', [CheckoutController::class, 'create'])->name('checkout.create');
+        Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
     });
 
 Route::middleware(['auth', 'role:customer'])

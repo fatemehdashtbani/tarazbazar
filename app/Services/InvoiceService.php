@@ -14,12 +14,13 @@ class InvoiceService
      * Create an invoice and update the stock of the involved products atomically.
      *
      * @param  array<int, array{product_id: int, quantity: int, unit_price: numeric-string|int|float}>  $items
+     * @param  array<string, mixed>  $attributes  Extra invoice attributes, e.g. customer details.
      *
      * @throws ValidationException
      */
-    public function create(Store $store, InvoiceType $type, array $items): Invoice
+    public function create(Store $store, InvoiceType $type, array $items, array $attributes = []): Invoice
     {
-        return DB::transaction(function () use ($store, $type, $items): Invoice {
+        return DB::transaction(function () use ($store, $type, $items, $attributes): Invoice {
             $preparedItems = [];
             $totalAmount = 0.0;
 
@@ -57,6 +58,7 @@ class InvoiceService
             $invoice = $store->invoices()->create([
                 'type' => $type,
                 'total_amount' => round($totalAmount, 2),
+                ...$attributes,
             ]);
 
             foreach ($preparedItems as $item) {

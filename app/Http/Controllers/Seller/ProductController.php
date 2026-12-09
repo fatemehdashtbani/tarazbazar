@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Seller;
 use App\Http\Controllers\Concerns\ResolvesCurrentStore;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Seller\StoreProductRequest;
+use App\Http\Requests\Seller\UpdateProductVisibilityRequest;
 use App\Models\Product;
 use App\Services\ProductService;
 use Illuminate\Http\RedirectResponse;
@@ -80,6 +81,20 @@ class ProductController extends Controller
         return redirect()
             ->route('seller.products.index')
             ->with('status', 'Product updated.');
+    }
+
+    /**
+     * Publish or draft the given product.
+     */
+    public function updateVisibility(UpdateProductVisibilityRequest $request, Product $product): RedirectResponse
+    {
+        $this->findOwnedProduct($request, $product)->update([
+            'is_published' => $request->boolean('is_published'),
+        ]);
+
+        return redirect()
+            ->route('seller.products.index')
+            ->with('status', 'Product visibility updated.');
     }
 
     /**
