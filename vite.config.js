@@ -7,7 +7,10 @@ export default defineConfig({
         outDir: 'public/build',
         emptyOutDir: true,
         rollupOptions: {
-            input: ['resources/css/app.css', 'resources/js/app.js'],
+            input: {
+                styles: 'resources/css/app.css',
+                main: 'resources/js/app.js',
+            },
             output: {
                 entryFileNames: 'assets/[name].js',
                 assetFileNames: 'assets/[name][extname]',

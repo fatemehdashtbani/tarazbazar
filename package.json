@@ -6,7 +6,8 @@
         "build": "vite build",
         "dev": "npm run build && node server.js",
         "start": "node server.js",
-        "lint": "node --check server.js && node --check vite.config.js"
+        "lint": "node --check server.js && node --check vite.config.js && node --check src/services/tarazStore.js && node --check resources/js/app.js",
+        "test": "node --test tests/taraz.test.js"
     },
     "devDependencies": {
         "@tailwindcss/vite": "^4.0.0",
