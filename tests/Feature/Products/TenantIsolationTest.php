@@ -95,6 +95,6 @@ class TenantIsolationTest extends TestCase
             ->delete(route('seller.products.destroy', $product))
             ->assertRedirect(route('seller.products.index'));
 
-        $this->assertModelMissing($product);
+        $this->assertSoftDeleted($product);
     }
 }

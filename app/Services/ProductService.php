@@ -52,7 +52,7 @@ class ProductService
     }
 
     /**
-     * Delete the given product with its image file.
+     * Soft delete the given product and remove its image file.
      */
     public function delete(Product $product): void
     {

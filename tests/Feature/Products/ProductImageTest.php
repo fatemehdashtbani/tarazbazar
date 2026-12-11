@@ -89,7 +89,7 @@ class ProductImageTest extends TestCase
             ->delete(route('seller.products.destroy', $product))
             ->assertRedirect(route('seller.products.index'));
 
-        $this->assertDatabaseCount('products', 0);
+        $this->assertSoftDeleted($product);
         Storage::disk('public')->assertMissing('products/'.$store->id.'/rug.jpg');
     }
 
