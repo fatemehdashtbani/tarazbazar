@@ -31,7 +31,15 @@
                 <tbody class="divide-y divide-stone-200 dark:divide-slate-800">
                     @foreach ($items as $item)
                         <tr>
-                            <td class="px-5 py-4 font-medium">{{ $item['product']->title }}</td>
+                            <td class="px-5 py-4 font-medium">
+                                <div class="flex items-center gap-3">
+                                    @if ($item['product']->image_url)
+                                        <img src="{{ $item['product']->image_url }}" alt="{{ $item['product']->title }}"
+                                             class="h-10 w-10 shrink-0 rounded-lg object-cover ring-1 ring-stone-200 dark:ring-slate-700">
+                                    @endif
+                                    <span>{{ $item['product']->title }}</span>
+                                </div>
+                            </td>
                             <td class="px-5 py-4 tabular-nums">{{ $item['quantity'] }}</td>
                             <td class="px-5 py-4 tabular-nums">{{ number_format((float) $item['product']->price) }}</td>
                             <td class="px-5 py-4 tabular-nums">{{ number_format($item['line_total']) }}</td>

@@ -55,16 +55,22 @@
             @enderror
         </div>
 
-        <label for="remember" class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
-            <input
-                id="remember"
-                name="remember"
-                type="checkbox"
-                value="1"
-                class="h-4 w-4 rounded border-slate-300 text-slate-900 focus:ring-2 focus:ring-slate-900/20 focus:ring-offset-0 dark:border-slate-600 dark:bg-slate-950"
-            >
-            مرا به خاطر بسپار
-        </label>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="remember" class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
+                <input
+                    id="remember"
+                    name="remember"
+                    type="checkbox"
+                    value="1"
+                    class="h-4 w-4 rounded border-slate-300 text-slate-900 focus:ring-2 focus:ring-slate-900/20 focus:ring-offset-0 dark:border-slate-600 dark:bg-slate-950"
+                >
+                مرا به خاطر بسپار
+            </label>
+
+            <a href="{{ route('password.request') }}" class="text-sm text-slate-600 underline-offset-4 hover:text-slate-900 hover:underline dark:text-slate-300 dark:hover:text-white">
+                رمز عبور را فراموش کرده‌اید؟
+            </a>
+        </div>
 
         <button
             type="submit"

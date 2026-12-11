@@ -17,6 +17,20 @@ Source: `docs/SRS.md` (Customer storefront and checkout requirements, BR-003, BR
 - A suspended store responds `404 Not Found`; it is not browsable or purchasable.
 - The storefront lists only products with `is_published = true` belonging to that store.
 
+## Product search
+
+- The storefront header has a search icon. A click opens a search box that posts `GET /shop/{store:slug}?q=...`.
+- The box is already open on a page that has a `q` value, and it keeps that value.
+- `q` is a partial, case-insensitive match on the product title. It applies only to published products of the current store.
+- A search with no result shows “محصولی با این جستجو پیدا نشد.” and a link back to all products.
+- The page title and heading show “نتایج جستجو برای «q»” while a search is active. Pagination links keep `q`.
+
+## Product images
+
+- A storefront card shows the product image from `Product::image_url` with the product title as `alt` text.
+- A product without an image keeps the “تصویر محصول” placeholder.
+- Cart lines show a small thumbnail next to the title when the product has an image.
+
 ## Product visibility
 
 - New `products.is_published` boolean, default `true`.
@@ -45,4 +59,5 @@ Source: `docs/SRS.md` (Customer storefront and checkout requirements, BR-003, BR
 
 - Customer accounts, shipping addresses, payments, and order status tracking.
 - Multi-store carts, quantity editing beyond add/remove, and coupons.
+- Search by category, price range, or sorting options.
 - Drafting products or scheduled publishing.

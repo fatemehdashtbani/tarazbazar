@@ -21,14 +21,30 @@ class InvoiceController extends Controller
      */
     public function index(Request $request): View
     {
+        $search = trim((string) $request->query('q', ''));
+        $type = (string) $request->query('type', '');
+
         $invoices = $this->currentStore($request)
             ->invoices()
             ->withCount('items')
+            ->when($search !== '', function ($query) use ($search): void {
+                $query->where(function ($query) use ($search): void {
+                    $query->where('customer_name', 'like', '%'.$search.'%');
+
+                    if (ctype_digit($search)) {
+                        $query->orWhere('id', (int) $search);
+                    }
+                });
+            })
+            ->when(in_array($type, ['buy', 'sell'], true), fn ($query) => $query->where('type', $type))
             ->latest()
-            ->paginate(15);
+            ->paginate(15)
+            ->withQueryString();
 
         return view('seller.invoices.index', [
             'invoices' => $invoices,
+            'search' => $search,
+            'type' => $type,
         ]);
     }
 

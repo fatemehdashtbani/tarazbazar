@@ -16,6 +16,15 @@
     </div>
 
     <section class="max-w-2xl rounded-2xl bg-white dark:bg-slate-900 p-6 shadow-sm ring-1 ring-slate-200/70 dark:ring-slate-800 sm:p-8">
+        @if ($product->image_url)
+            <img src="{{ $product->image_url }}" alt="{{ $product->title }}"
+                 class="mb-6 h-48 w-full rounded-xl object-cover ring-1 ring-slate-200 dark:ring-slate-700">
+        @else
+            <div class="mb-6 flex h-32 items-center justify-center rounded-xl bg-slate-100 text-xs text-slate-400 dark:bg-slate-800 dark:text-slate-500">
+                بدون عکس
+            </div>
+        @endif
+
         <dl class="grid grid-cols-1 gap-5 sm:grid-cols-3">
             <div>
                 <dt class="text-xs text-slate-500 dark:text-slate-400">قیمت</dt>

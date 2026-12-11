@@ -4,11 +4,13 @@ namespace App\Models;
 
 use Database\Factories\ProductFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\Storage;
 
-#[Fillable(['title', 'price', 'stock', 'is_published'])]
+#[Fillable(['title', 'price', 'stock', 'is_published', 'image_path'])]
 class Product extends Model
 {
     /** @use HasFactory<ProductFactory> */
@@ -39,5 +41,17 @@ class Product extends Model
     public function store(): BelongsTo
     {
         return $this->belongsTo(Store::class);
+    }
+
+    /**
+     * Get the public URL of the product image, or null when the product has no image.
+     */
+    protected function imageUrl(): Attribute
+    {
+        return Attribute::get(
+            fn (): ?string => filled($this->image_path)
+                ? Storage::disk('public')->url($this->image_path)
+                : null,
+        );
     }
 }

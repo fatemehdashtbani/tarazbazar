@@ -17,17 +17,31 @@ class ProductController extends Controller
     use ResolvesCurrentStore;
 
     /**
+     * The product publication states the seller can filter by.
+     */
+    private const STATUSES = ['published', 'draft'];
+
+    /**
      * Display the products of the authenticated seller's store.
      */
     public function index(Request $request): View
     {
+        $search = trim((string) $request->query('q', ''));
+        $status = (string) $request->query('status', '');
+
         $products = $this->currentStore($request)
             ->products()
+            ->when($search !== '', fn ($query) => $query->where('title', 'like', '%'.$search.'%'))
+            ->when($status === 'published', fn ($query) => $query->where('is_published', true))
+            ->when($status === 'draft', fn ($query) => $query->where('is_published', false))
             ->latest()
-            ->paginate(15);
+            ->paginate(15)
+            ->withQueryString();
 
         return view('seller.products.index', [
             'products' => $products,
+            'search' => $search,
+            'status' => in_array($status, self::STATUSES, true) ? $status : '',
         ]);
     }
 
@@ -74,9 +88,9 @@ class ProductController extends Controller
     /**
      * Update the given product.
      */
-    public function update(StoreProductRequest $request, Product $product): RedirectResponse
+    public function update(StoreProductRequest $request, Product $product, ProductService $products): RedirectResponse
     {
-        $this->findOwnedProduct($request, $product)->update($request->validated());
+        $products->update($this->findOwnedProduct($request, $product), $request->validated());
 
         return redirect()
             ->route('seller.products.index')
@@ -100,9 +114,9 @@ class ProductController extends Controller
     /**
      * Delete the given product.
      */
-    public function destroy(Request $request, Product $product): RedirectResponse
+    public function destroy(Request $request, Product $product, ProductService $products): RedirectResponse
     {
-        $this->findOwnedProduct($request, $product)->delete();
+        $products->delete($this->findOwnedProduct($request, $product));
 
         return redirect()
             ->route('seller.products.index')

@@ -1,25 +1,48 @@
 @extends('layouts.shop')
 
-@section('title', $store->name)
+@section('title', $search !== '' ? 'جستجو: '.$search : $store->name)
 
 @section('content')
     <section class="mb-8">
-        <h1 class="text-3xl font-semibold tracking-tight">{{ $store->name }}</h1>
-        <p class="mt-2 text-stone-500 dark:text-slate-400">محصولات منتشرشده این فروشگاه را ببینید.</p>
+        <h1 class="text-3xl font-semibold tracking-tight">
+            {{ $search !== '' ? 'نتایج جستجو برای «'.$search.'»' : $store->name }}
+        </h1>
+        <p class="mt-2 text-stone-500 dark:text-slate-400">
+            @if ($search !== '')
+                {{ $products->total() }} محصول پیدا شد.
+                <a href="{{ route('shop.show', $store) }}" class="mr-2 underline underline-offset-4 hover:text-stone-900 dark:hover:text-white">نمایش همه محصولات</a>
+            @else
+                محصولات منتشرشده این فروشگاه را ببینید.
+            @endif
+        </p>
     </section>
 
     @if ($products->isEmpty())
         <div class="rounded-2xl border border-dashed border-stone-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-6 py-16 text-center">
-            <p class="text-lg font-medium">این فروشگاه هنوز محصولی منتشر نکرده است.</p>
-            <p class="mt-1 text-sm text-stone-500 dark:text-slate-400">لطفاً بعداً دوباره سر بزنید.</p>
+            @if ($search !== '')
+                <p class="text-lg font-medium">محصولی با این جستجو پیدا نشد.</p>
+                <p class="mt-1 text-sm text-stone-500 dark:text-slate-400">واژه دیگری را امتحان کنید.</p>
+            @else
+                <p class="text-lg font-medium">این فروشگاه هنوز محصولی منتشر نکرده است.</p>
+                <p class="mt-1 text-sm text-stone-500 dark:text-slate-400">لطفاً بعداً دوباره سر بزنید.</p>
+            @endif
         </div>
     @else
         <section class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" aria-label="محصولات">
             @foreach ($products as $product)
                 <article class="flex flex-col rounded-2xl border border-stone-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm transition hover:shadow-md">
-                    <div class="flex h-32 items-center justify-center rounded-xl bg-stone-100 dark:bg-slate-800 text-stone-400 dark:text-slate-500">
-                        <span class="text-xs uppercase tracking-wider">تصویر محصول</span>
-                    </div>
+                    @if ($product->image_url)
+                        <img
+                            src="{{ $product->image_url }}"
+                            alt="{{ $product->title }}"
+                            loading="lazy"
+                            class="h-40 w-full rounded-xl object-cover"
+                        >
+                    @else
+                        <div class="flex h-40 items-center justify-center rounded-xl bg-stone-100 dark:bg-slate-800 text-stone-400 dark:text-slate-500">
+                            <span class="text-xs uppercase tracking-wider">تصویر محصول</span>
+                        </div>
+                    @endif
 
                     <h2 class="mt-4 line-clamp-2 text-base font-semibold">{{ $product->title }}</h2>
 
