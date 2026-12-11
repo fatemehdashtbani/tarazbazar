@@ -15,7 +15,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         User::factory()->admin()->create([
-            'name' => 'مدیر تاراز بازار',
+            'name' => 'مدیر تراز بازار',
             'email' => 'admin@tarazbazar.com',
         ]);
 

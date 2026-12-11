@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\StoreController as AdminStoreController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\Seller\DashboardController as SellerDashboardController;
 use App\Http\Controllers\Seller\InvoiceController;
 use App\Http\Controllers\Seller\ProductController;
 use App\Http\Controllers\Shop\CartController;
@@ -41,7 +42,7 @@ Route::middleware(['auth', 'role:seller', 'store.active'])
     ->prefix('seller')
     ->name('seller.')
     ->group(function () {
-        Route::get('/dashboard', fn () => view('seller.dashboard'))->name('dashboard');
+        Route::get('/dashboard', [SellerDashboardController::class, 'index'])->name('dashboard');
         Route::patch('/products/{product}/visibility', [ProductController::class, 'updateVisibility'])->name('products.visibility.update');
         Route::resource('products', ProductController::class);
         Route::resource('invoices', InvoiceController::class)->only(['index', 'create', 'store', 'show']);

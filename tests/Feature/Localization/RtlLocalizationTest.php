@@ -45,6 +45,6 @@ class RtlLocalizationTest extends TestCase
             ->assertOk()
             ->assertSee('lang="fa"', false)
             ->assertSee('dir="rtl"', false)
-            ->assertSee('ورود به تاراز بازار');
+            ->assertSee('ورود به تراز بازار');
     }
 }

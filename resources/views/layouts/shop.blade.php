@@ -3,7 +3,12 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', $store->name) — تاراز بازار</title>
+    <title>@yield('title', $store->name) — تراز بازار</title>
+
+    <link rel="icon" type="image/png" sizes="256x256" href="{{ asset('favicon.png') }}">
+    <link rel="icon" type="image/x-icon" sizes="any" href="{{ asset('favicon.ico') }}">
+    <link rel="shortcut icon" href="{{ asset('favicon.ico') }}" type="image/x-icon">
+    <link rel="apple-touch-icon" href="{{ asset('favicon.png') }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,46 +17,64 @@
     @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
         @vite(['resources/css/app.css'])
     @endif
-</head>
-<body class="min-h-screen bg-stone-50 text-stone-900 antialiased">
-    <header class="border-b border-stone-200 bg-white">
-        <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
-            <div class="min-w-0">
-                <a href="{{ route('shop.show', $store) }}" class="block truncate text-lg font-semibold tracking-tight">
-                    {{ $store->name }}
-                </a>
-                <p class="text-xs uppercase tracking-wider text-stone-500">فروشگاه تاراز بازار</p>
-            </div>
 
-            <nav class="flex items-center gap-3">
-                <a href="{{ route('shop.orders.index', $store) }}" class="text-sm font-medium text-stone-600 hover:text-stone-900">
+    <script>
+        (function () {
+            try {
+                var stored = localStorage.getItem('panel-theme');
+
+                if (stored === 'dark' || (! stored && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (error) {}
+        })();
+    </script>
+</head>
+<body class="min-h-screen bg-stone-50 text-stone-900 antialiased dark:bg-slate-950 dark:text-slate-100">
+    <header class="sticky top-0 z-30 border-b border-stone-200 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-slate-900/95">
+        <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-3 sm:px-6">
+            <a href="{{ route('shop.show', $store) }}" class="flex min-w-0 flex-1 items-center gap-3">
+                <img
+                    src="{{ asset('images/logo.png') }}"
+                    alt="تراز بازار"
+                    class="h-10 w-auto shrink-0"
+                >
+                <span class="min-w-0">
+                    <span class="block truncate text-base font-semibold tracking-tight">{{ $store->name }}</span>
+                    <span class="block text-[11px] uppercase tracking-wider text-stone-500 dark:text-slate-400">فروشگاه تراز بازار</span>
+                </span>
+            </a>
+
+            <nav class="flex w-full items-center justify-between gap-2 sm:w-auto sm:justify-end sm:gap-3">
+                <a href="{{ route('shop.orders.index', $store) }}" class="text-sm font-medium text-stone-600 hover:text-stone-900 dark:text-slate-300 dark:hover:text-white">
                     سفارش‌های من
                 </a>
-                <a href="{{ route('login') }}" class="hidden text-sm text-stone-500 hover:text-stone-900 sm:inline">
+                <a href="{{ route('login') }}" class="hidden text-sm text-stone-500 hover:text-stone-900 sm:inline dark:text-slate-400 dark:hover:text-white">
                     ورود فروشندگان
                 </a>
                 <a
                     href="{{ route('shop.cart.show', $store) }}"
-                    class="inline-flex items-center gap-2 rounded-full border border-stone-300 px-4 py-2 text-sm font-medium text-stone-700 transition hover:border-stone-400 hover:bg-stone-100"
+                    class="inline-flex items-center gap-2 rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-700 transition hover:border-stone-400 hover:bg-stone-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
                 >
                     سبد خرید
-                    <span class="inline-flex min-w-6 justify-center rounded-full bg-stone-900 px-1.5 py-0.5 text-xs font-semibold text-white">
+                    <span class="inline-flex min-w-6 justify-center rounded-full bg-stone-900 px-1.5 py-0.5 text-xs font-semibold text-white dark:bg-slate-100 dark:text-slate-900">
                         {{ $cartCount ?? 0 }}
                     </span>
                 </a>
+                @include('layouts.partials.theme-toggle')
             </nav>
         </div>
     </header>
 
     <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
         @if (session('status'))
-            <div class="mb-6 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800" role="status">
+            <div class="mb-6 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300" role="status">
                 {{ session('status') }}
             </div>
         @endif
 
         @if ($errors->any())
-            <div class="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">
+            <div class="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300" role="alert">
                 <ul class="flex flex-col gap-1">
                     @foreach ($errors->all() as $error)
                         <li>{{ $error }}</li>
@@ -63,10 +86,28 @@
         @yield('content')
     </main>
 
-    <footer class="border-t border-stone-200 py-8">
-        <p class="mx-auto max-w-6xl px-4 text-sm text-stone-500 sm:px-6">
-            قدرت‌گرفته از تاراز بازار
+    <footer class="border-t border-stone-200 py-8 dark:border-slate-800">
+        <p class="mx-auto max-w-6xl px-4 text-sm text-stone-500 sm:px-6 dark:text-slate-400">
+            قدرت‌گرفته از تراز بازار
         </p>
     </footer>
+
+    <script>
+        (function () {
+            var toggle = document.getElementById('panel-theme-toggle');
+
+            if (! toggle) {
+                return;
+            }
+
+            toggle.addEventListener('click', function () {
+                var dark = document.documentElement.classList.toggle('dark');
+
+                try {
+                    localStorage.setItem('panel-theme', dark ? 'dark' : 'light');
+                } catch (error) {}
+            });
+        })();
+    </script>
 </body>
 </html>

@@ -15,6 +15,11 @@ class Product extends Model
     use HasFactory;
 
     /**
+     * A product with this stock or less needs attention.
+     */
+    public const LOW_STOCK_THRESHOLD = 5;
+
+    /**
      * Get the attributes that should be cast.
      *
      * @return array<string, string>
