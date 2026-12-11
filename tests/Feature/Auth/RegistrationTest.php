@@ -29,7 +29,7 @@ class RegistrationTest extends TestCase
     {
         $this->get(route('login'))
             ->assertOk()
-            ->assertSee('ثبت‌نام کنید')
+            ->assertSee('ثبت‌نام فروشنده')
             ->assertSee(route('register'), false);
     }
 

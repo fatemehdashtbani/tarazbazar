@@ -83,7 +83,7 @@ class CheckoutTest extends TestCase
 
         $response->assertSessionHasErrors('cart');
         $response->assertSessionHasErrors([
-            'cart' => 'Insufficient stock for "Rug". Available: 1.',
+            'cart' => 'موجودی «Rug» کافی نیست. موجودی فعلی: 1.',
         ]);
 
         $this->assertDatabaseCount('invoices', 0);

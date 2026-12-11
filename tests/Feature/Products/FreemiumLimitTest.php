@@ -27,7 +27,7 @@ class FreemiumLimitTest extends TestCase
         $response->assertUnprocessable()
             ->assertJsonPath(
                 'errors.product.0',
-                'You have reached the 50 product limit on the Free plan. Upgrade to Pro to add more products.'
+                'به سقف 50 کالا در پلن رایگان رسیده‌اید. برای افزودن کالای بیشتر به پلن ویژه ارتقا دهید.'
             );
         $this->assertDatabaseCount('products', 50);
     }

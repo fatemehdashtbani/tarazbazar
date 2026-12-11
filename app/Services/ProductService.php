@@ -23,7 +23,7 @@ class ProductService
         if ($store->plan === StorePlan::Free && $store->products()->count() >= self::FREE_PLAN_PRODUCT_LIMIT) {
             throw ValidationException::withMessages([
                 'product' => sprintf(
-                    'You have reached the %d product limit on the Free plan. Upgrade to Pro to add more products.',
+                    'به سقف %d کالا در پلن رایگان رسیده‌اید. برای افزودن کالای بیشتر به پلن ویژه ارتقا دهید.',
                     self::FREE_PLAN_PRODUCT_LIMIT,
                 ),
             ]);

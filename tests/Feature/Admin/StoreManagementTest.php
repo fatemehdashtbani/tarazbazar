@@ -87,7 +87,7 @@ class StoreManagementTest extends TestCase
 
         $response->assertUnprocessable()
             ->assertJsonValidationErrors([
-                'store' => 'This store has invoices and cannot be deleted because accounting history must be preserved.',
+                'store' => 'این فروشگاه فاکتور دارد و حذف نمی‌شود، چون سابقه حسابداری باید حفظ شود.',
             ]);
 
         $this->assertModelExists($store);

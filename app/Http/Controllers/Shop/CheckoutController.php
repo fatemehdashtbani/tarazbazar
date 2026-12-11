@@ -40,7 +40,7 @@ class CheckoutController extends Controller
 
         if ($lines === []) {
             throw ValidationException::withMessages([
-                'cart' => 'Your cart is empty.',
+                'cart' => 'سبد خرید شما خالی است.',
             ]);
         }
 

@@ -33,7 +33,7 @@ class StoreService
     {
         if ($store->invoices()->exists()) {
             throw ValidationException::withMessages([
-                'store' => 'This store has invoices and cannot be deleted because accounting history must be preserved.',
+                'store' => 'این فروشگاه فاکتور دارد و حذف نمی‌شود، چون سابقه حسابداری باید حفظ شود.',
             ]);
         }
 

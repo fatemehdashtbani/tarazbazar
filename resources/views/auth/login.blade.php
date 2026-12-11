@@ -1,55 +1,81 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-    <meta charset="utf-8">
-    <title>ورود — تاراز بازار</title>
+@extends('layouts.auth')
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Vazirmatn', Tahoma, ui-sans-serif, system-ui, sans-serif; }
-    </style>
-</head>
-<body>
-    <main>
-        <h1>ورود به تاراز بازار</h1>
+@section('title', 'ورود')
 
-        <form method="POST" action="{{ route('login') }}">
-            @csrf
+@section('heading', 'ورود به تراز بازار')
+@section('description', 'برای مدیریت فروشگاه و حساب‌ها وارد حساب خود شوید.')
 
-            <p>
-                <label for="email">ایمیل</label>
-                <input id="email" name="email" type="email" value="{{ old('email') }}" required autofocus>
-            </p>
+@section('form')
+    <form method="POST" action="{{ route('login') }}" class="flex flex-col gap-5">
+        @csrf
 
+        <div>
+            <label for="email" class="block text-sm font-medium text-slate-700 dark:text-slate-200">ایمیل</label>
+            <input
+                id="email"
+                name="email"
+                type="email"
+                value="{{ old('email') }}"
+                required
+                autofocus
+                autocomplete="email"
+                dir="ltr"
+                class="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-left text-sm text-slate-900 shadow-sm transition placeholder:text-slate-400 focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-slate-400 dark:focus:ring-slate-400/20"
+            >
             @error('email')
-                <p role="alert">{{ $message }}</p>
+                <p class="mt-1.5 text-xs text-red-600 dark:text-red-400" role="alert">{{ $message }}</p>
             @enderror
+        </div>
 
-            <p>
-                <label for="password">رمز عبور</label>
-                <input id="password" name="password" type="password" required>
-            </p>
-
+        <div>
+            <label for="password" class="block text-sm font-medium text-slate-700 dark:text-slate-200">رمز عبور</label>
+            <div class="relative mt-1.5">
+                <input
+                    id="password"
+                    name="password"
+                    type="password"
+                    required
+                    autocomplete="current-password"
+                    class="w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-11 pr-3.5 text-sm text-slate-900 shadow-sm transition placeholder:text-slate-400 focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-slate-400 dark:focus:ring-slate-400/20"
+                >
+                <button
+                    type="button"
+                    data-password-toggle="password"
+                    aria-label="نمایش رمز عبور"
+                    class="absolute inset-y-0 left-1 flex items-center rounded-lg px-2 text-slate-400 transition hover:text-slate-700 dark:hover:text-slate-200"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5" aria-hidden="true">
+                        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                </button>
+            </div>
             @error('password')
-                <p role="alert">{{ $message }}</p>
+                <p class="mt-1.5 text-xs text-red-600 dark:text-red-400" role="alert">{{ $message }}</p>
             @enderror
+        </div>
 
-            <p>
-                <label for="remember">
-                    <input id="remember" name="remember" type="checkbox" value="1">
-                    مرا به خاطر بسپار
-                </label>
-            </p>
+        <label for="remember" class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
+            <input
+                id="remember"
+                name="remember"
+                type="checkbox"
+                value="1"
+                class="h-4 w-4 rounded border-slate-300 text-slate-900 focus:ring-2 focus:ring-slate-900/20 focus:ring-offset-0 dark:border-slate-600 dark:bg-slate-950"
+            >
+            مرا به خاطر بسپار
+        </label>
 
-            <button type="submit">ورود</button>
-        </form>
+        <button
+            type="submit"
+            class="inline-flex w-full items-center justify-center rounded-lg bg-slate-900 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800 focus:ring-2 focus:ring-slate-900/20 focus:outline-none dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white"
+        >
+            ورود به حساب
+        </button>
+    </form>
+@endsection
 
-        <p>
-            حساب کاربری ندارید؟
-            <a href="{{ route('register') }}">ثبت‌نام کنید</a>
-        </p>
-    </main>
-</body>
-</html>
+@section('alternate')
+    حساب کاربری ندارید؟
+    <a href="{{ route('register') }}" class="font-semibold text-slate-900 underline underline-offset-4 dark:text-white">ثبت‌نام فروشنده</a>
+@endsection

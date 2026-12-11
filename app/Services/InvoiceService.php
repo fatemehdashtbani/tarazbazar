@@ -35,7 +35,7 @@ class InvoiceService
                 if ($type === InvoiceType::Sell && $quantity > $product->stock) {
                     throw ValidationException::withMessages([
                         "items.{$index}.quantity" => sprintf(
-                            'Insufficient stock for "%s". Available: %d.',
+                            'موجودی «%s» کافی نیست. موجودی فعلی: %d.',
                             $product->title,
                             $product->stock,
                         ),

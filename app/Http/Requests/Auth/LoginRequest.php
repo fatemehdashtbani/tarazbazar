@@ -37,6 +37,20 @@ class LoginRequest extends FormRequest
     }
 
     /**
+     * Get the Persian error messages for the login rules.
+     *
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'email.required' => 'ایمیل را وارد کنید.',
+            'email.email' => 'ایمیل وارد شده معتبر نیست.',
+            'password.required' => 'رمز عبور را وارد کنید.',
+        ];
+    }
+
+    /**
      * Attempt to authenticate the request's credentials.
      *
      * @throws ValidationException
@@ -51,12 +65,12 @@ class LoginRequest extends FormRequest
             RateLimiter::hit($this->throttleKey());
 
             throw ValidationException::withMessages([
-                'email' => trans('auth.failed'),
+                'email' => 'ایمیل یا رمز عبور درست نیست.',
             ]);
         }
 
         if ($user->store?->status === StoreStatus::Suspended) {
-            abort(403, 'This store has been suspended.');
+            abort(403, 'فروشگاه شما تعلیق شده است.');
         }
 
         Auth::login($user, $this->boolean('remember'));
@@ -80,10 +94,7 @@ class LoginRequest extends FormRequest
         $seconds = RateLimiter::availableIn($this->throttleKey());
 
         throw ValidationException::withMessages([
-            'email' => trans('auth.throttle', [
-                'seconds' => $seconds,
-                'minutes' => ceil($seconds / 60),
-            ]),
+            'email' => 'تلاش‌های ورود بیش از حد مجاز بود. لطفا '.ceil($seconds / 60).' دقیقه دیگر دوباره امتحان کنید.',
         ]);
     }
 

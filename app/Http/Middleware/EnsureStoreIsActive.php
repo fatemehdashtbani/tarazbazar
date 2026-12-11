@@ -17,7 +17,7 @@ class EnsureStoreIsActive
     public function handle(Request $request, Closure $next): Response
     {
         if ($request->user()?->store?->status === StoreStatus::Suspended) {
-            abort(403, 'This store has been suspended.');
+            abort(403, 'فروشگاه شما تعلیق شده است.');
         }
 
         return $next($request);

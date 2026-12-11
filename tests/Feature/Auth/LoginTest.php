@@ -41,7 +41,7 @@ class LoginTest extends TestCase
 
         $this->get(route('seller.dashboard'))
             ->assertOk()
-            ->assertSee('داشبورد فروشنده');
+            ->assertSee('داشبورد فروشگاه');
     }
 
     public function test_customer_can_login_and_access_storefront(): void

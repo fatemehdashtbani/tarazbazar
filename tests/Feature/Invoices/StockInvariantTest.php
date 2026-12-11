@@ -30,7 +30,7 @@ class StockInvariantTest extends TestCase
 
         $response->assertUnprocessable()
             ->assertJsonValidationErrors([
-                'items.0.quantity' => 'Insufficient stock for "Rug". Available: 5.',
+                'items.0.quantity' => 'موجودی «Rug» کافی نیست. موجودی فعلی: 5.',
             ]);
 
         $this->assertDatabaseCount('invoices', 0);

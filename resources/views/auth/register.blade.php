@@ -1,113 +1,115 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>ثبت‌نام فروشنده — تاراز بازار</title>
+@extends('layouts.auth')
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Vazirmatn', Tahoma, ui-sans-serif, system-ui, sans-serif; }
-    </style>
-</head>
-<body class="min-h-screen bg-stone-100 text-stone-900 antialiased">
-    <main class="mx-auto flex min-h-screen max-w-lg flex-col justify-center px-4 py-10">
-        <div class="rounded-2xl border border-stone-200 bg-white p-8 shadow-sm">
-            <h1 class="text-2xl font-semibold tracking-tight">ثبت‌نام فروشنده</h1>
-            <p class="mt-2 text-sm text-stone-500">با ساخت حساب، فروشگاه شما روی تاراز بازار راه‌اندازی می‌شود.</p>
+@section('title', 'ثبت‌نام فروشنده')
 
-            @if ($errors->any())
-                <div class="mt-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">
-                    <ul class="flex flex-col gap-1">
-                        @foreach ($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
-                </div>
-            @endif
+@section('heading', 'ثبت‌نام فروشنده')
+@section('description', 'با ساخت حساب، فروشگاه شما روی تراز بازار راه‌اندازی می‌شود.')
 
-            <form method="POST" action="{{ route('register.store') }}" class="mt-6 flex flex-col gap-4">
-                @csrf
+@section('form')
+    <form method="POST" action="{{ route('register.store') }}" class="flex flex-col gap-5">
+        @csrf
 
-                <div>
-                    <label for="name" class="block text-sm font-medium text-stone-700">نام و نام خانوادگی</label>
-                    <input
-                        id="name"
-                        name="name"
-                        type="text"
-                        value="{{ old('name') }}"
-                        required
-                        autofocus
-                        autocomplete="name"
-                        class="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 text-sm focus:border-stone-500 focus:ring-2 focus:ring-stone-200 focus:outline-none"
-                    >
-                </div>
+        <div>
+            <label for="name" class="block text-sm font-medium text-slate-700 dark:text-slate-200">نام و نام خانوادگی</label>
+            <input
+                id="name"
+                name="name"
+                type="text"
+                value="{{ old('name') }}"
+                required
+                autofocus
+                autocomplete="name"
+                class="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm transition placeholder:text-slate-400 focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-slate-400 dark:focus:ring-slate-400/20"
+            >
+            @error('name')
+                <p class="mt-1.5 text-xs text-red-600 dark:text-red-400" role="alert">{{ $message }}</p>
+            @enderror
+        </div>
 
-                <div>
-                    <label for="email" class="block text-sm font-medium text-stone-700">ایمیل</label>
-                    <input
-                        id="email"
-                        name="email"
-                        type="email"
-                        value="{{ old('email') }}"
-                        required
-                        autocomplete="email"
-                        dir="ltr"
-                        class="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 text-left text-sm focus:border-stone-500 focus:ring-2 focus:ring-stone-200 focus:outline-none"
-                    >
-                </div>
+        <div>
+            <label for="email" class="block text-sm font-medium text-slate-700 dark:text-slate-200">ایمیل</label>
+            <input
+                id="email"
+                name="email"
+                type="email"
+                value="{{ old('email') }}"
+                required
+                autocomplete="email"
+                dir="ltr"
+                class="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-left text-sm text-slate-900 shadow-sm transition placeholder:text-slate-400 focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-slate-400 dark:focus:ring-slate-400/20"
+            >
+            @error('email')
+                <p class="mt-1.5 text-xs text-red-600 dark:text-red-400" role="alert">{{ $message }}</p>
+            @enderror
+        </div>
 
-                <div>
-                    <label for="store_name" class="block text-sm font-medium text-stone-700">نام فروشگاه</label>
-                    <input
-                        id="store_name"
-                        name="store_name"
-                        type="text"
-                        value="{{ old('store_name') }}"
-                        required
-                        class="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 text-sm focus:border-stone-500 focus:ring-2 focus:ring-stone-200 focus:outline-none"
-                    >
-                </div>
+        <div>
+            <label for="store_name" class="block text-sm font-medium text-slate-700 dark:text-slate-200">نام فروشگاه</label>
+            <input
+                id="store_name"
+                name="store_name"
+                type="text"
+                value="{{ old('store_name') }}"
+                required
+                class="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm transition placeholder:text-slate-400 focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-slate-400 dark:focus:ring-slate-400/20"
+            >
+            @error('store_name')
+                <p class="mt-1.5 text-xs text-red-600 dark:text-red-400" role="alert">{{ $message }}</p>
+            @enderror
+        </div>
 
-                <div>
-                    <label for="password" class="block text-sm font-medium text-stone-700">رمز عبور</label>
+        <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+                <label for="password" class="block text-sm font-medium text-slate-700 dark:text-slate-200">رمز عبور</label>
+                <div class="relative mt-1.5">
                     <input
                         id="password"
                         name="password"
                         type="password"
                         required
                         autocomplete="new-password"
-                        class="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 text-sm focus:border-stone-500 focus:ring-2 focus:ring-stone-200 focus:outline-none"
+                        class="w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-11 pr-3.5 text-sm text-slate-900 shadow-sm transition placeholder:text-slate-400 focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-slate-400 dark:focus:ring-slate-400/20"
                     >
-                </div>
-
-                <div>
-                    <label for="password_confirmation" class="block text-sm font-medium text-stone-700">تکرار رمز عبور</label>
-                    <input
-                        id="password_confirmation"
-                        name="password_confirmation"
-                        type="password"
-                        required
-                        autocomplete="new-password"
-                        class="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 text-sm focus:border-stone-500 focus:ring-2 focus:ring-stone-200 focus:outline-none"
+                    <button
+                        type="button"
+                        data-password-toggle="password"
+                        aria-label="نمایش رمز عبور"
+                        class="absolute inset-y-0 left-1 flex items-center rounded-lg px-2 text-slate-400 transition hover:text-slate-700 dark:hover:text-slate-200"
                     >
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5" aria-hidden="true">
+                            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </button>
                 </div>
+                @error('password')
+                    <p class="mt-1.5 text-xs text-red-600 dark:text-red-400" role="alert">{{ $message }}</p>
+                @enderror
+            </div>
 
-                <button
-                    type="submit"
-                    class="mt-2 inline-flex w-full justify-center rounded-lg bg-stone-900 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-stone-800"
+            <div>
+                <label for="password_confirmation" class="block text-sm font-medium text-slate-700 dark:text-slate-200">تکرار رمز عبور</label>
+                <input
+                    id="password_confirmation"
+                    name="password_confirmation"
+                    type="password"
+                    required
+                    autocomplete="new-password"
+                    class="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm transition placeholder:text-slate-400 focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-slate-400 dark:focus:ring-slate-400/20"
                 >
-                    ایجاد حساب فروشنده
-                </button>
-            </form>
-
-            <p class="mt-6 text-center text-sm text-stone-500">
-                قبلاً ثبت‌نام کرده‌اید؟
-                <a href="{{ route('login') }}" class="font-medium text-stone-900 underline underline-offset-4">ورود</a>
-            </p>
+            </div>
         </div>
-    </main>
-</body>
-</html>
+
+        <button
+            type="submit"
+            class="inline-flex w-full items-center justify-center rounded-lg bg-slate-900 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800 focus:ring-2 focus:ring-slate-900/20 focus:outline-none dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white"
+        >
+            ایجاد حساب فروشنده
+        </button>
+    </form>
+@endsection
+
+@section('alternate')
+    قبلا ثبت‌نام کرده‌اید؟
+    <a href="{{ route('login') }}" class="font-semibold text-slate-900 underline underline-offset-4 dark:text-white">ورود</a>
+@endsection
