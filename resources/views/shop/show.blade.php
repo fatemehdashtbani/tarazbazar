@@ -5,33 +5,33 @@
 @section('content')
     <section class="mb-8">
         <h1 class="text-3xl font-semibold tracking-tight">{{ $store->name }}</h1>
-        <p class="mt-2 text-stone-500">محصولات منتشرشده این فروشگاه را ببینید.</p>
+        <p class="mt-2 text-stone-500 dark:text-slate-400">محصولات منتشرشده این فروشگاه را ببینید.</p>
     </section>
 
     @if ($products->isEmpty())
-        <div class="rounded-2xl border border-dashed border-stone-300 bg-white px-6 py-16 text-center">
+        <div class="rounded-2xl border border-dashed border-stone-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-6 py-16 text-center">
             <p class="text-lg font-medium">این فروشگاه هنوز محصولی منتشر نکرده است.</p>
-            <p class="mt-1 text-sm text-stone-500">لطفاً بعداً دوباره سر بزنید.</p>
+            <p class="mt-1 text-sm text-stone-500 dark:text-slate-400">لطفاً بعداً دوباره سر بزنید.</p>
         </div>
     @else
         <section class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" aria-label="محصولات">
             @foreach ($products as $product)
-                <article class="flex flex-col rounded-2xl border border-stone-200 bg-white p-5 shadow-sm transition hover:shadow-md">
-                    <div class="flex h-32 items-center justify-center rounded-xl bg-stone-100 text-stone-400">
+                <article class="flex flex-col rounded-2xl border border-stone-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm transition hover:shadow-md">
+                    <div class="flex h-32 items-center justify-center rounded-xl bg-stone-100 dark:bg-slate-800 text-stone-400 dark:text-slate-500">
                         <span class="text-xs uppercase tracking-wider">تصویر محصول</span>
                     </div>
 
                     <h2 class="mt-4 line-clamp-2 text-base font-semibold">{{ $product->title }}</h2>
 
                     <p class="mt-2 text-xl font-semibold tabular-nums">
-                        {{ number_format((float) $product->price, 2) }}
-                        <span class="text-sm font-normal text-stone-500">تومان</span>
+                        {{ number_format((float) $product->price) }}
+                        <span class="text-sm font-normal text-stone-500 dark:text-slate-400">تومان</span>
                     </p>
 
                     <p @class([
                         'mt-1 text-xs font-medium',
-                        'text-emerald-600' => $product->stock > 0,
-                        'text-red-600' => $product->stock === 0,
+                        'text-emerald-600 dark:text-emerald-400' => $product->stock > 0,
+                        'text-red-600 dark:text-red-400' => $product->stock === 0,
                     ])>
                         {{ $product->stock > 0 ? 'موجودی: '.$product->stock.' عدد' : 'ناموجود' }}
                     </p>
@@ -43,7 +43,7 @@
                         <button
                             type="submit"
                             @disabled($product->stock === 0)
-                            class="w-full rounded-lg bg-stone-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-stone-800 disabled:cursor-not-allowed disabled:bg-stone-300 disabled:text-stone-500"
+                            class="w-full rounded-lg bg-stone-900 dark:bg-white dark:text-slate-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-stone-800 dark:hover:bg-slate-200 disabled:cursor-not-allowed disabled:bg-stone-300 disabled:text-stone-500"
                         >
                             {{ $product->stock === 0 ? 'ناموجود' : 'افزودن به سبد خرید' }}
                         </button>

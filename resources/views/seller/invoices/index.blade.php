@@ -47,7 +47,7 @@
                                     </span>
                                 </td>
                                 <td class="px-6 py-4 text-slate-600 dark:text-slate-300">{{ $invoice->items_count }}</td>
-                                <td class="px-6 py-4 text-left text-slate-700 dark:text-slate-200">{{ number_format((float) $invoice->total_amount, 2) }}</td>
+                                <td class="px-6 py-4 text-left text-slate-700 dark:text-slate-200">{{ number_format((float) $invoice->total_amount) }}</td>
                             </tr>
                         @endforeach
                     </tbody>

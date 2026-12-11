@@ -29,7 +29,7 @@ class StorefrontTest extends TestCase
             ->assertOk()
             ->assertSee('Taraz Textiles')
             ->assertSee('Handmade rug')
-            ->assertSee('1,200.00')
+            ->assertSee('1,200')
             ->assertDontSee('Draft rug');
     }
 

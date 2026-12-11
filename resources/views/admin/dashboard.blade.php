@@ -4,7 +4,7 @@
 @extends('layouts.admin')
 
 @section('title', 'داشبورد مدیریت')
-@section('heading', 'داشبورد مدیریت')
+@section('page-heading', 'داشبورد مدیریت')
 
 @section('content')
     <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="خلاصه پلتفرم">
@@ -22,7 +22,7 @@
         </div>
         <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
             <p class="text-sm text-slate-500 dark:text-slate-400">فروش کل</p>
-            <p class="mt-2 text-3xl font-semibold tabular-nums">{{ number_format($stats['revenue'], 2) }}</p>
+            <p class="mt-2 text-3xl font-semibold tabular-nums">{{ number_format($stats['revenue']) }}</p>
         </div>
     </section>
 

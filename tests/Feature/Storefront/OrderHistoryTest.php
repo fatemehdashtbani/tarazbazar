@@ -52,7 +52,7 @@ class OrderHistoryTest extends TestCase
             ->assertOk()
             ->assertSee('سفارش‌های من')
             ->assertSee('#'.$invoice->id)
-            ->assertSee('2,400.00')
+            ->assertSee('2,400')
             ->assertSee('تکمیل شده');
     }
 

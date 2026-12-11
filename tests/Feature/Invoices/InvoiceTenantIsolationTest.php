@@ -62,8 +62,8 @@ class InvoiceTenantIsolationTest extends TestCase
         $this->actingAs($seller)
             ->get(route('seller.invoices.index'))
             ->assertOk()
-            ->assertSee('111.00')
-            ->assertDontSee('222.00');
+            ->assertSee('111')
+            ->assertDontSee('222');
     }
 
     public function test_seller_cannot_view_invoice_of_another_store(): void
@@ -93,6 +93,6 @@ class InvoiceTenantIsolationTest extends TestCase
             ->get(route('seller.invoices.show', $invoice))
             ->assertOk()
             ->assertSee('Visible product')
-            ->assertSee('123.45');
+            ->assertSee('123 تومان');
     }
 }

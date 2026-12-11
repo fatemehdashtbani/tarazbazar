@@ -10,7 +10,7 @@
         </div>
 
         <span class="rounded-full bg-white dark:bg-slate-900 px-4 py-2 text-sm font-semibold text-slate-700 dark:text-slate-200 shadow-sm ring-1 ring-slate-200 dark:ring-slate-800">
-            {{ number_format((float) $invoice->total_amount, 2) }} تومان
+            {{ number_format((float) $invoice->total_amount) }} تومان
         </span>
     </div>
 
@@ -30,8 +30,8 @@
                         <tr class="border-t border-slate-100 dark:border-slate-800">
                             <td class="px-6 py-4 text-slate-700 dark:text-slate-200">{{ $item->product->title }}</td>
                             <td class="px-6 py-4 text-slate-600 dark:text-slate-300">{{ $item->quantity }}</td>
-                            <td class="px-6 py-4 text-slate-600 dark:text-slate-300">{{ number_format((float) $item->unit_price, 2) }}</td>
-                            <td class="px-6 py-4 text-left text-slate-700 dark:text-slate-200">{{ number_format((float) $item->line_total, 2) }}</td>
+                            <td class="px-6 py-4 text-slate-600 dark:text-slate-300">{{ number_format((float) $item->unit_price) }}</td>
+                            <td class="px-6 py-4 text-left text-slate-700 dark:text-slate-200">{{ number_format((float) $item->line_total) }}</td>
                         </tr>
                     @endforeach
                 </tbody>

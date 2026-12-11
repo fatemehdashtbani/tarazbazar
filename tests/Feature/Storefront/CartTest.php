@@ -56,7 +56,7 @@ class CartTest extends TestCase
             ->assertOk()
             ->assertSee('Handmade rug')
             ->assertSee('Copper pot')
-            ->assertSee('2,750.50');
+            ->assertSee('2,751');
     }
 
     public function test_guest_can_remove_a_product_from_the_cart(): void

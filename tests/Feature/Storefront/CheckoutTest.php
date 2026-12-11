@@ -118,7 +118,7 @@ class CheckoutTest extends TestCase
         $this->get(route('shop.checkout.create', $store))
             ->assertOk()
             ->assertSee('Handmade rug')
-            ->assertSee('2,400.00')
+            ->assertSee('2,400')
             ->assertSee('شماره تماس');
     }
 
