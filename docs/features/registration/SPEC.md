@@ -8,6 +8,8 @@ Source: `docs/SRS.md` (accounts, sellers, stores).
 | --- | --- | --- | --- |
 | GET | `/register` | `register` | `guest` |
 | POST | `/register` | `register.store` | `guest` |
+| GET | `/register/customer` | `register.customer` | `guest` |
+| POST | `/register/customer` | `register.customer.store` | `guest` |
 
 ## Form
 
@@ -26,8 +28,14 @@ Source: `docs/SRS.md` (accounts, sellers, stores).
 - The seller is logged in immediately (session regenerated) and redirected to `seller.dashboard`.
 - The login page links to registration with “حساب کاربری ندارید؟ ثبت‌نام کنید”.
 
+## Customer registration
+
+- The customer form needs `name`, `email`, and `password` (confirmed, Laravel defaults).
+- A customer user is created with `role = customer` and no store.
+- The customer is logged in immediately and redirected to the intended page or `/storefront`.
+
 ## Out of scope
 
 - Email verification, invitations, and admin approval of new stores.
 - Choosing a plan at registration (everyone starts on Free).
-- Customer self-registration; buyers remain guests in this MVP.
+- Seller and customer registration are separate flows; a customer account has no store.

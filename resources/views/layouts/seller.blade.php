@@ -20,7 +20,18 @@
             ['label' => 'افزودن کالا', 'route' => 'seller.products.create', 'active' => request()->routeIs('seller.products.create')],
             ['label' => 'ثبت عملیات انبار', 'route' => 'seller.invoices.create', 'active' => request()->routeIs('seller.invoices.create')],
             ['label' => 'فاکتورهای فروش', 'route' => 'seller.invoices.index', 'active' => request()->routeIs('seller.invoices.*')],
+            ['label' => 'اعضا و دسترسی', 'route' => 'seller.team.index', 'active' => request()->routeIs('seller.team.*')],
         ];
+
+        $currentStore = auth()->user()->store;
+        $navItems = array_values(array_filter($navItems, function (array $item) use ($currentStore): bool {
+            if (! str_starts_with($item['route'], 'seller.team.')) {
+                return true;
+            }
+
+            return $currentStore !== null
+                && auth()->user()->canDoInStore($currentStore, \App\Enums\StorePermission::MembersView);
+        }));
     @endphp
 
     @foreach ($navItems as $item)

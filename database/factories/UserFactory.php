@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Enums\StoreRole;
 use App\Enums\UserRole;
 use App\Models\Store;
 use App\Models\User;
@@ -35,6 +36,23 @@ class UserFactory extends Factory
             'role' => UserRole::Customer,
             'store_id' => null,
         ];
+    }
+
+    /**
+     * Give every user with an active store an owner membership.
+     */
+    public function configure(): static
+    {
+        return $this->afterCreating(function (User $user): void {
+            if ($user->store_id === null || $user->memberships()->exists()) {
+                return;
+            }
+
+            $user->memberships()->create([
+                'store_id' => $user->store_id,
+                'role' => StoreRole::Owner,
+            ]);
+        });
     }
 
     /**

@@ -15,7 +15,7 @@
 - `StorefrontController@show` lists published products of an active store and applies the optional `q` title filter with `withQueryString()`.
 - `Product::image_url` returns the public disk URL of `image_path`, or `null` when no image exists.
 - `CartController` handles show/store/destroy.
-- `CheckoutController` validates the buyer, delegates to `InvoiceService`, maps stock failures to a `cart` error, clears the cart, and redirects back to the shop.
+- `CheckoutController` requires an authenticated user (redirecting guests to login), validates the buyer, delegates to `InvoiceService`, maps stock failures to a `cart` error, clears the cart, and redirects back to the shop.
 - `EnsureStoreIsPublic` middleware (`shop.public`) returns 404 for suspended stores on every shop route.
 - Seller `ProductController` gains `updateVisibility`, scoped through the current store.
 

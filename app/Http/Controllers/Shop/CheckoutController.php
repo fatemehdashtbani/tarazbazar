@@ -17,8 +17,12 @@ class CheckoutController extends Controller
     /**
      * Show the checkout form with the cart summary.
      */
-    public function create(Store $store, Cart $cart): View
+    public function create(Store $store, Cart $cart): View|RedirectResponse
     {
+        if (auth()->guest()) {
+            return redirect()->guest(route('login'));
+        }
+
         return view('shop.checkout', [
             'store' => $store,
             'items' => $cart->items($store),
@@ -36,6 +40,10 @@ class CheckoutController extends Controller
         Cart $cart,
         InvoiceService $invoices,
     ): RedirectResponse {
+        if (auth()->guest()) {
+            return redirect()->guest(route('login'));
+        }
+
         $lines = $cart->items($store);
 
         if ($lines === []) {

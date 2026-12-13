@@ -6,9 +6,11 @@ use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\PageController;
 use App\Http\Controllers\Seller\DashboardController as SellerDashboardController;
 use App\Http\Controllers\Seller\InvoiceController;
 use App\Http\Controllers\Seller\ProductController;
+use App\Http\Controllers\Seller\TeamController;
 use App\Http\Controllers\Shop\CartController;
 use App\Http\Controllers\Shop\CheckoutController;
 use App\Http\Controllers\Shop\OrderHistoryController;
@@ -17,13 +19,26 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
-});
+})->name('welcome');
+
+Route::get('/about', [PageController::class, 'about'])->name('about');
+Route::get('/pages/about', [PageController::class, 'about'])->name('pages.about');
+Route::get('/home/about', [PageController::class, 'about'])->name('home.about');
+
+Route::get('/features', [PageController::class, 'features'])->name('features');
+Route::get('/pages/features', [PageController::class, 'features'])->name('pages.features');
+Route::get('/home/features', [PageController::class, 'features'])->name('home.features');
+
+Route::get('/support', [PageController::class, 'support'])->name('support');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
     Route::post('/login', [AuthenticatedSessionController::class, 'store']);
     Route::get('/register', [RegisterController::class, 'create'])->name('register');
     Route::post('/register', [RegisterController::class, 'store'])->name('register.store');
+
+    Route::get('/register/customer', [RegisterController::class, 'createCustomer'])->name('register.customer');
+    Route::post('/register/customer', [RegisterController::class, 'storeCustomer'])->name('register.customer.store');
 
     Route::get('/forgot-password', [PasswordResetLinkController::class, 'create'])->name('password.request');
     Route::post('/forgot-password', [PasswordResetLinkController::class, 'store'])->name('password.email');
@@ -50,27 +65,64 @@ Route::middleware(['auth', 'role:seller', 'store.active'])
     ->name('seller.')
     ->group(function () {
         Route::get('/dashboard', [SellerDashboardController::class, 'index'])->name('dashboard');
-        Route::patch('/products/{product}/visibility', [ProductController::class, 'updateVisibility'])->name('products.visibility.update');
-        Route::resource('products', ProductController::class);
-        Route::resource('invoices', InvoiceController::class)->only(['index', 'create', 'store', 'show']);
-    });
 
-Route::middleware('shop.public')
-    ->prefix('shop/{store:slug}')
-    ->name('shop.')
-    ->group(function () {
-        Route::get('/', [StorefrontController::class, 'show'])->name('show');
+        Route::middleware('store.permission:members.view')->group(function () {
+            Route::get('/team', [TeamController::class, 'index'])->name('team.index');
+        });
 
-        Route::get('/cart', [CartController::class, 'show'])->name('cart.show');
-        Route::post('/cart', [CartController::class, 'store'])->name('cart.store');
-        Route::delete('/cart/{product}', [CartController::class, 'destroy'])->name('cart.destroy');
+        Route::middleware('store.permission:members.manage')->group(function () {
+            Route::post('/team', [TeamController::class, 'store'])->name('team.store');
+            Route::patch('/team/{membership}', [TeamController::class, 'update'])->name('team.update');
+            Route::delete('/team/{membership}', [TeamController::class, 'destroy'])->name('team.destroy');
+        });
 
-        Route::get('/checkout', [CheckoutController::class, 'create'])->name('checkout.create');
-        Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
+        // Register create before show, so `/products/create` is not read as a product id.
+        Route::middleware('store.permission:products.create')->group(function () {
+            Route::resource('products', ProductController::class)->only(['create', 'store']);
+        });
 
-        Route::get('/orders', [OrderHistoryController::class, 'index'])->name('orders.index');
+        Route::middleware('store.permission:products.view')->group(function () {
+            Route::resource('products', ProductController::class)->only(['index', 'show']);
+        });
+
+        Route::middleware('store.permission:products.update')->group(function () {
+            Route::resource('products', ProductController::class)->only(['edit', 'update']);
+            Route::patch('/products/{product}/visibility', [ProductController::class, 'updateVisibility'])->name('products.visibility.update');
+        });
+
+        Route::delete('/products/{product}', [ProductController::class, 'destroy'])
+            ->middleware('store.permission:products.delete')
+            ->name('products.destroy');
+
+        // Register create before show, so `/invoices/create` is not read as an invoice id.
+        Route::middleware('store.permission:accounting.post')->group(function () {
+            Route::resource('invoices', InvoiceController::class)->only(['create', 'store']);
+        });
+
+        Route::middleware('store.permission:accounting.view')->group(function () {
+            Route::resource('invoices', InvoiceController::class)->only(['index', 'show']);
+        });
     });
 
 Route::middleware(['auth', 'role:customer'])
     ->get('/storefront', fn () => view('storefront'))
     ->name('storefront');
+
+/**
+ * Public storefront routes. The store slug is the first URL segment (SRS URL-002).
+ * This group must stay last, so all fixed routes above match first.
+ */
+Route::middleware('shop.public')
+    ->name('shop.')
+    ->group(function () {
+        Route::get('/{store:slug}', [StorefrontController::class, 'show'])->name('show');
+
+        Route::get('/{store:slug}/cart', [CartController::class, 'show'])->name('cart.show');
+        Route::post('/{store:slug}/cart', [CartController::class, 'store'])->name('cart.store');
+        Route::delete('/{store:slug}/cart/{product}', [CartController::class, 'destroy'])->name('cart.destroy');
+
+        Route::get('/{store:slug}/checkout', [CheckoutController::class, 'create'])->name('checkout.create');
+        Route::post('/{store:slug}/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
+
+        Route::get('/{store:slug}/orders', [OrderHistoryController::class, 'index'])->name('orders.index');
+    });

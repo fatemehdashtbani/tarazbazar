@@ -11,7 +11,8 @@
 ## Requirements
 
 - A user has exactly one role: `admin`, `seller`, or `customer`.
-- Sellers belong to a store through `users.store_id`; admins and customers do not require a store.
+- Sellers belong to a store through `users.store_id` (the active store); admins and customers do not require a store.
+- Store roles and permissions are separate from this account role: see `docs/features/store-memberships/SPEC.md`.
 - A user logs in through `POST /login` with `email` and `password` using the standard Laravel session guard.
 - `admin` users can access the admin dashboard and are refused the seller dashboard and storefront.
 - `seller` users can access the seller dashboard and are refused the admin dashboard and storefront.
@@ -43,4 +44,5 @@
 ## Out of Scope (this phase)
 
 - Registration email verification.
+- Customer self-registration is covered in `docs/features/registration/SPEC.md`.
 - Two-factor authentication and password confirmation screens.

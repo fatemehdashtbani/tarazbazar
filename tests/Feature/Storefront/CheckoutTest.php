@@ -5,6 +5,7 @@ namespace Tests\Feature\Storefront;
 use App\Models\Invoice;
 use App\Models\Product;
 use App\Models\Store;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -12,8 +13,22 @@ class CheckoutTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_guest_can_checkout_the_cart(): void
+    public function test_guest_is_redirected_to_login_from_checkout(): void
     {
+        $store = Store::factory()->create();
+
+        $this->get(route('shop.checkout.create', $store))
+            ->assertRedirect(route('login'));
+
+        $this->post(route('shop.checkout.store', $store), [
+            'name' => 'Sara Ahmadi',
+            'phone' => '09120000000',
+        ])->assertRedirect(route('login'));
+    }
+
+    public function test_authenticated_customer_can_checkout_the_cart(): void
+    {
+        $customer = User::factory()->customer()->create();
         $store = Store::factory()->create();
         $product = Product::factory()->for($store)->create([
             'title' => 'Handmade rug',
@@ -23,10 +38,11 @@ class CheckoutTest extends TestCase
 
         $this->post(route('shop.cart.store', $store), ['product_id' => $product->id, 'quantity' => 2]);
 
-        $response = $this->post(route('shop.checkout.store', $store), [
-            'name' => 'Sara Ahmadi',
-            'phone' => '09120000000',
-        ]);
+        $response = $this->actingAs($customer)
+            ->post(route('shop.checkout.store', $store), [
+                'name' => 'Sara Ahmadi',
+                'phone' => '09120000000',
+            ]);
 
         $response->assertRedirect(route('shop.show', $store));
         $response->assertSessionHasNoErrors();
@@ -53,12 +69,14 @@ class CheckoutTest extends TestCase
 
     public function test_customer_name_and_phone_are_required(): void
     {
+        $customer = User::factory()->customer()->create();
         $store = Store::factory()->create();
         $product = Product::factory()->for($store)->create(['stock' => 5]);
 
         $this->post(route('shop.cart.store', $store), ['product_id' => $product->id, 'quantity' => 1]);
 
-        $this->post(route('shop.checkout.store', $store), [])
+        $this->actingAs($customer)
+            ->post(route('shop.checkout.store', $store), [])
             ->assertSessionHasErrors(['name', 'phone']);
 
         $this->assertDatabaseCount('invoices', 0);
@@ -76,10 +94,12 @@ class CheckoutTest extends TestCase
 
         $this->post(route('shop.cart.store', $store), ['product_id' => $product->id, 'quantity' => 3]);
 
-        $response = $this->post(route('shop.checkout.store', $store), [
-            'name' => 'Sara Ahmadi',
-            'phone' => '09120000000',
-        ]);
+        $customer = User::factory()->customer()->create();
+        $response = $this->actingAs($customer)
+            ->post(route('shop.checkout.store', $store), [
+                'name' => 'Sara Ahmadi',
+                'phone' => '09120000000',
+            ]);
 
         $response->assertSessionHasErrors('cart');
         $response->assertSessionHasErrors([
@@ -94,12 +114,14 @@ class CheckoutTest extends TestCase
 
     public function test_checkout_with_an_empty_cart_is_rejected(): void
     {
+        $customer = User::factory()->customer()->create();
         $store = Store::factory()->create();
 
-        $this->post(route('shop.checkout.store', $store), [
-            'name' => 'Sara Ahmadi',
-            'phone' => '09120000000',
-        ])->assertSessionHasErrors('cart');
+        $this->actingAs($customer)
+            ->post(route('shop.checkout.store', $store), [
+                'name' => 'Sara Ahmadi',
+                'phone' => '09120000000',
+            ])->assertSessionHasErrors('cart');
 
         $this->assertDatabaseCount('invoices', 0);
     }
@@ -113,9 +135,11 @@ class CheckoutTest extends TestCase
             'stock' => 5,
         ]);
 
+        $customer = User::factory()->customer()->create();
         $this->post(route('shop.cart.store', $store), ['product_id' => $product->id, 'quantity' => 2]);
 
-        $this->get(route('shop.checkout.create', $store))
+        $this->actingAs($customer)
+            ->get(route('shop.checkout.create', $store))
             ->assertOk()
             ->assertSee('Handmade rug')
             ->assertSee('2,400')

@@ -5,6 +5,7 @@ namespace Tests\Feature\Storefront;
 use App\Models\Invoice;
 use App\Models\Product;
 use App\Models\Store;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -20,12 +21,14 @@ class OrderHistoryTest extends TestCase
             'stock' => 5,
         ]);
 
+        $customer = User::factory()->customer()->create();
         $this->post(route('shop.cart.store', $store), ['product_id' => $product->id, 'quantity' => 1]);
 
-        $this->post(route('shop.checkout.store', $store), [
-            'name' => 'سارا احمدی',
-            'phone' => '09120000000',
-        ]);
+        $this->actingAs($customer)
+            ->post(route('shop.checkout.store', $store), [
+                'name' => 'سارا احمدی',
+                'phone' => '09120000000',
+            ]);
 
         $invoice = Invoice::sole();
 
@@ -40,11 +43,13 @@ class OrderHistoryTest extends TestCase
             'stock' => 5,
         ]);
 
+        $customer = User::factory()->customer()->create();
         $this->post(route('shop.cart.store', $store), ['product_id' => $product->id, 'quantity' => 2]);
-        $this->post(route('shop.checkout.store', $store), [
-            'name' => 'سارا احمدی',
-            'phone' => '09120000000',
-        ]);
+        $this->actingAs($customer)
+            ->post(route('shop.checkout.store', $store), [
+                'name' => 'سارا احمدی',
+                'phone' => '09120000000',
+            ]);
 
         $invoice = Invoice::sole();
 

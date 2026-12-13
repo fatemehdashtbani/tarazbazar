@@ -4,14 +4,21 @@
 @section('page-heading', 'صفحه اصلی')
 
 @section('navigation')
-    <a href="#about" class="flex items-center gap-2 rounded-lg px-4 py-3 text-sm text-slate-400 transition hover:bg-white/5 hover:text-white">
+    <a href="{{ url('/') }}" class="flex items-center gap-2 rounded-lg px-4 py-3 text-sm text-white transition hover:bg-white/5">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 shrink-0" aria-hidden="true">
+            <path d="M3 12l9-9 9 9"/>
+            <path d="M9 21V12h6v9"/>
+        </svg>
+        صفحه اصلی
+    </a>
+    <a href="{{ route('about') }}" class="flex items-center gap-2 rounded-lg px-4 py-3 text-sm text-slate-400 transition hover:bg-white/5 hover:text-white">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" class="h-5 w-5 shrink-0" aria-hidden="true">
             <circle cx="12" cy="12" r="9"/>
             <path d="M12 11v5M12 8h.01"/>
         </svg>
         درباره تراز بازار
     </a>
-    <a href="#features" class="flex items-center gap-2 rounded-lg px-4 py-3 text-sm text-slate-400 transition hover:bg-white/5 hover:text-white">
+    <a href="{{ route('features') }}" class="flex items-center gap-2 rounded-lg px-4 py-3 text-sm text-slate-400 transition hover:bg-white/5 hover:text-white">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 shrink-0" aria-hidden="true">
             <path d="M4 6h16M4 12h16M4 18h16"/>
             <circle cx="8" cy="6" r="1.5"/>
@@ -69,57 +76,65 @@
             @endauth
         </div>
 
-        <section id="about" class="mx-auto max-w-4xl scroll-mt-24">
-            <h2 class="text-center text-2xl font-semibold tracking-tight sm:text-3xl">درباره تراز بازار</h2>
-            <div class="mt-6 space-y-4 text-right text-sm leading-8 text-slate-600 sm:text-base dark:text-slate-300">
-                <p>
-                    تراز بازار یک پلتفرم یکپارچه فروش و حسابداری برای فروشندگان ایرانی است. با یک حساب
-                    می‌توانید کالاها، موجودی، فاکتورها و فروشگاه عمومی خودتان را مدیریت کنید.
-                </p>
-                <p>
-                    هدف ما ساده‌کردن کار روزانه فروشگاه است. دیگر لازم نیست فروش و حساب را در چند ابزار
-                    جدا نگه دارید. همه چیز در یک جا ثبت می‌شود و گزارش‌ها آماده‌اند.
-                </p>
-                <p>
-                    تراز بازار برای فروشندگان کوچک و متوسط ساخته شده است. با پلن رایگان شروع کنید و
-                    هر وقت کسب‌وکارتان رشد کرد، به پلن حرفه‌ای بروید.
-                </p>
+        <section class="grid w-full grid-cols-1 gap-4 sm:grid-cols-3">
+            @foreach ([
+                ['۱۰۰+', 'فروشگاه فعال'],
+                ['۵۰۰۰+', 'محصول ثبت‌شده'],
+                ['۹۹٪', 'رضایت کاربران'],
+            ] as [$number, $label])
+                <div class="rounded-xl border border-slate-300 px-6 py-8 text-center dark:border-white/20">
+                    <div class="text-3xl font-extrabold text-slate-900 sm:text-4xl dark:text-white">{{ $number }}</div>
+                    <div class="mt-2 text-sm text-slate-600 dark:text-slate-300">{{ $label }}</div>
+                </div>
+            @endforeach
+        </section>
+
+        <section class="grid w-full grid-cols-1 gap-6 sm:grid-cols-3">
+            @foreach ([
+                ['feature-management', 'مدیریت آسان', 'فروش، موجودی کالا و گزارش‌های مالی همه در یک پنل.'],
+                ['feature-accounting', 'حسابداری خودکار', 'با هر خرید، فاکتور صادر و موجودی انبار به‌روز می‌شود.'],
+                ['feature-storefront', 'ویترین اختصاصی', 'صفحه فروشگاه خود را با قالب و محصولات دلخواه بسازید.'],
+            ] as [$image, $title, $description])
+                <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                    <img src="{{ asset('images/features/'.$image.'.webp') }}" alt="{{ $title }}" class="aspect-square w-full object-cover">
+                </div>
+            @endforeach
+        </section>
+
+        <section class="w-full rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+            <h2 class="mb-4 text-center text-lg font-semibold text-slate-900 dark:text-white">در سه قدم شروع کنید</h2>
+            <div class="grid grid-cols-1 gap-6 sm:grid-cols-3">
+                @foreach ([
+                    [1, 'step-register', 'ثبت‌نام کنید', 'در کمتر از یک دقیقه فروشگاه خود را بسازید.'],
+                    [2, 'step-add-product', 'محصولات را اضافه کنید', 'کالاها را با قیمت و موجودی وارد کنید.'],
+                    [3, 'step-sell', 'بفروشید و حساب کنید', 'گزارش فروش و فاکتورها را در لحظه ببینید.'],
+                ] as [$number, $image, $title, $description])
+                    <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                        <div class="relative">
+                            <span class="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-slate-900 text-sm font-bold text-white shadow dark:bg-white dark:text-slate-900">{{ $number }}</span>
+                            <img src="{{ asset('images/steps/'.$image.'.webp') }}" alt="{{ $title }}" class="block h-auto w-full object-contain">
+                        </div>
+                        <div class="p-4">
+                            <p class="text-sm font-semibold text-slate-900 dark:text-white">{{ $title }}</p>
+                            <p class="mt-1 text-xs leading-6 text-slate-600 dark:text-slate-400">{{ $description }}</p>
+                        </div>
+                    </div>
+                @endforeach
             </div>
         </section>
 
-        <section id="features" class="scroll-mt-24">
-            <h2 class="text-center text-2xl font-semibold tracking-tight sm:text-3xl">امکانات تراز بازار</h2>
-            <p class="mx-auto mt-3 max-w-2xl text-center text-sm text-slate-600 sm:text-base dark:text-slate-300">
-                ابزارهایی که برای فروش و حساب‌داری روزانه فروشگاه لازم دارید، در یک حساب.
-            </p>
-
-            <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                <article class="rounded-2xl border border-slate-200 bg-white p-5 text-right shadow-sm dark:border-slate-800 dark:bg-slate-900">
-                    <h3 class="text-base font-semibold">مدیریت کالا و موجودی</h3>
-                    <p class="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-300">کالا را با قیمت و مشخصات ثبت کنید و موجودی انبار را همیشه به‌روز نگه دارید.</p>
-                </article>
-                <article class="rounded-2xl border border-slate-200 bg-white p-5 text-right shadow-sm dark:border-slate-800 dark:bg-slate-900">
-                    <h3 class="text-base font-semibold">فاکتور فروش</h3>
-                    <p class="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-300">فاکتور صادر کنید، فروش را ثبت کنید و سابقه فاکتورها را ببینید.</p>
-                </article>
-                <article class="rounded-2xl border border-slate-200 bg-white p-5 text-right shadow-sm dark:border-slate-800 dark:bg-slate-900">
-                    <h3 class="text-base font-semibold">فروشگاه عمومی</h3>
-                    <p class="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-300">لینک اختصاصی فروشگاهتان را به مشتریان بدهید تا محصولات را ببینند و خرید کنند.</p>
-                </article>
-                <article class="rounded-2xl border border-slate-200 bg-white p-5 text-right shadow-sm dark:border-slate-800 dark:bg-slate-900">
-                    <h3 class="text-base font-semibold">حسابداری و گزارش‌ها</h3>
-                    <p class="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-300">درآمد، هزینه و خلاصه مالی فروشگاه را در یک نگاه ببینید.</p>
-                </article>
-                <article class="rounded-2xl border border-slate-200 bg-white p-5 text-right shadow-sm dark:border-slate-800 dark:bg-slate-900">
-                    <h3 class="text-base font-semibold">پلن رایگان و حرفه‌ای</h3>
-                    <p class="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-300">با پلن رایگان و تا ۵۰ کالا شروع کنید. برای رشد، پلن حرفه‌ای بدون محدودیت دارید.</p>
-                </article>
-                <article class="rounded-2xl border border-slate-200 bg-white p-5 text-right shadow-sm dark:border-slate-800 dark:bg-slate-900">
-                    <h3 class="text-base font-semibold">امنیت و جداسازی داده</h3>
-                    <p class="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-300">هر فروشگاه فقط کالاها، فاکتورها و مشتریان خودش را می‌بیند.</p>
-                </article>
-            </div>
+        <section id="plans" class="grid w-full scroll-mt-24 grid-cols-1 gap-6 sm:grid-cols-2">
+            @foreach ([
+                ['plan-free', 'پلن رایگان'],
+                ['plan-pro', 'پلن ویژه (Pro)'],
+            ] as [$image, $title])
+                <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                    <img src="{{ asset('images/plans/'.$image.'.webp') }}" alt="{{ $title }}" class="w-full object-cover">
+                </div>
+            @endforeach
         </section>
+
+        @include('layouts.partials.footer')
 
             </div>
 

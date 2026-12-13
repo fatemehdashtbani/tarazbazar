@@ -84,4 +84,6 @@
 @section('alternate')
     حساب کاربری ندارید؟
     <a href="{{ route('register') }}" class="font-semibold text-slate-900 underline underline-offset-4 dark:text-white">ثبت‌نام فروشنده</a>
+    ·
+    <a href="{{ route('register.customer') }}" class="font-semibold text-slate-900 underline underline-offset-4 dark:text-white">ثبت‌نام خریدار</a>
 @endsection

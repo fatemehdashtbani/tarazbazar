@@ -3,9 +3,11 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Enums\StorePlan;
+use App\Enums\StoreRole;
 use App\Enums\StoreStatus;
 use App\Enums\UserRole;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Auth\CustomerRegisterRequest;
 use App\Http\Requests\Auth\RegisterRequest;
 use App\Models\Store;
 use App\Models\User;
@@ -36,13 +38,21 @@ class RegisterController extends Controller
                 'status' => StoreStatus::Active,
             ]);
 
-            return User::create([
+            $user = User::create([
                 'name' => $request->validated('name'),
                 'email' => $request->validated('email'),
                 'password' => $request->validated('password'),
                 'role' => UserRole::Seller,
                 'store_id' => $store->getKey(),
             ]);
+
+            // The creator is the first owner of the store (ACL-005, UC-002).
+            $store->memberships()->create([
+                'user_id' => $user->getKey(),
+                'role' => StoreRole::Owner,
+            ]);
+
+            return $user;
         });
 
         Auth::login($user);
@@ -51,5 +61,34 @@ class RegisterController extends Controller
         return redirect()
             ->route('seller.dashboard')
             ->with('status', 'فروشگاه شما با موفقیت ایجاد شد.');
+    }
+
+    /**
+     * Show the customer registration form.
+     */
+    public function createCustomer(): View
+    {
+        return view('auth.register-customer');
+    }
+
+    /**
+     * Create the customer account and log them in.
+     */
+    public function storeCustomer(CustomerRegisterRequest $request): RedirectResponse
+    {
+        $user = User::create([
+            'name' => $request->validated('name'),
+            'email' => $request->validated('email'),
+            'password' => $request->validated('password'),
+            'role' => UserRole::Customer,
+            'store_id' => null,
+        ]);
+
+        Auth::login($user);
+        $request->session()->regenerate();
+
+        return redirect()
+            ->intended(route('storefront'))
+            ->with('status', 'حساب خریدار شما با موفقیت ایجاد شد.');
     }
 }

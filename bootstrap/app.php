@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\EnsureStoreIsActive;
 use App\Http\Middleware\EnsureStoreIsPublic;
+use App\Http\Middleware\EnsureStorePermission;
 use App\Http\Middleware\EnsureUserHasRole;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -18,6 +19,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'role' => EnsureUserHasRole::class,
             'store.active' => EnsureStoreIsActive::class,
+            'store.permission' => EnsureStorePermission::class,
             'shop.public' => EnsureStoreIsPublic::class,
         ]);
     })

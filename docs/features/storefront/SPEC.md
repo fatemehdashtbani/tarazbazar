@@ -13,7 +13,8 @@ Source: `docs/SRS.md` (Customer storefront and checkout requirements, BR-003, BR
 | GET | `/shop/{store:slug}/checkout` | `shop.checkout.create` |
 | POST | `/shop/{store:slug}/checkout` | `shop.checkout.store` |
 
-- Every storefront route is public (no authentication required) and resolves the store through its slug.
+- Browsing the store, the cart, and order history are public (no authentication required) and resolve the store through its slug.
+- Checkout requires an authenticated user: a guest is redirected to `/login` and returns to the checkout page after logging in.
 - A suspended store responds `404 Not Found`; it is not browsable or purchasable.
 - The storefront lists only products with `is_published = true` belonging to that store.
 
@@ -57,7 +58,8 @@ Source: `docs/SRS.md` (Customer storefront and checkout requirements, BR-003, BR
 
 ## Out of scope
 
-- Customer accounts, shipping addresses, payments, and order status tracking.
+- Shipping addresses, payments, and order status tracking.
+- Customer account management beyond registration and login.
 - Multi-store carts, quantity editing beyond add/remove, and coupons.
 - Search by category, price range, or sorting options.
 - Drafting products or scheduled publishing.

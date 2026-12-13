@@ -43,7 +43,36 @@ class StorefrontTest extends TestCase
 
     public function test_unknown_slug_returns_not_found(): void
     {
-        $this->get('/shop/does-not-exist')->assertNotFound();
+        $this->get('/does-not-exist')->assertNotFound();
+    }
+
+    public function test_storefront_is_reachable_from_its_root_slug_path(): void
+    {
+        $store = Store::factory()->create(['name' => 'Taraz Textiles']);
+        Product::factory()->for($store)->create(['title' => 'Handmade rug']);
+
+        $this->get('/'.$store->slug)
+            ->assertOk()
+            ->assertSee('Taraz Textiles')
+            ->assertSee('Handmade rug');
+
+        $this->assertSame('/'.$store->slug, route('shop.show', $store, false));
+    }
+
+    public function test_shop_routes_use_the_slug_as_first_segment(): void
+    {
+        $store = Store::factory()->create(['name' => 'Taraz Textiles']);
+
+        $this->assertSame('/taraz-textiles/cart', route('shop.cart.show', $store, false));
+        $this->assertSame('/taraz-textiles/checkout', route('shop.checkout.create', $store, false));
+    }
+
+    public function test_reserved_word_is_not_used_as_a_store_slug(): void
+    {
+        $store = Store::factory()->create(['name' => 'About']);
+
+        $this->assertSame('about-2', $store->slug);
+        $this->get('/about')->assertOk()->assertDontSee($store->name);
     }
 
     public function test_seller_can_unpublish_and_republish_a_product(): void

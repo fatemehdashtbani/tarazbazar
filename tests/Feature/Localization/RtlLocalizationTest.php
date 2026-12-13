@@ -4,6 +4,7 @@ namespace Tests\Feature\Localization;
 
 use App\Models\Product;
 use App\Models\Store;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -30,9 +31,11 @@ class RtlLocalizationTest extends TestCase
         $store = Store::factory()->create();
         $product = Product::factory()->for($store)->create(['stock' => 3]);
 
+        $customer = User::factory()->customer()->create();
         $this->post(route('shop.cart.store', $store), ['product_id' => $product->id, 'quantity' => 1]);
 
-        $this->get(route('shop.checkout.create', $store))
+        $this->actingAs($customer)
+            ->get(route('shop.checkout.create', $store))
             ->assertOk()
             ->assertSee('تسویه حساب')
             ->assertSee('شماره تماس')
