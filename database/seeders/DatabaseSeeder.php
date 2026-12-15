@@ -53,5 +53,7 @@ class DatabaseSeeder extends Seeder
             'name' => 'فروشنده تعلیق‌شده',
             'email' => 'suspended@tarazbazar.com',
         ]);
+
+        $this->call(TestimonialSeeder::class);
     }
 }

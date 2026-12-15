@@ -19,7 +19,7 @@ class StorefrontController extends Controller
 
         $products = $store->products()
             ->where('is_published', true)
-            ->when($search !== '', fn ($query) => $query->where('title', 'like', '%'.$search.'%'))
+            ->when($search !== '', fn ($query) => $query->whereLike('title', '%'.$search.'%'))
             ->latest()
             ->paginate(12)
             ->withQueryString();

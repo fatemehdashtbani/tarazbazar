@@ -1,9 +1,32 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
+    @php
+    $seoPageTitle = trim($__env->yieldContent('title')) ?: 'صفحه اصلی';
+    $seoTitle = $seoPageTitle.' — تراز بازار';
+    $seoDescription = trim($__env->yieldContent('meta_description')) ?: 'تراز بازار پلتفرم فروش آنلاین و حسابداری برای فروشندگان ایرانی است. محصولات، فاکتورها، موجودی و فروشگاه عمومی شما در یک حساب.';
+    $seoImage = trim($__env->yieldContent('og_image')) ?: asset('images/carousel/mobile/storefront.jpg');
+    $seoUrl = url()->current();
+    @endphp
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'صفحه اصلی') — تراز بازار</title>
+    <title>{{ $seoTitle }}</title>
+    <meta name="description" content="{{ $seoDescription }}">
+    <link rel="canonical" href="{{ $seoUrl }}">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="تراز بازار">
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:title" content="{{ $seoTitle }}">
+    <meta property="og:description" content="{{ $seoDescription }}">
+    <meta property="og:url" content="{{ $seoUrl }}">
+    <meta property="og:image" content="{{ $seoImage }}">
+    <meta property="og:image:alt" content="{{ $seoPageTitle }}">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $seoTitle }}">
+    <meta name="twitter:description" content="{{ $seoDescription }}">
+    <meta name="twitter:image" content="{{ $seoImage }}">
 
     <link rel="icon" type="image/png" sizes="256x256" href="{{ asset('favicon.png') }}">
     <link rel="icon" type="image/x-icon" sizes="any" href="{{ asset('favicon.ico') }}">

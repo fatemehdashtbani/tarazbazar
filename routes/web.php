@@ -15,11 +15,10 @@ use App\Http\Controllers\Shop\CartController;
 use App\Http\Controllers\Shop\CheckoutController;
 use App\Http\Controllers\Shop\OrderHistoryController;
 use App\Http\Controllers\Shop\StorefrontController;
+use App\Http\Controllers\TestimonialController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-})->name('welcome');
+Route::get('/', [PageController::class, 'home'])->name('welcome');
 
 Route::get('/about', [PageController::class, 'about'])->name('about');
 Route::get('/pages/about', [PageController::class, 'about'])->name('pages.about');
@@ -30,6 +29,13 @@ Route::get('/pages/features', [PageController::class, 'features'])->name('pages.
 Route::get('/home/features', [PageController::class, 'features'])->name('home.features');
 
 Route::get('/support', [PageController::class, 'support'])->name('support');
+
+Route::get('/plans', [PageController::class, 'plans'])->name('plans');
+
+Route::get('/faq', [PageController::class, 'faq'])->name('faq');
+
+Route::get('/testimonials', [PageController::class, 'testimonials'])->name('testimonials');
+Route::post('/testimonials', [TestimonialController::class, 'store'])->name('testimonials.store');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');

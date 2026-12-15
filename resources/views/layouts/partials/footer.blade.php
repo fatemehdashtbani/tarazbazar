@@ -12,7 +12,8 @@
             <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">دسترسی سریع</span>
             <a href="{{ route('about') }}" class="transition hover:text-white">درباره ما</a>
             <a href="{{ route('features') }}" class="transition hover:text-white">امکانات</a>
-            <a href="{{ url('/') }}#plans" class="transition hover:text-white">تعرفه‌ها و پلن‌ها</a>
+            <a href="{{ route('plans') }}" class="transition hover:text-white">تعرفه‌ها و پلن‌ها</a>
+            <a href="{{ route('faq') }}" class="transition hover:text-white">پرسش‌های پرتکرار</a>
         </nav>
 
         <nav class="flex flex-col items-center gap-2 sm:items-start lg:border-r lg:border-slate-800 lg:px-6">
@@ -66,7 +67,7 @@
     </div>
 
     <div class="mt-8 flex flex-col items-center gap-3 border-t border-slate-800 pt-4 text-center text-xs text-slate-500 sm:flex-row sm:justify-between sm:text-right">
-        <span>© ۲۰۲۴ ترازبازار. تمامی حقوق محفوظ است.</span>
+        <span>© {{ \App\Support\PersianDigits::of(now()->year) }} ترازبازار. تمامی حقوق محفوظ است.</span>
         <span class="rounded-full border border-slate-800 bg-slate-800/40 px-3 py-1 text-[11px] text-slate-400">ساخته شده با Laravel &amp; Tailwind CSS</span>
     </div>
 </footer>

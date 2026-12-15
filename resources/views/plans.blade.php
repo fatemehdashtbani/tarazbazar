@@ -1,0 +1,113 @@
+@extends('layouts.home')
+
+@section('title', 'تعرفه‌ها و پلن‌ها')
+@section('page-heading', 'تعرفه‌ها و پلن‌ها')
+@section('meta_description', 'تعرفه‌های تراز بازار: پلن رایگان با ثبت تا ۵۰ کالا و پلن ویژه (Pro) بدون محدودیت کالا. قیمت سالانه و جدول مقایسه کامل پلن‌ها.')
+
+@section('navigation')
+    @include('layouts.partials.public-navigation', ['active' => 'plans'])
+@endsection
+
+@section('content')
+    <div class="flex w-full flex-col gap-10">
+        <section class="mx-auto max-w-3xl text-center">
+            <h2 class="text-xl font-semibold leading-tight tracking-tight sm:text-3xl">تعرفه‌ها و پلن‌ها</h2>
+            <p class="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">
+                پلن رایگان را بدون هزینه شروع کنید. برای کالای نامحدود، پلن ویژه (Pro) را انتخاب کنید.
+            </p>
+        </section>
+
+        <section class="grid w-full grid-cols-1 gap-6 sm:grid-cols-2">
+            <div class="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                <h3 class="text-base font-semibold text-slate-900 dark:text-white">پلن رایگان</h3>
+                <p class="mt-2 text-2xl font-extrabold tabular-nums text-slate-900 dark:text-white">
+                    ۰
+                    <span class="text-sm font-normal text-slate-500 dark:text-slate-400">تومان</span>
+                </p>
+                <p class="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-400">
+                    برای شروع فروش و ثبت تا ۵۰ کالا.
+                </p>
+                <a href="{{ route('register') }}" class="mt-6 rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-center text-sm font-medium text-slate-800 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800">
+                    شروع رایگان
+                </a>
+            </div>
+
+            <div class="flex flex-col rounded-2xl border border-slate-900 bg-white p-6 shadow-sm dark:border-slate-100 dark:bg-slate-900">
+                <h3 class="text-base font-semibold text-slate-900 dark:text-white">پلن ویژه (Pro)</h3>
+                <p class="mt-2 text-2xl font-extrabold tabular-nums text-slate-900 dark:text-white">
+                    {{ number_format((float) $proAnnualPrice) }}
+                    <span class="text-sm font-normal text-slate-500 dark:text-slate-400">تومان / سالانه</span>
+                </p>
+                <p class="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-400">
+                    ثبت کالای نامحدود در فروشگاه شما.
+                </p>
+                <a href="{{ route('support') }}" class="mt-6 rounded-lg bg-slate-900 px-5 py-2.5 text-center text-sm font-medium text-white transition hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white">
+                    درخواست ارتقا
+                </a>
+            </div>
+        </section>
+
+        <section class="w-full rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+            <h2 class="text-base font-semibold text-slate-900 dark:text-white">مقایسه پلن‌ها</h2>
+            <div class="mt-4 overflow-x-auto">
+                <table class="w-full text-right text-sm">
+                    <thead class="text-slate-500 dark:text-slate-400">
+                        <tr>
+                            <th class="px-3 py-2 font-medium">امکانات</th>
+                            <th class="px-3 py-2 font-medium">پلن رایگان</th>
+                            <th class="px-3 py-2 font-medium">پلن ویژه (Pro)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                        <tr class="text-slate-800 dark:text-slate-200">
+                            <td class="px-3 py-3">تعداد کالا</td>
+                            <td class="px-3 py-3">حداکثر ۵۰ کالا</td>
+                            <td class="px-3 py-3">نامحدود</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="mt-3 text-xs leading-6 text-slate-500 dark:text-slate-400">
+                بقیه امکانات فروش، حسابداری و فروشگاه عمومی در هر دو پلن فعال است.
+            </p>
+        </section>
+
+        <section class="w-full rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+            <h2 class="text-base font-semibold text-slate-900 dark:text-white">پرسش‌های پرتکرار تعرفه</h2>
+            <div class="mt-4 flex flex-col divide-y divide-slate-200 dark:divide-slate-800">
+                <details class="group py-3">
+                    <summary class="cursor-pointer list-none text-sm font-semibold text-slate-800 dark:text-slate-100">
+                        تفاوت پلن رایگان و ویژه چیست؟
+                    </summary>
+                    <p class="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-400">
+                        در پلن رایگان تا ۵۰ کالا ثبت می‌شود. در پلن ویژه تعداد کالا نامحدود است.
+                    </p>
+                </details>
+                <details class="group py-3">
+                    <summary class="cursor-pointer list-none text-sm font-semibold text-slate-800 dark:text-slate-100">
+                        هزینه پلن ویژه چقدر است؟
+                    </summary>
+                    <p class="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-400">
+                        پلن ویژه سالانه {{ number_format((float) $proAnnualPrice) }} تومان است.
+                    </p>
+                </details>
+                <details class="group py-3">
+                    <summary class="cursor-pointer list-none text-sm font-semibold text-slate-800 dark:text-slate-100">
+                        چطور پلن را عوض کنم؟
+                    </summary>
+                    <p class="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-400">
+                        جابه‌جایی پلن توسط تیم ما انجام می‌شود. از صفحه پشتیبانی درخواست دهید.
+                    </p>
+                </details>
+            </div>
+        </section>
+
+        <p class="text-center text-xs leading-6 text-slate-500 dark:text-slate-400">
+            جابه‌جایی پلن توسط تیم ما انجام می‌شود. برای ارتقا با
+            <a href="{{ route('support') }}" class="font-medium text-slate-700 underline underline-offset-2 dark:text-slate-200">پشتیبانی</a>
+            در تماس باشید.
+        </p>
+
+        @include('layouts.partials.footer')
+    </div>
+@endsection

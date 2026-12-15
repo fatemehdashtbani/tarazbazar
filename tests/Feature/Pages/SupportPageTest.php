@@ -2,10 +2,13 @@
 
 namespace Tests\Feature\Pages;
 
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class SupportPageTest extends TestCase
 {
+    use RefreshDatabase;
+
     public function test_support_page_loads(): void
     {
         $response = $this->get('/support');

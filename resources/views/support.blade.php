@@ -2,39 +2,10 @@
 
 @section('title', 'پشتیبانی')
 @section('page-heading', 'پشتیبانی')
+@section('meta_description', 'پشتیبانی تراز بازار: راه‌های تماس با تیم ما برای ساخت فروشگاه، فاکتور، حسابداری و ارتقا به پلن ویژه (Pro).')
 
 @section('navigation')
-    <a href="{{ url('/') }}" class="flex items-center gap-2 rounded-lg px-4 py-3 text-sm text-slate-400 transition hover:bg-white/5 hover:text-white">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 shrink-0" aria-hidden="true">
-            <path d="M3 12l9-9 9 9"/>
-            <path d="M9 21V12h6v9"/>
-        </svg>
-        صفحه اصلی
-    </a>
-    <a href="{{ route('about') }}" class="flex items-center gap-2 rounded-lg px-4 py-3 text-sm text-slate-400 transition hover:bg-white/5 hover:text-white">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 shrink-0" aria-hidden="true">
-            <circle cx="12" cy="12" r="9"/>
-            <path d="M12 11v5M12 8h.01"/>
-        </svg>
-        درباره تراز بازار
-    </a>
-    <a href="{{ route('features') }}" class="flex items-center gap-2 rounded-lg px-4 py-3 text-sm text-slate-400 transition hover:bg-white/5 hover:text-white">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 shrink-0" aria-hidden="true">
-            <path d="M4 6h16M4 12h16M4 18h16"/>
-            <circle cx="8" cy="6" r="1.5"/>
-            <circle cx="15" cy="12" r="1.5"/>
-            <circle cx="10" cy="18" r="1.5"/>
-        </svg>
-        امکانات تراز بازار
-    </a>
-    <a href="{{ route('support') }}" class="flex items-center gap-2 rounded-lg px-4 py-3 text-sm text-white transition hover:bg-white/5">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 shrink-0" aria-hidden="true">
-            <circle cx="12" cy="12" r="9"/>
-            <path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.4"/>
-            <path d="M12 17h.01"/>
-        </svg>
-        پشتیبانی
-    </a>
+    @include('layouts.partials.public-navigation', ['active' => 'support'])
 @endsection
 
 @section('content')
