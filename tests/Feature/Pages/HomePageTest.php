@@ -132,4 +132,34 @@ class HomePageTest extends TestCase
         $response->assertOk();
         $response->assertSee('© '.PersianDigits::of(now()->year).' ترازبازار');
     }
+
+    public function test_home_carousel_has_named_slides_and_pauses_on_hover_or_focus(): void
+    {
+        $response = $this->get('/');
+
+        $response->assertOk();
+        $response->assertSee('data-label="اسلاید ۱: مدیریت کالاها و موجودی"', false);
+        $response->assertSee('data-label="اسلاید ۲: فاکتورهای فروش"', false);
+        $response->assertSee('data-label="اسلاید ۳: فروشگاه عمومی"', false);
+        $response->assertSee('data-label="اسلاید ۴: حسابداری و گزارش‌ها"', false);
+        $response->assertSee("addEventListener('mouseenter', stop)", false);
+        $response->assertSee("addEventListener('focusin', stop)", false);
+        $response->assertSee("setAttribute('aria-label'", false);
+        $response->assertSee("'aria-current'", false);
+    }
+
+    public function test_home_images_have_width_and_height(): void
+    {
+        $response = $this->get('/');
+
+        $response->assertOk();
+        $response->assertSee('width="936" height="330"', false);
+        $response->assertSee('width="1254" height="1254"', false);
+        $response->assertSee('width="914" height="751"', false);
+        $response->assertSee('پلن رایگان');
+        $response->assertSee('پلن ویژه (Pro)');
+        $response->assertSee('ثبت تا ۵۰ کالا، ۵۰ فاکتور، ۱۰ دسته‌بندی و ۱۰۰ مشتری');
+        $response->assertDontSee('-mt-[46px]', false);
+        $response->assertDontSee('sm:-mt-8', false);
+    }
 }

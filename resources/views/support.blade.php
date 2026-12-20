@@ -51,6 +51,74 @@
             </a>
         </section>
 
+        <section id="support-form" class="mx-auto w-full max-w-2xl scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+            <h2 class="text-base font-semibold text-slate-900 dark:text-white">ارسال پیام به پشتیبانی</h2>
+            <p class="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-400">
+                پیام خود را از همین‌جا بفرستید. لازم نیست به تلگرام یا ایمیل بروید؛ پس از ثبت، کد رهگیری دریافت می‌کنید و می‌توانید پاسخ تیم پشتیبانی را با آن پیگیری کنید.
+            </p>
+
+            @if (session('tracking_code'))
+                <div class="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300" role="status">
+                    کد رهگیری پیام شما:
+                    <span dir="ltr" class="font-semibold">{{ session('tracking_code') }}</span>
+                    —
+                    <a href="{{ route('support.track', ['code' => session('tracking_code')]) }}" class="underline underline-offset-4">مشاهده وضعیت و پاسخ</a>
+                </div>
+            @endif
+
+            <form method="POST" action="{{ route('support.store') }}" class="mt-5 flex flex-col gap-4">
+                @csrf
+
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div class="flex flex-col gap-1">
+                        <label for="support-name" class="text-sm font-medium text-slate-700 dark:text-slate-200">نام شما</label>
+                        <input id="support-name" name="name" type="text" value="{{ old('name', auth()->user()?->name ?? '') }}" required maxlength="255" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 focus:border-slate-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100">
+                    </div>
+
+                    <div class="flex flex-col gap-1">
+                        <label for="support-phone" class="text-sm font-medium text-slate-700 dark:text-slate-200">شماره تماس</label>
+                        <input id="support-phone" name="phone" type="tel" dir="ltr" value="{{ old('phone', auth()->user()?->phone ?? '') }}" required maxlength="30" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 focus:border-slate-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100">
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-1">
+                    <label for="support-email" class="text-sm font-medium text-slate-700 dark:text-slate-200">ایمیل</label>
+                    <input id="support-email" name="email" type="email" dir="ltr" value="{{ old('email', auth()->user()?->email ?? '') }}" required maxlength="255" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 focus:border-slate-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100">
+                </div>
+
+                <div class="flex flex-col gap-1">
+                    <label for="support-subject" class="text-sm font-medium text-slate-700 dark:text-slate-200">موضوع</label>
+                    <input id="support-subject" name="subject" type="text" value="{{ old('subject') }}" required maxlength="255" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 focus:border-slate-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100">
+                </div>
+
+                <div class="flex flex-col gap-1">
+                    <label for="support-message" class="text-sm font-medium text-slate-700 dark:text-slate-200">متن پیام</label>
+                    <textarea id="support-message" name="message" rows="5" required minlength="10" maxlength="5000" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm leading-7 text-slate-800 focus:border-slate-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100">{{ old('message') }}</textarea>
+                </div>
+
+                <button type="submit" class="self-start rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white">
+                    ارسال پیام
+                </button>
+            </form>
+        </section>
+
+        <section id="track-ticket" class="mx-auto w-full max-w-2xl rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+            <h2 class="text-base font-semibold text-slate-900 dark:text-white">پیگیری تیکت پشتیبانی</h2>
+            <p class="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-400">
+                کد رهگیری دریافتی پس از ثبت پیام را وارد کنید تا وضعیت تیکت و پاسخ تیم پشتیبانی را ببینید.
+            </p>
+
+            <form method="GET" action="{{ route('support.track') }}" class="mt-4 flex flex-col gap-2 sm:flex-row">
+                <div class="flex-1">
+                    <label for="support-track-code" class="sr-only">کد رهگیری</label>
+                    <input id="support-track-code" name="code" type="text" dir="ltr" required maxlength="20" value="{{ old('code') }}" placeholder="کد رهگیری" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm uppercase text-slate-800 focus:border-slate-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100">
+                </div>
+                <button type="submit" class="rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white">
+                    پیگیری
+                </button>
+            </form>
+        </section>
+
         <section class="w-full rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 dark:border-slate-800 dark:bg-slate-900">
             <h2 class="text-base font-semibold text-slate-900 dark:text-white">پرسش‌های پرتکرار</h2>
             <div class="mt-4 flex flex-col divide-y divide-slate-200 dark:divide-slate-800">
@@ -67,7 +135,7 @@
                         پلن رایگان چه محدودیتی دارد؟
                     </summary>
                     <p class="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-400">
-                        در پلن رایگان می‌توانید تا ۵۰ کالا ثبت کنید. برای کالای بیشتر، پلن ویژه (Pro) لازم است.
+                        در پلن رایگان می‌توانید تا ۵۰ کالا، ۵۰ فاکتور، ۱۰ دسته‌بندی و ۱۰۰ مشتری ثبت کنید و افزودن عضو ممکن نیست. برای موارد بیشتر، پلن ویژه (Pro) لازم است.
                     </p>
                 </details>
                 <details class="group py-3">

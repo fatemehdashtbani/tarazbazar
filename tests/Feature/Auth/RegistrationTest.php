@@ -21,6 +21,7 @@ class RegistrationTest extends TestCase
             ->assertOk()
             ->assertSee('ثبت‌نام فروشنده')
             ->assertSee('نام فروشگاه')
+            ->assertSee('شماره تلفن')
             ->assertSee('lang="fa"', false)
             ->assertSee('dir="rtl"', false);
     }
@@ -37,6 +38,7 @@ class RegistrationTest extends TestCase
     {
         $response = $this->post(route('register.store'), [
             'name' => 'مریم رضایی',
+            'phone' => '09121234567',
             'email' => 'maryam@example.com',
             'password' => 'secret-password',
             'password_confirmation' => 'secret-password',
@@ -50,6 +52,7 @@ class RegistrationTest extends TestCase
         $user = User::where('email', 'maryam@example.com')->sole();
 
         $this->assertSame(UserRole::Seller, $user->role);
+        $this->assertSame('09121234567', $user->phone);
         $this->assertTrue(Hash::check('secret-password', $user->password));
 
         $store = $user->store;
@@ -66,6 +69,7 @@ class RegistrationTest extends TestCase
     {
         $this->post(route('register.store'), [
             'name' => 'First seller',
+            'phone' => '09121234567',
             'email' => 'first@example.com',
             'password' => 'secret-password',
             'password_confirmation' => 'secret-password',
@@ -76,6 +80,7 @@ class RegistrationTest extends TestCase
 
         $this->post(route('register.store'), [
             'name' => 'Second seller',
+            'phone' => '09121234567',
             'email' => 'second@example.com',
             'password' => 'secret-password',
             'password_confirmation' => 'secret-password',
@@ -94,6 +99,7 @@ class RegistrationTest extends TestCase
 
         $response = $this->post(route('register.store'), [
             'name' => 'مریم رضایی',
+            'phone' => '09121234567',
             'email' => 'taken@example.com',
             'password' => 'secret-password',
             'password_confirmation' => 'secret-password',
@@ -110,6 +116,7 @@ class RegistrationTest extends TestCase
     {
         $response = $this->post(route('register.store'), [
             'name' => 'مریم رضایی',
+            'phone' => '09121234567',
             'email' => 'maryam@example.com',
             'password' => 'secret-password',
             'password_confirmation' => 'secret-password',
@@ -125,6 +132,7 @@ class RegistrationTest extends TestCase
     {
         $response = $this->post(route('register.store'), [
             'name' => 'مریم رضایی',
+            'phone' => '09121234567',
             'email' => 'maryam@example.com',
             'password' => 'secret-password',
             'password_confirmation' => 'different-password',
@@ -135,5 +143,71 @@ class RegistrationTest extends TestCase
         $this->assertGuest();
         $this->assertDatabaseCount('users', 0);
         $this->assertDatabaseCount('stores', 0);
+    }
+
+    public function test_registration_requires_a_valid_phone_number(): void
+    {
+        $response = $this->post(route('register.store'), [
+            'name' => 'مریم رضایی',
+            'phone' => '12345',
+            'email' => 'maryam@example.com',
+            'password' => 'secret-password',
+            'password_confirmation' => 'secret-password',
+            'store_name' => 'Taraz Textiles',
+        ]);
+
+        $response->assertSessionHasErrors('phone');
+        $this->assertGuest();
+        $this->assertDatabaseCount('users', 0);
+        $this->assertDatabaseCount('stores', 0);
+    }
+
+    public function test_registration_accepts_persian_digits_in_the_phone_number(): void
+    {
+        $this->post(route('register.store'), [
+            'name' => 'مریم رضایی',
+            'phone' => '۰۹۱۲۱۲۳۴۵۶۷',
+            'email' => 'maryam@example.com',
+            'password' => 'secret-password',
+            'password_confirmation' => 'secret-password',
+            'store_name' => 'Taraz Textiles',
+        ])->assertRedirect(route('seller.dashboard'));
+
+        $this->assertSame('09121234567', User::where('email', 'maryam@example.com')->sole()->phone);
+    }
+
+    public function test_guest_can_register_as_a_customer_with_a_phone_number(): void
+    {
+        $response = $this->post(route('register.customer.store'), [
+            'name' => 'سارا محمدی',
+            'phone' => '09351112233',
+            'email' => 'sara@example.com',
+            'password' => 'secret-password',
+            'password_confirmation' => 'secret-password',
+        ]);
+
+        $response->assertRedirect(route('storefront'));
+        $this->assertAuthenticated();
+
+        $user = User::where('email', 'sara@example.com')->sole();
+
+        $this->assertSame(UserRole::Customer, $user->role);
+        $this->assertSame('09351112233', $user->phone);
+        $this->assertNull($user->store_id);
+    }
+
+    public function test_customer_registration_requires_a_valid_phone_number(): void
+    {
+        $response = $this->post(route('register.customer.store'), [
+            'name' => 'سارا محمدی',
+            'phone' => 'not-a-phone',
+            'email' => 'sara@example.com',
+            'password' => 'secret-password',
+            'password_confirmation' => 'secret-password',
+        ]);
+
+        $response->assertSessionHasErrors('phone');
+        $this->assertGuest();
+        $this->assertDatabaseCount('users', 0);
     }
 }

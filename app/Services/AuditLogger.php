@@ -10,14 +10,14 @@ use Illuminate\Database\Eloquent\Model;
 class AuditLogger
 {
     /**
-     * Write one audit row for a sensitive store action (AUDIT-001, AUDIT-002).
+     * Write one audit row for a sensitive store or admin action (AUDIT-001, AUDIT-002).
      *
      * @param  array<string, mixed>  $meta
      */
-    public function record(Store $store, ?User $actor, string $action, ?Model $subject = null, array $meta = []): AuditLog
+    public function record(?Store $store, ?User $actor, string $action, ?Model $subject = null, array $meta = []): AuditLog
     {
         return AuditLog::create([
-            'store_id' => $store->getKey(),
+            'store_id' => $store?->getKey(),
             'actor_id' => $actor?->getKey(),
             'action' => $action,
             'subject_type' => $subject?->getMorphClass(),

@@ -1,6 +1,6 @@
 <footer class="mt-10 -mx-4 -mb-6 bg-slate-900 px-6 py-8 text-sm text-slate-300 sm:-mx-8 sm:-mb-4 sm:px-8 dark:bg-black">
-    <div class="grid grid-cols-1 gap-8 text-center sm:grid-cols-2 sm:text-right lg:grid-cols-5">
-        <div class="flex flex-col items-center gap-3 sm:items-start lg:px-4 lg:pr-0">
+    <div class="grid grid-cols-2 gap-x-4 gap-y-8 text-center sm:gap-x-8 sm:text-right lg:grid-cols-5">
+        <div class="col-span-2 flex flex-col items-center gap-3 sm:col-span-1 sm:items-start lg:px-4 lg:pr-0">
             <a href="{{ url('/') }}" class="flex items-center gap-3">
                 <img src="{{ asset('images/logo.png') }}" alt="تراز بازار" class="h-12 w-auto">
                 <span class="text-base font-semibold text-white">تراز بازار</span>
@@ -24,7 +24,7 @@
             <a href="{{ route('support') }}" class="transition hover:text-white">پشتیبانی</a>
         </nav>
 
-        <div class="flex flex-col items-center gap-2 sm:items-start lg:border-r lg:border-slate-800 lg:px-6">
+        <div class="flex flex-col items-center gap-2 text-[13px] sm:items-start sm:text-sm lg:border-r lg:border-slate-800 lg:px-6">
             <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">ارتباط با ما</span>
             <a href="mailto:info@tarazbazaar.ir" class="flex items-center gap-2 transition hover:text-white">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 shrink-0 text-slate-500" aria-hidden="true">
@@ -41,7 +41,7 @@
             </a>
         </div>
 
-        <div class="flex flex-col items-center gap-2 sm:items-start lg:border-r lg:border-slate-800 lg:px-6">
+        <div class="flex flex-col items-center gap-2 text-[13px] sm:items-start sm:text-sm lg:border-r lg:border-slate-800 lg:px-6">
             <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">شبکه‌های اجتماعی</span>
             <a href="https://t.me/tarazbazaar" target="_blank" rel="noopener" class="flex items-center gap-2 transition hover:text-white">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4 shrink-0 text-slate-500" aria-hidden="true">

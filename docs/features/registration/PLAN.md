@@ -6,4 +6,5 @@
 4. Guest routes `register` / `register.store`, plus a registration link on the login page.
 5. `auth/register.blade.php` in Persian, RTL, using the Vazirmatn CDN and Tailwind.
 6. Persian copy for admin, seller, storefront placeholder, and welcome views; enum `label()` helpers for plan/status/invoice type.
-7. Full suite and Pint.
+7. Add the required `phone` field to both registration forms, store it on `users`, normalize Persian/Arabic digits, and validate the Iranian mobile format.
+8. Full suite and Pint.

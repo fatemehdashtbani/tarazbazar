@@ -29,7 +29,9 @@ class ProductController extends Controller
         $search = trim((string) $request->query('q', ''));
         $status = (string) $request->query('status', '');
 
-        $products = $this->currentStore($request)
+        $store = $this->currentStore($request);
+
+        $products = $store
             ->products()
             ->when($search !== '', fn ($query) => $query->where('title', 'like', '%'.$search.'%'))
             ->when($status === 'published', fn ($query) => $query->where('is_published', true))
@@ -39,6 +41,7 @@ class ProductController extends Controller
             ->withQueryString();
 
         return view('seller.products.index', [
+            'store' => $store,
             'products' => $products,
             'search' => $search,
             'status' => in_array($status, self::STATUSES, true) ? $status : '',

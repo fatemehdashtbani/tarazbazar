@@ -35,8 +35,8 @@
             <div>
                 <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100">مدل قیمت‌گذاری و اشتراک</h3>
                 <ul class="mt-3 space-y-2 text-sm leading-7 text-slate-600 sm:text-base dark:text-slate-300">
-                    <li>🆓 <span class="font-semibold">پلن رایگان (Free):</span> مناسب شروع کار؛ امکان ثبت تا ۵۰ محصول و استفاده از امکانات پایه.</li>
-                    <li>💎 <span class="font-semibold">پلن ویژه (Pro):</span> مناسب فروشگاه‌های در حال رشد؛ بدون محدودیت در تعداد محصولات، همراه با دسترسی به تمام امکانات حسابداری و انبارداری پیشرفته.</li>
+                    <li>🆓 <span class="font-semibold">پلن رایگان (Free):</span> مناسب شروع کار؛ ثبت تا ۵۰ کالا، ۵۰ فاکتور، ۱۰ دسته‌بندی و ۱۰۰ مشتری، بدون امکان افزودن عضو.</li>
+                    <li>💎 <span class="font-semibold">پلن ویژه (Pro):</span> کالا، فاکتور، دسته‌بندی و مشتری نامحدود، همراه با امکان افزودن اعضای فروشگاه.</li>
                 </ul>
             </div>
         </div>

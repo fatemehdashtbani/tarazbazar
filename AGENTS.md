@@ -158,8 +158,33 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 
 ## 2. Multi-Tenancy & Limits (CRITICAL)
 - **Tenant Isolation:** Sellers must ONLY see their own products, invoices, and customers. Always scope queries by `store_id`.
-- **Freemium Limits:** A store with `plan = free` cannot create more than **50 products**. The Pro plan is unlimited. Enforce this in the Service or Observer layer, NOT the UI.
+- **Freemium Limits:** A store with `plan = free` cannot create more than **50 products**, **50 invoices**, **10 categories** or **100 customers**, and cannot add members. The Pro plan is unlimited. Limits live in `config/plans.php` and are enforced with `PlanLimitService` in the Service layer, NOT the UI.
 - **Suspension:** If `store.status = suspended`, all seller routes must return 403 Forbidden.
 
 ## 3. Feature Specs
 - All new features require a `SPEC.md` and `PLAN.md` in `docs/features/`.
+
+## Git Branching Strategy
+
+- Never commit feature-related changes directly to the `main` branch.
+- Create a separate branch for every new feature.
+- Before starting a new feature, switch to the `main` branch, pull the latest changes, and create a dedicated feature branch:
+
+  ```bash
+  git checkout main
+  git pull origin main
+  git checkout -b feat/<short-kebab-slug>
+  ```
+
+- Branch names must be short, descriptive, lowercase, and written in English using kebab-case.
+- Always use the `feat/` prefix for feature branches.
+- All commits related to a feature must be made exclusively on that feature's dedicated branch.
+- Keep all changes related to a feature within its dedicated branch. Avoid including unrelated changes.
+- Direct feature development on the `main` branch is strictly prohibited.
+- After completing a feature, run the relevant tests and the existing project test suite to verify that all tests pass.
+- Merge a feature branch into `main` only after all tests have passed successfully.
+- Prefer using Pull Requests for merging to allow code review and verification.
+- Never delete feature branches after merging them into `main`. All feature branches must remain in the Git repository so the development history can be reviewed and evaluated by the instructor.
+- Do not reuse the name of an existing or previously merged feature branch for a new feature.
+- If a feature requires further modifications, continue working on its existing branch until it is completed and approved.
+- Always create a new, independent feature branch from the latest version of main before starting the next feature.

@@ -20,6 +20,7 @@ class StoreMembershipTest extends TestCase
     {
         $this->post(route('register.store'), [
             'name' => 'مریم رضایی',
+            'phone' => '09121234567',
             'email' => 'maryam@example.com',
             'password' => 'secret-password',
             'password_confirmation' => 'secret-password',
@@ -120,7 +121,7 @@ class StoreMembershipTest extends TestCase
 
     public function test_owner_adds_an_existing_user_by_email(): void
     {
-        $owner = User::factory()->seller($store = Store::factory()->create())->create();
+        $owner = User::factory()->seller($store = Store::factory()->pro()->create())->create();
         $invitee = User::factory()->create(['email' => 'new@example.com']);
 
         $this->actingAs($owner)

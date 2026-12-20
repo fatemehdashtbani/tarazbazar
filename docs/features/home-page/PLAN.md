@@ -10,4 +10,5 @@
 8. محدود کردن نظرهای صفحه اصلی به ۳ و آوردن کادر جدا برای بخش‌های پلن‌ها، نظرات و پرسش‌های پرتکرار.
 9. افزودن دکمه «رایگان شروع کنید» پیش از فوتر و خواندن سال فوتر از تاریخ سیستم با `App\Support\PersianDigits`.
 10. رفع `aria-label` امتیاز با رقم فارسی.
-11. بررسی: `vendor/bin/pint --dirty --format agent` و `php artisan test --compact tests/Feature/Pages`.
+11. توقف خودکار اسلایدر با موس و کیبورد، نام‌دار کردن نقطه‌ها، حذف حاشیه‌های منفی و افزودن `width`/`height` به عکس‌های امکانات، قدم‌ها و پلن‌ها.
+12. بررسی: `vendor/bin/pint --dirty --format agent` و `php artisan test --compact tests/Feature/Pages`.

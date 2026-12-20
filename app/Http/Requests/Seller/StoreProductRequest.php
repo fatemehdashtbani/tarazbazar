@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Seller;
 
 use App\Enums\UserRole;
+use App\Support\AdminStoreAccess;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -13,7 +14,8 @@ class StoreProductRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return $this->user()?->role === UserRole::Seller;
+        return $this->user()?->role === UserRole::Seller
+            || AdminStoreAccess::activeStore($this) !== null;
     }
 
     /**

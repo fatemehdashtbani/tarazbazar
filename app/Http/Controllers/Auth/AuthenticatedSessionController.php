@@ -29,10 +29,21 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(match ($request->user()->role) {
+        $user = $request->user();
+
+        if ($user !== null) {
+            $user->forceFill(['last_login_at' => now()])->save();
+
+            if ($user->mustChangePassword()) {
+                return redirect()->route('password.change.edit');
+            }
+        }
+
+        return redirect()->intended(match ($user?->role) {
             UserRole::Admin => route('admin.dashboard'),
             UserRole::Seller => route('seller.dashboard'),
             UserRole::Customer => route('storefront'),
+            default => '/',
         });
     }
 

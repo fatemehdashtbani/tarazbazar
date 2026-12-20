@@ -6,3 +6,4 @@
 4. حذف `divide-x` از شبکه فوتر و گذاشتن `border-r` روی ستون‌های دوم تا پنجم.
 5. تست: `tests/Feature/Pages/SupportPageTest.php` (باز شدن صفحه و وجود لینک در فوتر).
 6. بررسی: `vendor/bin/pint --dirty --format agent` و `php artisan test --compact tests/Feature/Pages`.
+7. پیگیری تیکت: ستون `tracking_code` در `support_tickets`، تولید کد یکتا در `SupportTicket`، نمایش کد پس از ثبت، صفحه `support-track.blade.php` و مسیر `GET /support/track`؛ الزامی شدن شماره تماس و ایمیل در `StoreSupportTicketRequest` و فرم پشتیبانی.

@@ -11,6 +11,7 @@ use App\Http\Requests\Seller\UpdateTeamMemberRequest;
 use App\Models\Store;
 use App\Models\StoreMembership;
 use App\Services\StoreMembershipService;
+use App\Support\AdminStoreAccess;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -35,7 +36,8 @@ class TeamController extends Controller
                 ->get(),
             'roles' => StoreRole::cases(),
             'assignableRoles' => StoreRole::assignable(),
-            'canManage' => $request->user()->canDoInStore($store, StorePermission::MembersManage),
+            'canManage' => AdminStoreAccess::activeStore($request) !== null
+                || $request->user()->canDoInStore($store, StorePermission::MembersManage),
         ]);
     }
 

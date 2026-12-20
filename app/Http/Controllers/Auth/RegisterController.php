@@ -40,6 +40,7 @@ class RegisterController extends Controller
 
             $user = User::create([
                 'name' => $request->validated('name'),
+                'phone' => $request->validated('phone'),
                 'email' => $request->validated('email'),
                 'password' => $request->validated('password'),
                 'role' => UserRole::Seller,
@@ -78,6 +79,7 @@ class RegisterController extends Controller
     {
         $user = User::create([
             'name' => $request->validated('name'),
+            'phone' => $request->validated('phone'),
             'email' => $request->validated('email'),
             'password' => $request->validated('password'),
             'role' => UserRole::Customer,

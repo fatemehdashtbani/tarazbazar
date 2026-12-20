@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Auth;
 
 use App\Models\User;
+use App\Support\PhoneNumber;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rules\Password;
@@ -18,6 +19,14 @@ class CustomerRegisterRequest extends FormRequest
     }
 
     /**
+     * Convert Persian and Arabic digits of the phone number to Latin digits.
+     */
+    protected function prepareForValidation(): void
+    {
+        $this->merge(['phone' => PhoneNumber::normalize($this->input('phone'))]);
+    }
+
+    /**
      * Get the validation rules that apply to the request.
      *
      * @return array<string, ValidationRule|array<mixed>|string>
@@ -26,6 +35,7 @@ class CustomerRegisterRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:255'],
+            'phone' => ['required', 'string', 'regex:/^09\d{9}$/u'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
             'password' => ['required', 'string', 'confirmed', Password::defaults()],
         ];
@@ -42,6 +52,9 @@ class CustomerRegisterRequest extends FormRequest
             'name.required' => 'نام و نام خانوادگی را وارد کنید.',
             'name.string' => 'نام و نام خانوادگی باید متن باشد.',
             'name.max' => 'نام و نام خانوادگی نباید بیشتر از ۲۵۵ نویسه باشد.',
+            'phone.required' => 'شماره تلفن را وارد کنید.',
+            'phone.string' => 'شماره تلفن باید متن باشد.',
+            'phone.regex' => 'شماره تلفن باید ۱۱ رقم و با ۰۹ شروع شود.',
             'email.required' => 'ایمیل را وارد کنید.',
             'email.email' => 'ایمیل وارد شده معتبر نیست.',
             'email.lowercase' => 'ایمیل باید با حروف کوچک نوشته شود.',
@@ -64,6 +77,7 @@ class CustomerRegisterRequest extends FormRequest
     {
         return [
             'name' => 'نام و نام خانوادگی',
+            'phone' => 'شماره تلفن',
             'email' => 'ایمیل',
             'password' => 'رمز عبور',
         ];

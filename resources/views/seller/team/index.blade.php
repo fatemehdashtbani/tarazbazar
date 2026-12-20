@@ -10,6 +10,12 @@
         </p>
     </div>
 
+    @if ($canManage && $store->plan === \App\Enums\StorePlan::Free)
+        <div class="mb-6 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800 ring-1 ring-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:ring-amber-900">
+            افزودن اعضا فقط در پلن ویژه (Pro) فعال است. برای افزودن عضو به پلن ویژه ارتقا دهید.
+        </div>
+    @endif
+
     @if ($errors->any())
         <div class="mb-6 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700 ring-1 ring-red-200 dark:bg-red-950/40 dark:text-red-300 dark:ring-red-900">
             {{ $errors->first() }}

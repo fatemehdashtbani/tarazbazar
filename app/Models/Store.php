@@ -14,7 +14,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
 
-#[Fillable(['name', 'slug', 'plan', 'status'])]
+#[Fillable(['name', 'slug', 'plan', 'status', 'pro_expires_at'])]
 class Store extends Model
 {
     /** @use HasFactory<StoreFactory> */
@@ -30,6 +30,7 @@ class Store extends Model
         return [
             'plan' => StorePlan::class,
             'status' => StoreStatus::class,
+            'pro_expires_at' => 'datetime',
         ];
     }
 

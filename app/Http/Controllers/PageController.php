@@ -6,6 +6,7 @@ use App\Enums\StoreStatus;
 use App\Models\Product;
 use App\Models\Store;
 use App\Models\Testimonial;
+use App\Support\PlanSettings;
 use Illuminate\Contracts\View\View;
 
 class PageController extends Controller
@@ -27,7 +28,7 @@ class PageController extends Controller
                 ->latest()
                 ->take(3)
                 ->get(),
-            'proAnnualPrice' => intdiv((int) config('plans.pro.annual_price_rial'), 10),
+            'proAnnualPrice' => $this->proAnnualPrice(),
         ]);
     }
 
@@ -49,14 +50,14 @@ class PageController extends Controller
     public function plans(): View
     {
         return view('plans', [
-            'proAnnualPrice' => intdiv((int) config('plans.pro.annual_price_rial'), 10),
+            'proAnnualPrice' => $this->proAnnualPrice(),
         ]);
     }
 
     public function faq(): View
     {
         return view('faq', [
-            'proAnnualPrice' => intdiv((int) config('plans.pro.annual_price_rial'), 10),
+            'proAnnualPrice' => $this->proAnnualPrice(),
         ]);
     }
 
@@ -68,5 +69,13 @@ class PageController extends Controller
                 ->latest()
                 ->get(),
         ]);
+    }
+
+    /**
+     * Get the saved annual Pro price in toman.
+     */
+    private function proAnnualPrice(): int
+    {
+        return app(PlanSettings::class)->proAnnualPriceToman();
     }
 }

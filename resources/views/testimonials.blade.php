@@ -19,9 +19,6 @@
                 <a href="#testimonial-form" class="rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white">
                     ثبت نظر
                 </a>
-                <a href="{{ url('/') }}#testimonials" class="rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-800 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800">
-                    بازگشت به صفحه اصلی
-                </a>
             </div>
         </section>
 

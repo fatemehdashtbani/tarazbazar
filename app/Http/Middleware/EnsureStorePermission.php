@@ -3,6 +3,8 @@
 namespace App\Http\Middleware;
 
 use App\Enums\StorePermission;
+use App\Support\AccessDeniedLogger;
+use App\Support\AdminStoreAccess;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -17,13 +19,20 @@ class EnsureStorePermission
     public function handle(Request $request, Closure $next, string $permission): Response
     {
         $user = $request->user();
-        $store = $user?->store;
+        $impersonatedStore = AdminStoreAccess::activeStore($request);
+        $store = $impersonatedStore ?? $user?->store;
         $permission = StorePermission::tryFrom($permission);
 
-        if ($user === null || $store === null || $permission === null || ! $user->canDoInStore($store, $permission)) {
+        if ($user === null || $store === null || $permission === null) {
+            AccessDeniedLogger::record($request, $user);
             abort(403);
         }
 
-        return $next($request);
+        if ($impersonatedStore !== null || $user->canDoInStore($store, $permission)) {
+            return $next($request);
+        }
+
+        AccessDeniedLogger::record($request, $user);
+        abort(403);
     }
 }

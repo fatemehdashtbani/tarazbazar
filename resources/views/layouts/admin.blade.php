@@ -13,22 +13,46 @@
 @endsection
 
 @section('navigation')
-    <a
-        href="{{ route('admin.dashboard') }}"
-        @class([
-            'rounded-lg px-4 py-3 text-sm transition',
-            'bg-slate-700/70 font-semibold text-white' => request()->routeIs('admin.dashboard'),
-            'text-slate-300 hover:bg-white/5 hover:text-white' => ! request()->routeIs('admin.dashboard'),
-        ])
-        @if (request()->routeIs('admin.dashboard')) aria-current="page" @endif
-    >
-        داشبورد
-    </a>
+    @php
+        $navItems = [
+            ['label' => 'داشبورد', 'route' => 'admin.dashboard', 'active' => request()->routeIs('admin.dashboard')],
+            ['label' => 'مشاهده سایت اصلی', 'url' => url('/'), 'active' => false],
+            ['label' => 'مدیران و فعالیت‌ها', 'route' => 'admin.admins.index', 'active' => request()->routeIs('admin.admins.*')],
+            ['label' => 'نظرات مشتریان', 'route' => 'admin.testimonials.index', 'active' => request()->routeIs('admin.testimonials.*')],
+            ['label' => 'تیکت‌های پشتیبانی', 'route' => 'admin.support-tickets.index', 'active' => request()->routeIs('admin.support-tickets.*')],
+            ['label' => 'گزارش رویدادها', 'route' => 'admin.audit-logs.index', 'active' => request()->routeIs('admin.audit-logs.*')],
+            ['label' => 'مدیریت پلن‌ها', 'route' => 'admin.plans.index', 'active' => request()->routeIs('admin.plans.*')],
+            ['label' => 'پروفایل من', 'route' => 'admin.profile.show', 'active' => request()->routeIs('admin.profile.*')],
+        ];
+    @endphp
+
+    @foreach ($navItems as $item)
+        <a
+            href="{{ $item['url'] ?? route($item['route']) }}"
+            @class([
+                'rounded-lg px-4 py-3 text-sm transition',
+                'bg-slate-700/70 font-semibold text-white' => $item['active'],
+                'text-slate-300 hover:bg-white/5 hover:text-white' => ! $item['active'],
+            ])
+            @if ($item['active']) aria-current="page" @endif
+        >
+            {{ $item['label'] }}
+        </a>
+    @endforeach
+
+    <div class="my-2 border-t border-white/10"></div>
 
     <a
-        href="{{ url('/') }}"
-        class="rounded-lg px-4 py-3 text-sm text-slate-300 transition hover:bg-white/5 hover:text-white"
+        href="{{ route('admin.system.index') }}"
+        @class([
+            'rounded-lg px-4 py-3 text-sm transition',
+            'bg-slate-700/70 font-semibold text-white' => request()->routeIs('admin.system.*'),
+            'text-slate-300 hover:bg-white/5 hover:text-white' => ! request()->routeIs('admin.system.*'),
+        ])
+        @if (request()->routeIs('admin.system.*')) aria-current="page" @endif
     >
-        مشاهده سایت
+        سلامت سیستم
     </a>
+
+    <p class="mt-auto px-4 pt-3 text-xs text-slate-500">نسخه v{{ config('app.version', '2.1.0') }}</p>
 @endsection

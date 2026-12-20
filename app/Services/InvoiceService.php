@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Enums\InvoiceType;
+use App\Enums\PlanResource;
 use App\Models\Invoice;
 use App\Models\Store;
 use Illuminate\Support\Facades\DB;
@@ -10,6 +11,8 @@ use Illuminate\Validation\ValidationException;
 
 class InvoiceService
 {
+    public function __construct(private readonly PlanLimitService $limits) {}
+
     /**
      * Create an invoice and update the stock of the involved products atomically.
      *
@@ -21,11 +24,19 @@ class InvoiceService
     public function create(Store $store, InvoiceType $type, array $items, array $attributes = []): Invoice
     {
         return DB::transaction(function () use ($store, $type, $items, $attributes): Invoice {
+            $lockedStore = Store::query()->whereKey($store->getKey())->lockForUpdate()->firstOrFail();
+
+            $this->limits->ensureCanCreate(
+                $lockedStore,
+                PlanResource::Invoices,
+                $lockedStore->invoices()->count(),
+            );
+
             $preparedItems = [];
             $totalAmount = 0.0;
 
             foreach ($items as $index => $item) {
-                $product = $store->products()
+                $product = $lockedStore->products()
                     ->whereKey($item['product_id'])
                     ->lockForUpdate()
                     ->firstOrFail();
@@ -55,7 +66,7 @@ class InvoiceService
                 $totalAmount += $lineTotal;
             }
 
-            $invoice = $store->invoices()->create([
+            $invoice = $lockedStore->invoices()->create([
                 'type' => $type,
                 'total_amount' => round($totalAmount, 2),
                 ...$attributes,

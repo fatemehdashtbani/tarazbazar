@@ -16,4 +16,32 @@ return [
         'annual_price_rial' => 79_000_000,
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Plan Limits
+    |--------------------------------------------------------------------------
+    |
+    | Maximum number of records a store can create on each plan. A null value
+    | means unlimited. A limit of 0 means the feature is not available on the
+    | plan (for example, adding members on the free plan).
+    |
+    */
+
+    'limits' => [
+        'free' => [
+            'products' => 50,
+            'invoices' => 50,
+            'categories' => 10,
+            'customers' => 100,
+            'members' => 0,
+        ],
+        'pro' => [
+            'products' => null,
+            'invoices' => null,
+            'categories' => null,
+            'customers' => null,
+            'members' => null,
+        ],
+    ],
+
 ];

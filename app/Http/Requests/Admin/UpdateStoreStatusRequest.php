@@ -27,6 +27,20 @@ class UpdateStoreStatusRequest extends FormRequest
     {
         return [
             'status' => ['required', Rule::enum(StoreStatus::class)],
+            'reason' => ['required_if:status,suspended', 'nullable', 'string', 'max:500'],
+        ];
+    }
+
+    /**
+     * Get the Persian validation messages.
+     *
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'reason.required_if' => 'دلیل تعلیق را وارد کنید.',
+            'reason.max' => 'دلیل نباید بیشتر از ۵۰۰ نویسه باشد.',
         ];
     }
 }

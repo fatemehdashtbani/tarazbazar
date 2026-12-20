@@ -4,6 +4,7 @@ namespace App\Http\Requests\Auth;
 
 use App\Enums\StoreStatus;
 use App\Models\User;
+use App\Services\AuditLogger;
 use Illuminate\Auth\Events\Lockout;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
@@ -59,17 +60,39 @@ class LoginRequest extends FormRequest
     {
         $this->ensureIsNotRateLimited();
 
-        $user = User::query()->where('email', $this->string('email'))->first();
+        $email = $this->string('email')->value();
+        $user = User::query()->where('email', $email)->first();
 
         if (! $user instanceof User || ! Hash::check($this->string('password'), $user->password)) {
             RateLimiter::hit($this->throttleKey());
+
+            app(AuditLogger::class)->record($user?->store, null, 'auth.login_failed', $user, [
+                'email' => $email,
+                'ip' => $this->ip(),
+            ]);
 
             throw ValidationException::withMessages([
                 'email' => 'ایمیل یا رمز عبور درست نیست.',
             ]);
         }
 
+        if ($user->isSuspended()) {
+            app(AuditLogger::class)->record($user->store, null, 'auth.login_blocked', $user, [
+                'email' => $email,
+                'reason' => 'suspended',
+                'ip' => $this->ip(),
+            ]);
+
+            abort(403, 'حساب کاربری شما تعلیق شده است.');
+        }
+
         if ($user->store?->status === StoreStatus::Suspended) {
+            app(AuditLogger::class)->record($user->store, null, 'auth.login_blocked', $user, [
+                'email' => $email,
+                'reason' => 'store_suspended',
+                'ip' => $this->ip(),
+            ]);
+
             abort(403, 'فروشگاه شما تعلیق شده است.');
         }
 

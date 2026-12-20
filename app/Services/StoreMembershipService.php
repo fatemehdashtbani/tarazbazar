@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Enums\PlanResource;
 use App\Enums\StoreRole;
 use App\Enums\UserRole;
 use App\Models\Store;
@@ -11,7 +12,10 @@ use Illuminate\Validation\ValidationException;
 
 class StoreMembershipService
 {
-    public function __construct(private readonly AuditLogger $audit) {}
+    public function __construct(
+        private readonly AuditLogger $audit,
+        private readonly PlanLimitService $limits,
+    ) {}
 
     /**
      * Add an existing user to the store with the given role.
@@ -37,6 +41,8 @@ class StoreMembershipService
                 'email' => 'این کاربر از قبل عضو این فروشگاه است.',
             ]);
         }
+
+        $this->limits->ensureCanCreate($store, PlanResource::Members, $store->memberships()->count());
 
         $membership = $store->memberships()->create([
             'user_id' => $user->getKey(),

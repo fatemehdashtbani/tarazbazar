@@ -1,7 +1,15 @@
 <?php
 
+use App\Http\Controllers\Admin\AdminUserController;
+use App\Http\Controllers\Admin\AuditLogController as AdminAuditLogController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\PlanController as AdminPlanController;
+use App\Http\Controllers\Admin\ProfileController as AdminProfileController;
 use App\Http\Controllers\Admin\StoreController as AdminStoreController;
+use App\Http\Controllers\Admin\SupportTicketController as AdminSupportTicketController;
+use App\Http\Controllers\Admin\SystemController as AdminSystemController;
+use App\Http\Controllers\Admin\TestimonialController as AdminTestimonialController;
+use App\Http\Controllers\Auth\AccountPasswordController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
@@ -15,6 +23,7 @@ use App\Http\Controllers\Shop\CartController;
 use App\Http\Controllers\Shop\CheckoutController;
 use App\Http\Controllers\Shop\OrderHistoryController;
 use App\Http\Controllers\Shop\StorefrontController;
+use App\Http\Controllers\SupportTicketController;
 use App\Http\Controllers\TestimonialController;
 use Illuminate\Support\Facades\Route;
 
@@ -29,6 +38,8 @@ Route::get('/pages/features', [PageController::class, 'features'])->name('pages.
 Route::get('/home/features', [PageController::class, 'features'])->name('home.features');
 
 Route::get('/support', [PageController::class, 'support'])->name('support');
+Route::post('/support', [SupportTicketController::class, 'store'])->name('support.store');
+Route::get('/support/track', [SupportTicketController::class, 'track'])->name('support.track');
 
 Route::get('/plans', [PageController::class, 'plans'])->name('plans');
 
@@ -56,17 +67,58 @@ Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])
     ->middleware('auth')
     ->name('logout');
 
-Route::middleware(['auth', 'role:admin'])
+Route::middleware('auth')->group(function () {
+    Route::get('/account/password', [AccountPasswordController::class, 'edit'])->name('password.change.edit');
+    Route::put('/account/password', [AccountPasswordController::class, 'update'])->name('password.change.update');
+});
+
+Route::middleware(['auth', 'account.active', 'role:admin'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {
         Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
+        // Register export before show, so `/stores/export` is not read as a store id.
+        Route::get('/stores/export', [AdminStoreController::class, 'export'])->name('stores.export');
+        Route::post('/stores/leave', [AdminStoreController::class, 'leave'])->name('stores.leave');
+        Route::get('/stores/{store}', [AdminStoreController::class, 'show'])->name('stores.show');
         Route::patch('/stores/{store}/status', [AdminStoreController::class, 'updateStatus'])->name('stores.status.update');
         Route::patch('/stores/{store}/plan', [AdminStoreController::class, 'updatePlan'])->name('stores.plan.update');
+        Route::patch('/stores/{store}/slug', [AdminStoreController::class, 'updateSlug'])->name('stores.slug.update');
+        Route::post('/stores/{store}/enter', [AdminStoreController::class, 'enter'])->name('stores.enter');
+        Route::patch('/stores/{store}/members/{membership}/suspend', [AdminStoreController::class, 'toggleMemberSuspension'])->name('stores.members.suspend');
+        Route::patch('/stores/{store}/members/{membership}/force-password', [AdminStoreController::class, 'forcePasswordChange'])->name('stores.members.force-password');
         Route::delete('/stores/{store}', [AdminStoreController::class, 'destroy'])->name('stores.destroy');
+
+        Route::get('/testimonials', [AdminTestimonialController::class, 'index'])->name('testimonials.index');
+        Route::patch('/testimonials/{testimonial}/approve', [AdminTestimonialController::class, 'approve'])->name('testimonials.approve');
+        Route::patch('/testimonials/{testimonial}/reject', [AdminTestimonialController::class, 'reject'])->name('testimonials.reject');
+
+        Route::get('/support-tickets', [AdminSupportTicketController::class, 'index'])->name('support-tickets.index');
+        Route::get('/support-tickets/{ticket}', [AdminSupportTicketController::class, 'show'])->name('support-tickets.show');
+        Route::patch('/support-tickets/{ticket}', [AdminSupportTicketController::class, 'update'])->name('support-tickets.update');
+
+        Route::get('/audit-logs', [AdminAuditLogController::class, 'index'])->name('audit-logs.index');
+
+        Route::get('/plans', [AdminPlanController::class, 'index'])->name('plans.index');
+        Route::put('/plans', [AdminPlanController::class, 'updateSettings'])->name('plans.update');
+        Route::post('/plans/trial', [AdminPlanController::class, 'activateTrial'])->name('plans.trial');
+        Route::post('/plans/payments', [AdminPlanController::class, 'recordPayment'])->name('plans.payments.store');
+        Route::post('/plans/coupons', [AdminPlanController::class, 'storeCoupon'])->name('plans.coupons.store');
+        Route::patch('/plans/coupons/{coupon}/toggle', [AdminPlanController::class, 'toggleCoupon'])->name('plans.coupons.toggle');
+
+        Route::get('/system', [AdminSystemController::class, 'index'])->name('system.index');
+        Route::post('/system/cache-clear', [AdminSystemController::class, 'clearCache'])->name('system.cache-clear');
+        Route::post('/system/backup', [AdminSystemController::class, 'backup'])->name('system.backup');
+
+        Route::get('/profile', [AdminProfileController::class, 'show'])->name('profile.show');
+        Route::put('/profile', [AdminProfileController::class, 'update'])->name('profile.update');
+
+        Route::get('/admins', [AdminUserController::class, 'index'])->name('admins.index');
+        Route::post('/admins', [AdminUserController::class, 'store'])->name('admins.store');
+        Route::get('/admins/{admin}', [AdminUserController::class, 'show'])->name('admins.show');
     });
 
-Route::middleware(['auth', 'role:seller', 'store.active'])
+Route::middleware(['auth', 'account.active', 'role:seller', 'store.active'])
     ->prefix('seller')
     ->name('seller.')
     ->group(function () {
@@ -110,7 +162,7 @@ Route::middleware(['auth', 'role:seller', 'store.active'])
         });
     });
 
-Route::middleware(['auth', 'role:customer'])
+Route::middleware(['auth', 'account.active', 'role:customer'])
     ->get('/storefront', fn () => view('storefront'))
     ->name('storefront');
 

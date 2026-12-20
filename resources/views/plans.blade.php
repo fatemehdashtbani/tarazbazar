@@ -2,7 +2,7 @@
 
 @section('title', 'تعرفه‌ها و پلن‌ها')
 @section('page-heading', 'تعرفه‌ها و پلن‌ها')
-@section('meta_description', 'تعرفه‌های تراز بازار: پلن رایگان با ثبت تا ۵۰ کالا و پلن ویژه (Pro) بدون محدودیت کالا. قیمت سالانه و جدول مقایسه کامل پلن‌ها.')
+@section('meta_description', 'تعرفه‌های تراز بازار: پلن رایگان با ثبت تا ۵۰ کالا، ۵۰ فاکتور، ۱۰ دسته‌بندی و ۱۰۰ مشتری و پلن ویژه (Pro) بدون محدودیت و با افزودن اعضا. قیمت سالانه و جدول مقایسه کامل پلن‌ها.')
 
 @section('navigation')
     @include('layouts.partials.public-navigation', ['active' => 'plans'])
@@ -13,7 +13,7 @@
         <section class="mx-auto max-w-3xl text-center">
             <h2 class="text-xl font-semibold leading-tight tracking-tight sm:text-3xl">تعرفه‌ها و پلن‌ها</h2>
             <p class="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">
-                پلن رایگان را بدون هزینه شروع کنید. برای کالای نامحدود، پلن ویژه (Pro) را انتخاب کنید.
+                پلن رایگان را بدون هزینه شروع کنید. برای کالا، فاکتور، دسته‌بندی و مشتری نامحدود و افزودن اعضا، پلن ویژه (Pro) را انتخاب کنید.
             </p>
         </section>
 
@@ -25,7 +25,7 @@
                     <span class="text-sm font-normal text-slate-500 dark:text-slate-400">تومان</span>
                 </p>
                 <p class="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-400">
-                    برای شروع فروش و ثبت تا ۵۰ کالا.
+                    برای شروع فروش و ثبت تا ۵۰ کالا، ۵۰ فاکتور، ۱۰ دسته‌بندی و ۱۰۰ مشتری.
                 </p>
                 <a href="{{ route('register') }}" class="mt-6 rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-center text-sm font-medium text-slate-800 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800">
                     شروع رایگان
@@ -39,7 +39,7 @@
                     <span class="text-sm font-normal text-slate-500 dark:text-slate-400">تومان / سالانه</span>
                 </p>
                 <p class="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-400">
-                    ثبت کالای نامحدود در فروشگاه شما.
+                    کالا، فاکتور، دسته‌بندی و مشتری نامحدود، با امکان افزودن اعضای فروشگاه.
                 </p>
                 <a href="{{ route('support') }}" class="mt-6 rounded-lg bg-slate-900 px-5 py-2.5 text-center text-sm font-medium text-white transition hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white">
                     درخواست ارتقا
@@ -64,11 +64,31 @@
                             <td class="px-3 py-3">حداکثر ۵۰ کالا</td>
                             <td class="px-3 py-3">نامحدود</td>
                         </tr>
+                        <tr class="text-slate-800 dark:text-slate-200">
+                            <td class="px-3 py-3">تعداد فاکتور</td>
+                            <td class="px-3 py-3">حداکثر ۵۰ فاکتور</td>
+                            <td class="px-3 py-3">نامحدود</td>
+                        </tr>
+                        <tr class="text-slate-800 dark:text-slate-200">
+                            <td class="px-3 py-3">دسته‌بندی</td>
+                            <td class="px-3 py-3">حداکثر ۱۰ دسته‌بندی</td>
+                            <td class="px-3 py-3">نامحدود</td>
+                        </tr>
+                        <tr class="text-slate-800 dark:text-slate-200">
+                            <td class="px-3 py-3">مشتریان</td>
+                            <td class="px-3 py-3">حداکثر ۱۰۰ مشتری</td>
+                            <td class="px-3 py-3">نامحدود</td>
+                        </tr>
+                        <tr class="text-slate-800 dark:text-slate-200">
+                            <td class="px-3 py-3">اعضای فروشگاه</td>
+                            <td class="px-3 py-3">فقط مالک فروشگاه</td>
+                            <td class="px-3 py-3">افزودن عضو نامحدود</td>
+                        </tr>
                     </tbody>
                 </table>
             </div>
             <p class="mt-3 text-xs leading-6 text-slate-500 dark:text-slate-400">
-                بقیه امکانات فروش، حسابداری و فروشگاه عمومی در هر دو پلن فعال است.
+                فروشگاه عمومی و سایر امکانات فروش در هر دو پلن فعال است.
             </p>
         </section>
 
@@ -80,7 +100,7 @@
                         تفاوت پلن رایگان و ویژه چیست؟
                     </summary>
                     <p class="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-400">
-                        در پلن رایگان تا ۵۰ کالا ثبت می‌شود. در پلن ویژه تعداد کالا نامحدود است.
+                        در پلن رایگان تا ۵۰ کالا، ۵۰ فاکتور، ۱۰ دسته‌بندی و ۱۰۰ مشتری ثبت می‌شود و افزودن عضو ممکن نیست. در پلن ویژه همه این موارد نامحدود است و می‌توانید عضو اضافه کنید.
                     </p>
                 </details>
                 <details class="group py-3">
@@ -96,7 +116,9 @@
                         چطور پلن را عوض کنم؟
                     </summary>
                     <p class="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-400">
-                        جابه‌جایی پلن توسط تیم ما انجام می‌شود. از صفحه پشتیبانی درخواست دهید.
+                        جابه‌جایی پلن توسط تیم ما انجام می‌شود. از صفحه
+                        <a href="{{ route('support') }}" class="font-medium text-slate-800 underline underline-offset-2 dark:text-slate-200">پشتیبانی</a>
+                        درخواست دهید.
                     </p>
                 </details>
             </div>

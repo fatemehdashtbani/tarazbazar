@@ -27,6 +27,25 @@
         </div>
 
         <div>
+            <label for="phone" class="block text-sm font-medium text-slate-700 dark:text-slate-200">شماره تلفن</label>
+            <input
+                id="phone"
+                name="phone"
+                type="tel"
+                value="{{ old('phone') }}"
+                required
+                autocomplete="tel"
+                inputmode="tel"
+                dir="ltr"
+                placeholder="۰۹۱۲۰۰۰۰۰۰۰"
+                class="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-left text-sm text-slate-900 shadow-sm transition placeholder:text-slate-400 focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-slate-400 dark:focus:ring-slate-400/20"
+            >
+            @error('phone')
+                <p class="mt-1.5 text-xs text-red-600 dark:text-red-400" role="alert">{{ $message }}</p>
+            @enderror
+        </div>
+
+        <div>
             <label for="email" class="block text-sm font-medium text-slate-700 dark:text-slate-200">ایمیل</label>
             <input
                 id="email"

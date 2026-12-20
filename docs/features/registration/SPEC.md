@@ -16,6 +16,7 @@ Source: `docs/SRS.md` (accounts, sellers, stores).
 | Field | Rules |
 | --- | --- |
 | `name` | required, string, max 255 |
+| `phone` | required, string, 11 digits starting with `09` (Persian and Arabic digits are converted to Latin) |
 | `email` | required, email, max 255, unique in `users` |
 | `password` | required, confirmed, Laravel password defaults |
 | `store_name` | required, string, max 255 |
@@ -30,7 +31,8 @@ Source: `docs/SRS.md` (accounts, sellers, stores).
 
 ## Customer registration
 
-- The customer form needs `name`, `email`, and `password` (confirmed, Laravel defaults).
+- The customer form needs `name`, `phone`, `email`, and `password` (confirmed, Laravel defaults).
+- Both forms store the phone number on the `users` table (`phone` column, nullable for old rows).
 - A customer user is created with `role = customer` and no store.
 - The customer is logged in immediately and redirected to the intended page or `/storefront`.
 

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\EnsurePasswordIsChanged;
 use App\Http\Middleware\EnsureStoreIsActive;
 use App\Http\Middleware\EnsureStoreIsPublic;
 use App\Http\Middleware\EnsureStorePermission;
@@ -21,6 +22,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'store.active' => EnsureStoreIsActive::class,
             'store.permission' => EnsureStorePermission::class,
             'shop.public' => EnsureStoreIsPublic::class,
+            'account.active' => EnsurePasswordIsChanged::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

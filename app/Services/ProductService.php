@@ -2,24 +2,25 @@
 
 namespace App\Services;
 
-use App\Enums\StorePlan;
+use App\Enums\PlanResource;
 use App\Models\Product;
 use App\Models\Store;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 
 class ProductService
 {
-    public const FREE_PLAN_PRODUCT_LIMIT = 50;
-
     /**
      * Directory of the public disk that holds the product images.
      */
     public const IMAGE_DIRECTORY = 'products';
 
+    public function __construct(private readonly PlanLimitService $limits) {}
+
     /**
-     * Create a product for the given store, enforcing the free plan limit.
+     * Create a product for the given store, enforcing the plan limit.
      *
      * @param  array{title: string, price: numeric-string|int|float, stock: int, image?: UploadedFile|null}  $attributes
      *
@@ -27,16 +28,17 @@ class ProductService
      */
     public function create(Store $store, array $attributes): Product
     {
-        if ($store->plan === StorePlan::Free && $store->products()->count() >= self::FREE_PLAN_PRODUCT_LIMIT) {
-            throw ValidationException::withMessages([
-                'product' => sprintf(
-                    'به سقف %d کالا در پلن رایگان رسیده‌اید. برای افزودن کالای بیشتر به پلن ویژه ارتقا دهید.',
-                    self::FREE_PLAN_PRODUCT_LIMIT,
-                ),
-            ]);
-        }
+        return DB::transaction(function () use ($store, $attributes): Product {
+            $lockedStore = Store::query()->whereKey($store->getKey())->lockForUpdate()->firstOrFail();
 
-        return $store->products()->create($this->withImage($store, $attributes));
+            $this->limits->ensureCanCreate(
+                $lockedStore,
+                PlanResource::Products,
+                $lockedStore->products()->count(),
+            );
+
+            return $lockedStore->products()->create($this->withImage($lockedStore, $attributes));
+        });
     }
 
     /**

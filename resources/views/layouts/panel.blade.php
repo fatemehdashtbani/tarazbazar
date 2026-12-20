@@ -115,6 +115,8 @@
             </header>
 
             <main class="min-w-0 flex-1 px-4 py-6 sm:px-8 sm:py-10">
+                @yield('panel-banner')
+
                 @if (session('status'))
                     <div class="mb-6 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300" role="status">
                         {{ session('status') }}
