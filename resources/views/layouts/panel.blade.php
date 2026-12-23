@@ -1,3 +1,5 @@
+@use('App\Support\JalaliDate')
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -85,33 +87,44 @@
         </aside>
 
         <div class="flex min-w-0 flex-1 flex-col">
-            <header class="sticky top-0 z-30 flex items-center gap-2 border-b border-slate-200 bg-white/95 px-3 py-3 backdrop-blur sm:gap-3 sm:px-6 dark:border-slate-800 dark:bg-slate-900/95">
-                <button
-                    type="button"
-                    data-panel-open
-                    aria-label="باز کردن منو"
-                    class="rounded-lg p-2 text-slate-600 transition hover:bg-slate-100 lg:hidden dark:text-slate-300 dark:hover:bg-slate-800"
-                >
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor" class="h-6 w-6" aria-hidden="true">
-                        <path d="M28,10H4A1,1,0,0,1,4,8H28a1,1,0,0,1,0,2Z"/>
-                        <path d="M28,17H4a1,1,0,0,1,0-2H28a1,1,0,0,1,0,2Z"/>
-                        <path d="M28,24H4a1,1,0,0,1,0-2H28a1,1,0,0,1,0,2Z"/>
-                    </svg>
-                </button>
+            <header class="sticky top-0 z-30 grid grid-cols-[1fr_auto_1fr] items-center gap-2 border-b border-slate-200 bg-white/95 px-3 py-3 backdrop-blur sm:gap-3 sm:px-6 dark:border-slate-800 dark:bg-slate-900/95">
+                <div class="flex min-w-0 items-center gap-2 sm:gap-3">
+                    <button
+                        type="button"
+                        data-panel-open
+                        aria-label="باز کردن منو"
+                        class="rounded-lg p-2 text-slate-600 transition hover:bg-slate-100 lg:hidden dark:text-slate-300 dark:hover:bg-slate-800"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor" class="h-6 w-6" aria-hidden="true">
+                            <path d="M28,10H4A1,1,0,0,1,4,8H28a1,1,0,0,1,0,2Z"/>
+                            <path d="M28,17H4a1,1,0,0,1,0-2H28a1,1,0,0,1,0,2Z"/>
+                            <path d="M28,24H4a1,1,0,0,1,0-2H28a1,1,0,0,1,0,2Z"/>
+                        </svg>
+                    </button>
 
-                <div class="min-w-0 flex-1">
-                    <h1 class="truncate text-sm font-semibold sm:text-base">
-                        @hasSection('page-heading')
-                            @yield('page-heading')
-                        @else
-                            @yield('panel-label', 'پنل')
-                        @endif
-                    </h1>
+                    <div class="min-w-0">
+                        <h1 class="truncate text-sm font-semibold sm:text-base">
+                            @hasSection('page-heading')
+                                @yield('page-heading')
+                            @else
+                                @yield('panel-label', 'پنل')
+                            @endif
+                        </h1>
+                    </div>
                 </div>
 
-                <span class="hidden truncate text-sm text-slate-500 sm:inline dark:text-slate-400">{{ auth()->user()->name }}</span>
+                <span
+                    class="inline-flex shrink-0 items-center justify-self-center whitespace-nowrap rounded-lg border border-slate-200 px-2 py-1.5 text-[10px] text-slate-600 sm:px-2.5 sm:text-xs dark:border-slate-700 dark:text-slate-300"
+                    title="تاریخ و ساعت امروز"
+                >
+                    {{ JalaliDate::format(now(), '{l} {j} {M} {Y} — {H}:{i}') }}
+                </span>
 
-                @include('layouts.partials.theme-toggle')
+                <div class="flex min-w-0 items-center justify-end gap-2 sm:gap-3">
+                    <span class="hidden truncate text-sm text-slate-500 sm:inline dark:text-slate-400">{{ auth()->user()->name }}</span>
+
+                    @include('layouts.partials.theme-toggle')
+                </div>
             </header>
 
             <main class="min-w-0 flex-1 px-4 py-6 sm:px-8 sm:py-10">

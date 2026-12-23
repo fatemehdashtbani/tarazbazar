@@ -40,7 +40,7 @@ class AdminDashboardCardsTest extends TestCase
         $monthly->assertOk()
             ->assertViewHas('salesChart', function (array $chart): bool {
                 return $chart['mode'] === 'monthly'
-                    && $chart['labels'][11] === JalaliDate::format(now(), '{M} {Y}')
+                    && $chart['labels'][11] === JalaliDate::format(now()->startOfMonth(), '{M} {Y}')
                     && (float) $chart['values'][11] === 100000.0;
             });
     }

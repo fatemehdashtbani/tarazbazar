@@ -1,3 +1,5 @@
+@use('App\Support\JalaliDate')
+
 @extends('layouts.admin')
 
 @section('title', 'فعالیت‌های مدیر')
@@ -11,8 +13,18 @@
         >
             بازگشت به فهرست مدیران
         </a>
-        <h2 class="mt-2 text-2xl font-bold tracking-tight">{{ $admin->name }}</h2>
-        <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">اطلاعات حساب و فعالیت‌های این مدیر در پنل مدیریت.</p>
+        <div class="mt-2 flex flex-wrap items-center justify-between gap-3">
+            <div>
+                <h2 class="text-2xl font-bold tracking-tight">{{ $admin->name }}</h2>
+                <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">اطلاعات حساب و فعالیت‌های این مدیر در پنل مدیریت.</p>
+            </div>
+            <a
+                href="{{ route('admin.admins.edit', $admin) }}"
+                class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+            >
+                ویرایش مدیر
+            </a>
+        </div>
     </div>
 
     <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
@@ -32,7 +44,14 @@
             </div>
             <div>
                 <dt class="text-xs text-slate-500 dark:text-slate-400">نقش</dt>
-                <dd class="mt-0.5">مدیر کل پلتفرم</dd>
+                <dd class="mt-0.5">
+                    {{ $admin->isSuperAdmin() ? 'مدیر کل پلتفرم' : 'مدیر با دسترسی محدود' }}
+                    @unless ($admin->isSuperAdmin())
+                        <span class="mt-1 block text-xs text-slate-500 dark:text-slate-400">
+                            {{ $admin->adminPermissionLabels() !== [] ? implode('، ', $admin->adminPermissionLabels()) : 'بدون دسترسی' }}
+                        </span>
+                    @endunless
+                </dd>
             </div>
             <div>
                 <dt class="text-xs text-slate-500 dark:text-slate-400">شناسه</dt>
@@ -40,7 +59,7 @@
             </div>
             <div>
                 <dt class="text-xs text-slate-500 dark:text-slate-400">تاریخ عضویت</dt>
-                <dd class="mt-0.5">{{ $admin->created_at?->format('Y-m-d H:i') ?? '—' }}</dd>
+                <dd class="mt-0.5">{{ $admin->created_at !== null ? JalaliDate::format($admin->created_at, '{Y}/{m}/{d} {H}:{i}') : '—' }}</dd>
             </div>
         </dl>
     </section>

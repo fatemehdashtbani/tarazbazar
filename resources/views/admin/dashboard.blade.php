@@ -10,6 +10,7 @@
 
 @section('content')
     @php
+        $canManageStores = auth()->user()->hasAdminPermission(\App\Enums\AdminPermission::Stores);
         $filterParams = array_filter([
             'q' => $search,
             'plan' => $plan,
@@ -389,12 +390,14 @@
                 <h2 class="text-base font-semibold">فروشگاه‌ها</h2>
                 <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">وضعیت فروشگاه را تغییر دهید، پلن آن را عوض کنید یا فروشگاه‌های بدون سابقه مالی را حذف کنید.</p>
             </div>
-            <a
-                href="{{ route('admin.stores.export', $filterParams) }}"
-                class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
-            >
-                خروجی Excel (CSV)
-            </a>
+            @if ($canManageStores)
+                <a
+                    href="{{ route('admin.stores.export', $filterParams) }}"
+                    class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+                >
+                    خروجی Excel (CSV)
+                </a>
+            @endif
         </header>
 
         @if ($stores->isEmpty())
@@ -412,7 +415,9 @@
                             <th scope="col" class="px-5 py-3 font-medium">محصولات</th>
                             <th scope="col" class="px-5 py-3 font-medium">فاکتورها</th>
                             <th scope="col" class="px-5 py-3 font-medium">فروش</th>
-                            <th scope="col" class="px-5 py-3 text-left font-medium">عملیات</th>
+                            @if ($canManageStores)
+                                <th scope="col" class="px-5 py-3 text-left font-medium">عملیات</th>
+                            @endif
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
@@ -439,6 +444,7 @@
                                 <td class="px-5 py-4 tabular-nums">{{ $store->products_count }}</td>
                                 <td class="px-5 py-4 tabular-nums">{{ $store->invoices_count }}</td>
                                 <td class="px-5 py-4 tabular-nums">{{ number_format((float) ($store->sales_total ?? 0)) }}</td>
+                                @if ($canManageStores)
                                 <td class="px-5 py-4">
                                     <div class="flex flex-wrap items-center justify-end gap-2">
                                         <a
@@ -526,6 +532,7 @@
                                         @endif
                                     </div>
                                 </td>
+                                @endif
                             </tr>
                         @endforeach
                     </tbody>
@@ -573,7 +580,7 @@
                                 <td class="px-5 py-3">{{ $invoice->type->label() }}</td>
                                 <td class="px-5 py-3">{{ $invoice->customer_name ?? '—' }}</td>
                                 <td class="px-5 py-3 tabular-nums">{{ number_format((float) $invoice->total_amount) }}</td>
-                                <td class="px-5 py-3 whitespace-nowrap">{{ $invoice->created_at?->format('Y-m-d H:i') ?? '—' }}</td>
+                                <td class="px-5 py-3 whitespace-nowrap">{{ $invoice->created_at !== null ? JalaliDate::format($invoice->created_at, '{Y}/{m}/{d} {H}:{i}') : '—' }}</td>
                             </tr>
                         @endforeach
                     </tbody>

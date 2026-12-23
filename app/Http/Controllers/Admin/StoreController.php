@@ -16,6 +16,7 @@ use App\Models\StoreMembership;
 use App\Services\AuditLogger;
 use App\Services\StoreService;
 use App\Support\AdminStoreAccess;
+use App\Support\JalaliDate;
 use App\Support\SalesDateRange;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -269,7 +270,7 @@ class StoreController extends Controller
                     $store->products_count,
                     $store->invoices_count,
                     number_format((float) ($store->sales_total ?? 0), 0, '.', ''),
-                    $store->created_at?->format('Y-m-d H:i') ?? '',
+                    $store->created_at !== null ? JalaliDate::format($store->created_at, '{Y}/{m}/{d} {H}:{i}') : '',
                 ], ',', '"', '');
             }
 

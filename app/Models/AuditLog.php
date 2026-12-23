@@ -6,6 +6,7 @@ use App\Enums\StorePlan;
 use App\Enums\StoreRole;
 use App\Enums\StoreStatus;
 use App\Enums\SupportTicketStatus;
+use App\Support\JalaliDate;
 use App\Support\PersianDigits;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
@@ -66,11 +67,27 @@ class AuditLog extends Model
             'store.entered' => 'ورود مدیر به پنل فروشگاه',
             'store.left' => 'خروج مدیر از پنل فروشگاه',
             'store.trial.activated' => 'فعال‌سازی دوره آزمایشی Pro',
+            'store.plan.expired' => 'پایان خودکار اشتراک Pro',
+            'store.pro.expiry_warning_sent' => 'هشدار نزدیک شدن پایان اشتراک Pro',
             'admin.created' => 'افزودن مدیر جدید',
+            'admin.two_factor.enabled' => 'فعال‌سازی ورود دومرحله‌ای',
+            'admin.two_factor.disabled' => 'غیرفعال‌سازی ورود دومرحله‌ای',
+            'auth.two_factor_failed' => 'کد ورود دومرحله‌ای نادرست',
+            'auth.two_factor_passed' => 'تایید ورود دومرحله‌ای',
+            'plan.payment_gateway.updated' => 'ویرایش تنظیمات درگاه پرداخت',
+            'admin.updated' => 'ویرایش مدیر',
+            'admin.password_reset' => 'بازنشانی رمز مدیر',
+            'admin.deleted' => 'حذف مدیر',
             'admin.profile.updated' => 'ویرایش پروفایل مدیر',
             'subscription.payment.recorded' => 'ثبت پرداخت اشتراک',
+            'subscription.payment.started' => 'شروع پرداخت آنلاین اشتراک',
+            'subscription.payment.paid' => 'پرداخت موفق اشتراک Pro',
+            'subscription.payment.failed' => 'پرداخت ناموفق اشتراک Pro',
             'plan.limits.updated' => 'ویرایش محدودیت‌های پلن',
+            'plan.price.updated' => 'ویرایش قیمت پلن Pro',
             'coupon.created' => 'تعریف کد تخفیف',
+            'coupon.updated' => 'ویرایش کد تخفیف',
+            'coupon.deleted' => 'حذف کد تخفیف',
             'coupon.toggled' => 'تغییر وضعیت کد تخفیف',
             'testimonial.approved' => 'تایید نظر مشتری',
             'testimonial.rejected' => 'رد نظر مشتری',
@@ -120,16 +137,38 @@ class AuditLog extends Model
                 'دوره آزمایشی %s روزه',
                 PersianDigits::of((string) ($meta['days'] ?? 14)),
             ),
-            'admin.created' => (string) ($meta['email'] ?? ''),
+            'store.plan.expired' => 'از ویژه به رایگان — پایان اشتراک',
+            'store.pro.expiry_warning_sent' => sprintf(
+                'ایمیل به: %s — انقضا: %s',
+                implode('، ', (array) ($meta['emails'] ?? [])),
+                filled($meta['expires_at'] ?? null) ? JalaliDate::format((string) $meta['expires_at'], '{Y}/{m}/{d}') : '—',
+            ),
+            'admin.created', 'admin.password_reset', 'admin.deleted' => (string) ($meta['email'] ?? ''),
+            'admin.updated' => $this->adminUpdateDetails($meta),
             'admin.profile.updated' => is_array($meta['fields'] ?? null)
                 ? implode('، ', $meta['fields'])
                 : '',
-            'subscription.payment.recorded' => sprintf(
+            'subscription.payment.recorded', 'subscription.payment.started' => sprintf(
+                '%s تومان%s',
+                number_format((float) ($meta['amount'] ?? 0)),
+                filled($meta['coupon_code'] ?? null) ? ' — کد تخفیف: '.$meta['coupon_code'] : '',
+            ),
+            'subscription.payment.paid' => sprintf(
+                '%s تومان%s',
+                number_format((float) ($meta['amount'] ?? 0)),
+                filled($meta['reference_id'] ?? null) ? ' — کد پیگیری: '.$meta['reference_id'] : '',
+            ),
+            'subscription.payment.failed' => $this->withReason(sprintf(
                 '%s تومان',
                 number_format((float) ($meta['amount'] ?? 0)),
-            ),
+            ), $meta),
             'plan.limits.updated' => 'محدودیت‌های پلن‌ها ذخیره شد.',
-            'coupon.created', 'coupon.toggled' => sprintf(
+            'plan.price.updated' => sprintf(
+                'از %s به %s تومان',
+                number_format((float) ($meta['old_price_toman'] ?? 0)),
+                number_format((float) ($meta['new_price_toman'] ?? 0)),
+            ),
+            'coupon.created', 'coupon.updated', 'coupon.deleted', 'coupon.toggled' => sprintf(
                 '%s — %s٪',
                 (string) ($meta['code'] ?? ''),
                 PersianDigits::of((string) ($meta['percent'] ?? '')),
@@ -154,6 +193,33 @@ class AuditLog extends Model
             'system.backup_run' => (string) ($meta['filename'] ?? ''),
             default => '',
         };
+    }
+
+    /**
+     * Describe which admin profile fields changed.
+     *
+     * @param  array<string, mixed>  $meta
+     */
+    private function adminUpdateDetails(array $meta): string
+    {
+        $labels = [
+            'name' => 'نام',
+            'phone' => 'شماره تماس',
+            'email' => 'ایمیل',
+            'access_level' => 'سطح دسترسی',
+        ];
+
+        $fields = is_array($meta['fields'] ?? null) ? $meta['fields'] : [];
+        $changed = array_values(array_filter(array_map(
+            fn (mixed $field): ?string => $labels[(string) $field] ?? null,
+            $fields,
+        )));
+
+        if ($changed === []) {
+            return (string) ($meta['email'] ?? '');
+        }
+
+        return 'تغییر: '.implode('، ', $changed);
     }
 
     /**

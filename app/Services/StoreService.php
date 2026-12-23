@@ -37,6 +37,10 @@ class StoreService
             $attributes['pro_expires_at'] = null;
         }
 
+        if ($plan === StorePlan::Pro) {
+            $attributes['pro_expiry_warned_at'] = null;
+        }
+
         $store->update($attributes);
 
         $this->audit->record($store, $actor, 'store.plan.updated', $store, [

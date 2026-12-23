@@ -7,6 +7,7 @@ use App\Models\AuditLog;
 use App\Models\Store;
 use App\Models\StoreMembership;
 use App\Models\User;
+use App\Support\JalaliDate;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
@@ -149,7 +150,7 @@ class AdminProfileAndMembersTest extends TestCase
 
         $response->assertOk()
             ->assertSee('آخرین ورود')
-            ->assertSee('2026-12-10 09:30')
+            ->assertSee(JalaliDate::format(now()->setDate(2026, 12, 10)->setTime(9, 30), '{Y}/{m}/{d} {H}:{i}'))
             ->assertSee('تعداد فروشگاه‌های عضو شده')
             ->assertSee('تغییرات فروشنده')
             ->assertSee('Sara Seller')

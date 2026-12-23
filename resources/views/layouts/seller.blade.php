@@ -6,6 +6,7 @@
     $impersonatedStore = \App\Support\AdminStoreAccess::activeStore(request());
     $isImpersonating = $impersonatedStore !== null;
     $currentStore = $impersonatedStore ?? auth()->user()->store;
+    $hasLockedProData = $currentStore !== null && app(\App\Services\PlanLimitService::class)->hasLockedProData($currentStore);
 @endphp
 
 @section('brand')
@@ -30,6 +31,20 @@
             </form>
         </div>
     @endif
+
+    @if ($hasLockedProData && $currentStore !== null)
+        <div class="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-200" role="status">
+            <p class="leading-7">
+                پلن فروشگاه رایگان است. همه اطلاعات دوره Pro شما (کالاها، فاکتورها و اعضا) بدون کم شدن حفظ شده است؛ فقط افزودن موارد جدید بیشتر از سقف پلن رایگان قفل است.
+            </p>
+            <a
+                href="{{ route('seller.upgrade.index') }}"
+                class="rounded-md border border-amber-400 px-3 py-1.5 text-xs font-medium transition hover:bg-amber-100 dark:border-amber-500/50 dark:hover:bg-amber-500/10"
+            >
+                ارتقای اشتراک
+            </a>
+        </div>
+    @endif
 @endsection
 
 @section('navigation')
@@ -41,6 +56,7 @@
             ['label' => 'ثبت عملیات انبار', 'route' => 'seller.invoices.create', 'active' => request()->routeIs('seller.invoices.create')],
             ['label' => 'فاکتورهای فروش', 'route' => 'seller.invoices.index', 'active' => request()->routeIs('seller.invoices.*')],
             ['label' => 'اعضا و دسترسی', 'route' => 'seller.team.index', 'active' => request()->routeIs('seller.team.*')],
+            ['label' => 'ارتقای اشتراک', 'route' => 'seller.upgrade.index', 'active' => request()->routeIs('seller.upgrade.*')],
         ];
 
         $navItems = array_values(array_filter($navItems, function (array $item) use ($currentStore, $isImpersonating): bool {

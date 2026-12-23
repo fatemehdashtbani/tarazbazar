@@ -1,3 +1,5 @@
+@use('App\Support\JalaliDate')
+
 @extends('layouts.shop')
 
 @section('title', 'سفارش‌های من — '.$store->name)
@@ -32,7 +34,7 @@
                     @foreach ($invoices as $invoice)
                         <tr>
                             <td class="px-5 py-4 font-medium tabular-nums">#{{ $invoice->id }}</td>
-                            <td class="px-5 py-4 text-stone-500 dark:text-slate-400">{{ $invoice->created_at->format('Y-m-d H:i') }}</td>
+                            <td class="px-5 py-4 text-stone-500 dark:text-slate-400">{{ JalaliDate::format($invoice->created_at, '{Y}/{m}/{d} {H}:{i}') }}</td>
                             <td class="px-5 py-4 tabular-nums">{{ number_format((float) $invoice->total_amount) }} تومان</td>
                             <td class="px-5 py-4">
                                 <span class="inline-flex items-center rounded-full bg-emerald-50 dark:bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-300">

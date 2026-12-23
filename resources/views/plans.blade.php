@@ -41,8 +41,9 @@
                 <p class="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-400">
                     کالا، فاکتور، دسته‌بندی و مشتری نامحدود، با امکان افزودن اعضای فروشگاه.
                 </p>
-                <a href="{{ route('support') }}" class="mt-6 rounded-lg bg-slate-900 px-5 py-2.5 text-center text-sm font-medium text-white transition hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white">
-                    درخواست ارتقا
+                @php $isSeller = auth()->user()?->role === \App\Enums\UserRole::Seller; @endphp
+                <a href="{{ $isSeller ? route('seller.upgrade.index') : route('register') }}" class="mt-6 rounded-lg bg-slate-900 px-5 py-2.5 text-center text-sm font-medium text-white transition hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white">
+                    {{ $isSeller ? 'پرداخت آنلاین و ارتقا' : 'شروع رایگان' }}
                 </a>
             </div>
         </section>
@@ -116,16 +117,16 @@
                         چطور پلن را عوض کنم؟
                     </summary>
                     <p class="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-400">
-                        جابه‌جایی پلن توسط تیم ما انجام می‌شود. از صفحه
+                        فروشندگان می‌توانند از بخش «ارتقای اشتراک» در پنل فروشگاه، پلن Pro را به‌صورت آنلاین پرداخت و فعال کنند. برای راهنمایی بیشتر از صفحه
                         <a href="{{ route('support') }}" class="font-medium text-slate-800 underline underline-offset-2 dark:text-slate-200">پشتیبانی</a>
-                        درخواست دهید.
+                        پیام دهید.
                     </p>
                 </details>
             </div>
         </section>
 
         <p class="text-center text-xs leading-6 text-slate-500 dark:text-slate-400">
-            جابه‌جایی پلن توسط تیم ما انجام می‌شود. برای ارتقا با
+            ارتقای پلن Pro به‌صورت آنلاین از بخش «ارتقای اشتراک» در پنل فروشگاه انجام می‌شود. برای راهنمایی بیشتر با
             <a href="{{ route('support') }}" class="font-medium text-slate-700 underline underline-offset-2 dark:text-slate-200">پشتیبانی</a>
             در تماس باشید.
         </p>

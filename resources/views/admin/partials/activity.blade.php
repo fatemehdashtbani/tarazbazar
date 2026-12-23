@@ -1,3 +1,5 @@
+@use('App\Support\JalaliDate')
+
 @if ($logs->isEmpty())
     <p class="px-5 py-8 text-center text-sm text-slate-500 dark:text-slate-400">فعالیتی ثبت نشده است.</p>
 @else
@@ -14,7 +16,7 @@
             <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
                 @foreach ($logs as $log)
                     <tr>
-                        <td class="whitespace-nowrap px-5 py-3">{{ $log->created_at?->format('Y-m-d H:i') ?? '—' }}</td>
+                        <td class="whitespace-nowrap px-5 py-3">{{ $log->created_at !== null ? JalaliDate::format($log->created_at, '{Y}/{m}/{d} {H}:{i}') : '—' }}</td>
                         <td class="px-5 py-3 font-medium">{{ $log->actionLabel() }}</td>
                         <td class="px-5 py-3">
                             @if ($log->store !== null)

@@ -1,9 +1,11 @@
 <?php
 
+use App\Http\Middleware\EnsureAdminPermission;
 use App\Http\Middleware\EnsurePasswordIsChanged;
 use App\Http\Middleware\EnsureStoreIsActive;
 use App\Http\Middleware\EnsureStoreIsPublic;
 use App\Http\Middleware\EnsureStorePermission;
+use App\Http\Middleware\EnsureSuperAdmin;
 use App\Http\Middleware\EnsureUserHasRole;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -23,6 +25,8 @@ return Application::configure(basePath: dirname(__DIR__))
             'store.permission' => EnsureStorePermission::class,
             'shop.public' => EnsureStoreIsPublic::class,
             'account.active' => EnsurePasswordIsChanged::class,
+            'admin.permission' => EnsureAdminPermission::class,
+            'admin.super' => EnsureSuperAdmin::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Auth;
 
 use App\Enums\StoreStatus;
+use App\Enums\UserRole;
 use App\Models\User;
 use App\Services\AuditLogger;
 use Illuminate\Auth\Events\Lockout;
@@ -16,6 +17,16 @@ use Illuminate\Validation\ValidationException;
 
 class LoginRequest extends FormRequest
 {
+    /**
+     * Maximum failed login attempts before the account is locked.
+     */
+    private const MAX_ATTEMPTS = 5;
+
+    /**
+     * Lockout time for admin panel login attempts in seconds.
+     */
+    private const ADMIN_LOCKOUT_SECONDS = 900;
+
     /**
      * Determine if the user is authorized to make this request.
      */
@@ -54,17 +65,20 @@ class LoginRequest extends FormRequest
     /**
      * Attempt to authenticate the request's credentials.
      *
+     * @return bool True when the admin must pass a two-factor challenge first.
+     *
      * @throws ValidationException
      */
-    public function authenticate(): void
+    public function authenticate(): bool
     {
-        $this->ensureIsNotRateLimited();
-
         $email = $this->string('email')->value();
         $user = User::query()->where('email', $email)->first();
+        $isAdmin = $user?->role === UserRole::Admin;
+
+        $this->ensureIsNotRateLimited($isAdmin, $user, $email);
 
         if (! $user instanceof User || ! Hash::check($this->string('password'), $user->password)) {
-            RateLimiter::hit($this->throttleKey());
+            RateLimiter::hit($this->throttleKey($isAdmin), $isAdmin ? self::ADMIN_LOCKOUT_SECONDS : 60);
 
             app(AuditLogger::class)->record($user?->store, null, 'auth.login_failed', $user, [
                 'email' => $email,
@@ -96,9 +110,20 @@ class LoginRequest extends FormRequest
             abort(403, 'فروشگاه شما تعلیق شده است.');
         }
 
+        RateLimiter::clear($this->throttleKey($isAdmin));
+
+        if ($isAdmin && $user->hasTwoFactorEnabled()) {
+            $this->session()->put([
+                'auth.two_factor.user_id' => $user->getKey(),
+                'auth.two_factor.remember' => $this->boolean('remember'),
+            ]);
+
+            return true;
+        }
+
         Auth::login($user, $this->boolean('remember'));
 
-        RateLimiter::clear($this->throttleKey());
+        return false;
     }
 
     /**
@@ -106,15 +131,23 @@ class LoginRequest extends FormRequest
      *
      * @throws ValidationException
      */
-    protected function ensureIsNotRateLimited(): void
+    protected function ensureIsNotRateLimited(bool $isAdmin, ?User $user, string $email): void
     {
-        if (! RateLimiter::tooManyAttempts($this->throttleKey(), 5)) {
+        if (! RateLimiter::tooManyAttempts($this->throttleKey($isAdmin), self::MAX_ATTEMPTS)) {
             return;
         }
 
         event(new Lockout($this));
 
-        $seconds = RateLimiter::availableIn($this->throttleKey());
+        $seconds = RateLimiter::availableIn($this->throttleKey($isAdmin));
+
+        if ($isAdmin) {
+            app(AuditLogger::class)->record($user?->store, null, 'auth.login_blocked', $user, [
+                'email' => $email,
+                'reason' => 'rate_limited',
+                'ip' => $this->ip(),
+            ]);
+        }
 
         throw ValidationException::withMessages([
             'email' => 'تلاش‌های ورود بیش از حد مجاز بود. لطفا '.ceil($seconds / 60).' دقیقه دیگر دوباره امتحان کنید.',
@@ -124,8 +157,10 @@ class LoginRequest extends FormRequest
     /**
      * Get the rate limiting throttle key for the request.
      */
-    protected function throttleKey(): string
+    protected function throttleKey(bool $isAdmin = false): string
     {
-        return Str::transliterate(Str::lower($this->string('email')).'|'.$this->ip());
+        $key = Str::transliterate(Str::lower($this->string('email')).'|'.$this->ip());
+
+        return $isAdmin ? 'admin-login|'.$key : $key;
     }
 }

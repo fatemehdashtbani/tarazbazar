@@ -25,7 +25,7 @@ class HomePageTest extends TestCase
         $response->assertSee('تعرفه‌ها و پلن‌ها');
         $response->assertSee('پرسش‌های پرتکرار');
         $response->assertSee('نظرات مشتریان');
-        $response->assertSee('پشتیبانی');
+        $response->assertSee('پشتیبانی و ثبت تیکت');
     }
 
     public function test_home_shows_at_most_three_testimonials(): void

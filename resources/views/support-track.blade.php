@@ -1,4 +1,5 @@
 @use('App\Enums\SupportTicketStatus')
+@use('App\Support\JalaliDate')
 @extends('layouts.home')
 
 @section('title', 'پیگیری تیکت پشتیبانی')
@@ -73,7 +74,7 @@
                         </div>
                         <div>
                             <dt class="text-xs text-slate-500 dark:text-slate-400">تاریخ ارسال</dt>
-                            <dd class="mt-0.5">{{ $ticket->created_at?->format('Y-m-d H:i') ?? '—' }}</dd>
+                            <dd class="mt-0.5">{{ $ticket->created_at !== null ? JalaliDate::format($ticket->created_at, '{Y}/{m}/{d} {H}:{i}') : '—' }}</dd>
                         </div>
                     </dl>
 
@@ -88,11 +89,28 @@
                             <div class="mt-2 rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-sm dark:border-emerald-500/30 dark:bg-emerald-500/10">
                                 <p class="text-xs text-emerald-700 dark:text-emerald-300">
                                     @if ($ticket->replied_at !== null)
-                                        {{ $ticket->replied_at->format('Y-m-d H:i') }}
+                                        {{ JalaliDate::format($ticket->replied_at, '{Y}/{m}/{d} {H}:{i}') }}
                                     @endif
                                 </p>
                                 <p class="mt-2 whitespace-pre-line leading-7 text-emerald-900 dark:text-emerald-100">{{ $ticket->reply }}</p>
                             </div>
+                            @if ($ticket->attachments->isNotEmpty())
+                                <div class="mt-3">
+                                    <h4 class="text-xs text-slate-500 dark:text-slate-400">فایل‌های پیوست پاسخ</h4>
+                                    <ul class="mt-2 flex flex-col gap-2 text-sm">
+                                        @foreach ($ticket->attachments as $attachment)
+                                            <li>
+                                                <a
+                                                    href="{{ route('support.track.attachment', ['attachment' => $attachment, 'code' => $ticket->tracking_code]) }}"
+                                                    class="font-medium text-slate-700 underline underline-offset-4 dark:text-slate-200"
+                                                >
+                                                    {{ $attachment->original_name }}
+                                                </a>
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                </div>
+                            @endif
                         @else
                             <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">
                                 هنوز پاسخی ثبت نشده است. وضعیت تیکت را در این صفحه پیگیری کنید.

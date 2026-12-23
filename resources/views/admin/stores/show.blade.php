@@ -1,5 +1,6 @@
 @use('App\Enums\StorePlan')
 @use('App\Enums\StoreStatus')
+@use('App\Support\JalaliDate')
 @use('App\Support\PersianDigits')
 
 @extends('layouts.admin')
@@ -118,11 +119,11 @@
                 </div>
                 <div>
                     <dt class="text-xs text-slate-500 dark:text-slate-400">انقضای اشتراک</dt>
-                    <dd class="mt-0.5">{{ $store->pro_expires_at?->format('Y-m-d') ?? '—' }}</dd>
+                    <dd class="mt-0.5">{{ $store->pro_expires_at !== null ? JalaliDate::format($store->pro_expires_at, '{Y}/{m}/{d}') : '—' }}</dd>
                 </div>
                 <div>
                     <dt class="text-xs text-slate-500 dark:text-slate-400">تاریخ ثبت فروشگاه</dt>
-                    <dd class="mt-0.5">{{ $store->created_at?->format('Y-m-d H:i') ?? '—' }}</dd>
+                    <dd class="mt-0.5">{{ $store->created_at !== null ? JalaliDate::format($store->created_at, '{Y}/{m}/{d} {H}:{i}') : '—' }}</dd>
                 </div>
             </dl>
 
@@ -179,7 +180,7 @@
                             </div>
                             <div>
                                 <dt class="text-xs text-slate-500 dark:text-slate-400">آخرین ورود</dt>
-                                <dd class="mt-0.5">{{ $owner->user?->last_login_at?->format('Y-m-d H:i') ?? '—' }}</dd>
+                                <dd class="mt-0.5">{{ $owner->user?->last_login_at !== null ? JalaliDate::format($owner->user->last_login_at, '{Y}/{m}/{d} {H}:{i}') : '—' }}</dd>
                             </div>
                             <div>
                                 <dt class="text-xs text-slate-500 dark:text-slate-400">تعداد فروشگاه‌های عضو شده</dt>
@@ -224,7 +225,7 @@
                                 <td class="px-5 py-3">{{ $member->role->label() }}</td>
                                 <td class="px-5 py-3" dir="ltr">{{ $memberUser?->phone ?? '—' }}</td>
                                 <td class="px-5 py-3" dir="ltr">{{ $memberUser?->email ?? '—' }}</td>
-                                <td class="whitespace-nowrap px-5 py-3">{{ $memberUser?->last_login_at?->format('Y-m-d H:i') ?? '—' }}</td>
+                                <td class="whitespace-nowrap px-5 py-3">{{ $memberUser?->last_login_at !== null ? JalaliDate::format($memberUser->last_login_at, '{Y}/{m}/{d} {H}:{i}') : '—' }}</td>
                                 <td class="px-5 py-3 tabular-nums">{{ PersianDigits::of($memberUser?->stores_count ?? 0) }}</td>
                                 <td class="px-5 py-3">
                                     <div class="flex flex-wrap gap-1">
@@ -238,7 +239,7 @@
                                         @endif
                                     </div>
                                 </td>
-                                <td class="whitespace-nowrap px-5 py-3">{{ $member->created_at?->format('Y-m-d H:i') ?? '—' }}</td>
+                                <td class="whitespace-nowrap px-5 py-3">{{ $member->created_at !== null ? JalaliDate::format($member->created_at, '{Y}/{m}/{d} {H}:{i}') : '—' }}</td>
                                 <td class="px-5 py-3">
                                     @if ($memberUser !== null)
                                         <div class="flex flex-wrap items-center justify-end gap-2">
@@ -301,7 +302,7 @@
                     <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
                         @foreach ($sellerChanges as $log)
                             <tr>
-                                <td class="whitespace-nowrap px-5 py-3">{{ $log->created_at?->format('Y-m-d H:i') ?? '—' }}</td>
+                                <td class="whitespace-nowrap px-5 py-3">{{ $log->created_at !== null ? JalaliDate::format($log->created_at, '{Y}/{m}/{d} {H}:{i}') : '—' }}</td>
                                 <td class="px-5 py-3">{{ $log->actor?->name ?? '—' }}</td>
                                 <td class="px-5 py-3 font-medium">{{ $log->actionLabel() }}</td>
                                 <td class="px-5 py-3">{{ $log->details() !== '' ? $log->details() : '—' }}</td>
@@ -373,7 +374,7 @@
                                     <td class="px-5 py-3">{{ $invoice->type->label() }}</td>
                                     <td class="px-5 py-3">{{ $invoice->customer_name ?? '—' }}</td>
                                     <td class="px-5 py-3 tabular-nums">{{ number_format((float) $invoice->total_amount) }}</td>
-                                    <td class="px-5 py-3">{{ $invoice->created_at?->format('Y-m-d H:i') ?? '—' }}</td>
+                                    <td class="px-5 py-3">{{ $invoice->created_at !== null ? JalaliDate::format($invoice->created_at, '{Y}/{m}/{d} {H}:{i}') : '—' }}</td>
                                 </tr>
                             @endforeach
                         </tbody>

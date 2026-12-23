@@ -1,3 +1,5 @@
+@use('App\Support\JalaliDate')
+
 @extends('layouts.admin')
 
 @section('title', 'پروفایل من')
@@ -42,11 +44,11 @@
             </div>
             <div>
                 <dt class="text-xs text-slate-500 dark:text-slate-400">آخرین ورود</dt>
-                <dd class="mt-0.5">{{ $admin->last_login_at?->format('Y-m-d H:i') ?? '—' }}</dd>
+                <dd class="mt-0.5">{{ $admin->last_login_at !== null ? JalaliDate::format($admin->last_login_at, '{Y}/{m}/{d} {H}:{i}') : '—' }}</dd>
             </div>
             <div>
                 <dt class="text-xs text-slate-500 dark:text-slate-400">تاریخ عضویت</dt>
-                <dd class="mt-0.5">{{ $admin->created_at?->format('Y-m-d H:i') ?? '—' }}</dd>
+                <dd class="mt-0.5">{{ $admin->created_at !== null ? JalaliDate::format($admin->created_at, '{Y}/{m}/{d} {H}:{i}') : '—' }}</dd>
             </div>
         </dl>
     </section>
@@ -162,6 +164,28 @@
                 </button>
             </div>
         </form>
+    </section>
+
+    <section class="mt-6 rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+                <h3 class="text-base font-semibold">ورود دومرحله‌ای (2FA)</h3>
+                <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                    وضعیت:
+                    @if ($admin->hasTwoFactorEnabled())
+                        <span class="inline-flex items-center rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-700 dark:bg-green-500/10 dark:text-green-300">فعال</span>
+                    @else
+                        <span class="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">غیرفعال</span>
+                    @endif
+                </p>
+            </div>
+            <a
+                href="{{ route('admin.two-factor.show') }}"
+                class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+            >
+                {{ $admin->hasTwoFactorEnabled() ? 'مدیریت ورود دومرحله‌ای' : 'فعال‌سازی ورود دومرحله‌ای' }}
+            </a>
+        </div>
     </section>
 
     <section class="mt-6 rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">

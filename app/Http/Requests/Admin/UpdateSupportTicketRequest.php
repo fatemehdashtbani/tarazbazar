@@ -28,6 +28,9 @@ class UpdateSupportTicketRequest extends FormRequest
         return [
             'status' => ['required', Rule::enum(SupportTicketStatus::class)],
             'reply' => ['nullable', 'string', 'max:5000'],
+            'internal_note' => ['nullable', 'string', 'max:5000'],
+            'attachments' => ['nullable', 'array', 'max:5'],
+            'attachments.*' => ['file', 'max:5120', 'mimes:jpg,jpeg,png,pdf,txt,zip,doc,docx'],
         ];
     }
 
@@ -41,6 +44,11 @@ class UpdateSupportTicketRequest extends FormRequest
         return [
             'status.required' => 'وضعیت تیکت را انتخاب کنید.',
             'reply.max' => 'متن پاسخ نباید بیشتر از ۵۰۰۰ نویسه باشد.',
+            'internal_note.max' => 'یادداشت داخلی نباید بیشتر از ۵۰۰۰ نویسه باشد.',
+            'attachments.max' => 'حداکثر ۵ فایل برای هر پاسخ مجاز است.',
+            'attachments.*.file' => 'فایل پیوست معتبر نیست.',
+            'attachments.*.max' => 'حجم هر فایل پیوست نباید بیشتر از ۵ مگابایت باشد.',
+            'attachments.*.mimes' => 'فرمت فایل پیوست مجاز نیست.',
         ];
     }
 }

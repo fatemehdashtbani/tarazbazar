@@ -6,9 +6,10 @@ use App\Enums\SupportTicketStatus;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
 
-#[Fillable(['tracking_code', 'name', 'email', 'phone', 'subject', 'message', 'status', 'reply', 'replied_at', 'replied_by'])]
+#[Fillable(['tracking_code', 'name', 'email', 'phone', 'subject', 'message', 'status', 'reply', 'replied_at', 'replied_by', 'internal_note'])]
 class SupportTicket extends Model
 {
     /**
@@ -54,5 +55,13 @@ class SupportTicket extends Model
     public function replier(): BelongsTo
     {
         return $this->belongsTo(User::class, 'replied_by');
+    }
+
+    /**
+     * @return HasMany<SupportTicketAttachment, $this>
+     */
+    public function attachments(): HasMany
+    {
+        return $this->hasMany(SupportTicketAttachment::class)->latest('id');
     }
 }

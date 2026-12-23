@@ -76,7 +76,7 @@ class DashboardController extends Controller
                 ->where('type', InvoiceType::Sell)
                 ->when($salesFrom !== null, fn ($query) => $query->where('created_at', '>=', $salesFrom))
                 ->sum('total_amount'),
-            'subscription_revenue' => (float) SubscriptionPayment::query()->sum('amount'),
+            'subscription_revenue' => (float) SubscriptionPayment::query()->where('status', SubscriptionPayment::STATUS_PAID)->sum('amount'),
             'conversion' => $totalStores > 0 ? (int) round($proStores / $totalStores * 100) : 0,
         ];
 

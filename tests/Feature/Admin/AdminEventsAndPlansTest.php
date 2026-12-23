@@ -162,23 +162,20 @@ class AdminEventsAndPlansTest extends TestCase
         $this->assertTrue($store->pro_expires_at->between(now()->addDays(13), now()->addDays(15)));
         $this->assertDatabaseHas('audit_logs', ['action' => 'store.trial.activated', 'store_id' => $store->id]);
 
-        $this->actingAs($admin)
-            ->post(route('admin.plans.payments.store'), [
-                'store_id' => $store->id,
-                'amount' => 1200000,
-                'paid_at' => '2026-12-17',
-                'note' => 'واریز کارت به کارت',
-            ])
-            ->assertRedirect(route('admin.plans.index'));
+        SubscriptionPayment::query()->create([
+            'store_id' => $store->id,
+            'amount' => 1200000,
+            'discount_amount' => 0,
+            'paid_at' => now(),
+            'note' => 'پرداخت آنلاین تست',
+            'recorded_by' => null,
+        ]);
 
         $this->assertDatabaseHas('subscription_payments', [
             'store_id' => $store->id,
             'amount' => 1200000,
-            'recorded_by' => $admin->id,
+            'status' => 'paid',
         ]);
-        $store->refresh();
-        $this->assertSame('2027-12-17', $store->pro_expires_at?->format('Y-m-d'));
-        $this->assertDatabaseHas('audit_logs', ['action' => 'subscription.payment.recorded', 'store_id' => $store->id]);
         $this->assertSame(1200000.0, (float) SubscriptionPayment::query()->sum('amount'));
 
         $this->actingAs($admin)

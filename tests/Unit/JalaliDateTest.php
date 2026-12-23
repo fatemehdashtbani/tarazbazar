@@ -13,5 +13,7 @@ class JalaliDateTest extends TestCase
         $this->assertSame('۱۴۰۳/۰۱/۰۱', JalaliDate::format(Carbon::parse('2024-03-20'), '{Y}/{m}/{d}'));
         $this->assertSame('۱ فروردین', JalaliDate::format(Carbon::parse('2024-03-20'), '{j} {M}'));
         $this->assertSame('آذر ۱۴۰۵', JalaliDate::format(Carbon::parse('2026-12-17'), '{M} {Y}'));
+        $this->assertSame('چهارشنبه', JalaliDate::weekdayName(Carbon::parse('2024-03-20')));
+        $this->assertSame('سه‌شنبه', JalaliDate::format(Carbon::parse('2026-12-22'), '{l}'));
     }
 }

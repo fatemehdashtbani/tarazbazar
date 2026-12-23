@@ -1,3 +1,4 @@
+@use('App\Support\JalaliDate')
 @use('App\Support\PersianDigits')
 
 @extends('layouts.admin')
@@ -94,7 +95,7 @@
                             <tr>
                                 <td class="px-5 py-3 font-medium" dir="ltr">{{ $backup['name'] }}</td>
                                 <td class="px-5 py-3 tabular-nums">{{ PersianDigits::of(number_format($backup['bytes'])) }} بایت</td>
-                                <td class="px-5 py-3 whitespace-nowrap" dir="ltr">{{ date('Y-m-d H:i', $backup['created_at']) }}</td>
+                                <td class="px-5 py-3 whitespace-nowrap">{{ JalaliDate::format(\Illuminate\Support\Carbon::createFromTimestamp($backup['created_at']), '{Y}/{m}/{d} {H}:{i}') }}</td>
                             </tr>
                         @endforeach
                     </tbody>

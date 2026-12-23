@@ -2,11 +2,13 @@
 
 namespace App\Http\Requests\Admin;
 
+use App\Enums\AdminPermission;
 use App\Enums\UserRole;
 use App\Models\User;
 use App\Support\PhoneNumber;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 
 class StoreAdminRequest extends FormRequest
@@ -27,6 +29,7 @@ class StoreAdminRequest extends FormRequest
         $this->merge([
             'phone' => PhoneNumber::normalize($this->input('phone')),
             'email' => mb_strtolower(trim((string) $this->input('email'))),
+            'access_level' => $this->input('access_level', 'full'),
         ]);
     }
 
@@ -42,6 +45,9 @@ class StoreAdminRequest extends FormRequest
             'phone' => ['required', 'string', 'regex:/^09\d{9}$/u'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
             'password' => ['required', 'string', 'confirmed', Password::defaults()],
+            'access_level' => ['required', Rule::in(['full', 'limited'])],
+            'permissions' => ['nullable', 'array'],
+            'permissions.*' => [Rule::enum(AdminPermission::class)],
         ];
     }
 
@@ -64,6 +70,8 @@ class StoreAdminRequest extends FormRequest
             'password.required' => 'رمز عبور را وارد کنید.',
             'password.confirmed' => 'تکرار رمز عبور با رمز عبور یکسان نیست.',
             'password.min' => 'رمز عبور باید حداقل ۸ نویسه باشد.',
+            'access_level.in' => 'سطح دسترسی انتخاب‌شده معتبر نیست.',
+            'permissions.*.enum' => 'یکی از دسترسی‌های انتخاب‌شده معتبر نیست.',
         ];
     }
 }

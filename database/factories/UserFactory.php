@@ -73,6 +73,7 @@ class UserFactory extends Factory
         return $this->state(fn (array $attributes) => [
             'role' => UserRole::Admin,
             'store_id' => null,
+            'is_super_admin' => true,
         ]);
     }
 

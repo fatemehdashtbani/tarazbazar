@@ -12,11 +12,12 @@ use Illuminate\View\View;
 class TestimonialController extends Controller
 {
     /**
-     * List testimonials with a moderation filter.
+     * List testimonials with a moderation filter and a search term.
      */
     public function index(Request $request): View
     {
         $status = (string) $request->query('status', 'all');
+        $search = trim((string) $request->query('q', ''));
 
         if (! in_array($status, ['all', 'pending', 'approved', 'rejected'], true)) {
             $status = 'all';
@@ -26,6 +27,11 @@ class TestimonialController extends Controller
             ->when($status === 'pending', fn ($query) => $query->pending())
             ->when($status === 'approved', fn ($query) => $query->where('is_approved', true))
             ->when($status === 'rejected', fn ($query) => $query->whereNotNull('rejected_at'))
+            ->when($search !== '', fn ($query) => $query->where(function ($query) use ($search): void {
+                $query->where('author_name', 'like', '%'.$search.'%')
+                    ->orWhere('author_title', 'like', '%'.$search.'%')
+                    ->orWhere('body', 'like', '%'.$search.'%');
+            }))
             ->latest()
             ->paginate(15)
             ->withQueryString();
@@ -33,6 +39,7 @@ class TestimonialController extends Controller
         return view('admin.testimonials.index', [
             'testimonials' => $testimonials,
             'status' => $status,
+            'search' => $search,
             'counts' => [
                 'all' => Testimonial::query()->count(),
                 'pending' => Testimonial::query()->pending()->count(),

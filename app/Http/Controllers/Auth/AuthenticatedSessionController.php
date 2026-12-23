@@ -25,9 +25,15 @@ class AuthenticatedSessionController extends Controller
      */
     public function store(LoginRequest $request): RedirectResponse
     {
-        $request->authenticate();
+        $request->session()->forget(['auth.two_factor.user_id', 'auth.two_factor.remember']);
+
+        $twoFactorRequired = $request->authenticate();
 
         $request->session()->regenerate();
+
+        if ($twoFactorRequired) {
+            return redirect()->route('two-factor.challenge');
+        }
 
         $user = $request->user();
 
